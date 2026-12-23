@@ -11,6 +11,7 @@ import { lessonsF } from './lessonsF'
 import { lessonsG } from './lessonsG'
 import { lessonsH } from './lessonsH'
 import { lessonsI } from './lessonsI'
+import { lessonsJ } from './lessonsJ'
 import { fl, funnelScene, marketScene, objectionScene, pageScene, scriptScene, shootScene } from './scenes'
 
 const m1: Lesson = {
@@ -726,5 +727,5 @@ const m6: Lesson = {
   ],
 }
 
-export const lessons: Lesson[] = [m1, m2, m3, m4, m5, m6, ...moreLessons, ...moreLessons2, ...moreLessons3, ...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD, ...lessonsE, ...lessonsF, ...lessonsG, ...lessonsH, ...lessonsI]
+export const lessons: Lesson[] = [m1, m2, m3, m4, m5, m6, ...moreLessons, ...moreLessons2, ...moreLessons3, ...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD, ...lessonsE, ...lessonsF, ...lessonsG, ...lessonsH, ...lessonsI, ...lessonsJ]
 export const lessonBySlug = (slug: string) => lessons.find((l) => l.slug === slug)

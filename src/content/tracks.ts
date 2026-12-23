@@ -100,6 +100,8 @@ export const tracks: Track[] = [
       { title: 'Promo Budgeting', slug: 'promo-budgeting' },
       { title: 'PR & Press Kits', slug: 'pr-and-press-kits' },
       { title: 'Giveaways & Contests', slug: 'giveaways-and-contests' },
+      { title: 'Guerrilla Marketing', slug: 'guerrilla-marketing' },
+      { title: 'Influencer Campaigns', slug: 'influencer-campaigns' },
     ],
   },
   {

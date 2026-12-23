@@ -8,6 +8,7 @@ import { practiceC } from './practiceC'
 import { practiceD } from './practiceD'
 import { practiceE } from './practiceE'
 import { practiceF } from './practiceF'
+import { practiceG } from './practiceG'
 
 export interface Option {
   text: string
@@ -250,6 +251,6 @@ const baseExercises: Exercise[] = [
   },
 ]
 
-export const exercises: Exercise[] = [...baseExercises, ...moreExercises, ...moreExercises2, ...practiceA, ...practiceB, ...practiceC, ...practiceD, ...practiceE, ...practiceF]
+export const exercises: Exercise[] = [...baseExercises, ...moreExercises, ...moreExercises2, ...practiceA, ...practiceB, ...practiceC, ...practiceD, ...practiceE, ...practiceF, ...practiceG]
 
 export const exerciseById = (id: string) => exercises.find((e) => e.id === id)

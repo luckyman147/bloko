@@ -7,8 +7,8 @@ An independent project: the format is inspired by interactive step-by-step expla
 
 ## What is inside
 
-- **79 lessons** in 8 courses: Marketing fundamentals, Selling, Online marketing, Persuasion, Promotion, Video scriptwriting, Production and shooting, and Big-project production.
-- **62 practice rounds**: pick an answer, watch the board react, win a gold star.
+- **81 lessons** in 8 courses: Marketing fundamentals, Selling, Online marketing, Persuasion, Promotion, Video scriptwriting, Production and shooting, and Big-project production.
+- **65 practice rounds**: pick an answer, watch the board react, win a gold star.
 - **2 blueprints**: whole campaigns at four budgets, with a slider.
 - **Cheatsheets** and a **Progress** page.
 - Progress, stars, theme and language are stored in `localStorage` (`mdt:*`). There is no backend.
@@ -96,6 +96,8 @@ Channels, creators, launches and loops.
 6. **Promo Budgeting** (9 min, 5 pages, 1 practice)
 7. **PR & Press Kits** (9 min, 5 pages, 1 practice)
 8. **Giveaways & Contests** (8 min, 5 pages, 1 practice)
+9. **Guerrilla Marketing** (10 min, 6 pages, 1 practice)
+10. **Influencer Campaigns** (11 min, 6 pages, 2 practice)
 
 ### VID 301: Video Scriptwriting
 
@@ -154,7 +156,7 @@ npm run build    # type-check + production build into dist/
   - `map.ts`: walks the course content and passes every string through a function, so extraction and translation use the same keys.
   - `fr.json`, `ar.json`: flat key-to-text dictionaries, loaded only when that language is chosen.
   - `lang.ts`, `content.ts`: the language store and cached localised copies of the content.
-- `i18n-work/`: `en.json` (all 6,726 source strings) and `glossary.md` (term choices).
+- `i18n-work/`: `en.json` (all 6,955 source strings) and `glossary.md` (term choices).
 - `tools/`: `extract` (rebuild `en.json`), `chunk.cjs`, `check-chunk.cjs` (validates a translated chunk: keys, numbers, markup, placeholders) and `merge.cjs` (builds `fr.json` and `ar.json`).
 
 ## Add a lesson

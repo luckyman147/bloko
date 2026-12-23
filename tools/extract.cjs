@@ -8873,6 +8873,359 @@ Price $50, margin 40%: $20 profit a sale. Break-even CPA = $20. Revenue 7 \xD7 $
 };
 var lessonsI = [metaBasics, metaCampaign];
 
+// src/content/lessonsJ.ts
+var guerrillaScene = chain5(
+  "guerrilla-marketing-flow",
+  [
+    ["idea", "One idea", "simple, surprising", "Lightbulb"],
+    ["place", "Real place", "where they are", "Map"],
+    ["hook", "Hook", "worth sharing", "Zap"],
+    ["capture", "Capture", "photo, video, code", "Camera"],
+    ["result", "Result", "sign-ups, sales", "Target"]
+  ],
+  true
+);
+var campaignScene2 = chain5(
+  "influencer-campaigns-flow",
+  [
+    ["fit", "Creator fit", "audience match", "Search"],
+    ["brief", "Brief", "goal, message", "FileText"],
+    ["deal", "Deal", "fee, rights", "Handshake"],
+    ["post", "Post", "labelled, tracked", "Video"],
+    ["result", "Results", "sales, ROAS", "Target"]
+  ],
+  true
+);
+var guerrilla = {
+  slug: "guerrilla-marketing",
+  track: "promotion",
+  title: "Guerrilla Marketing",
+  minutes: 10,
+  level: "Intermediate",
+  hook: "When you cannot buy attention, earn it with a surprising idea in the right place, as long as you stay safe, legal and ready to follow up.",
+  learn: [
+    { text: "What guerrilla marketing is, and what it is not", step: 1 },
+    { text: "The main forms you can choose from", step: 2 },
+    { text: "The four-part formula behind a good one", step: 3 },
+    { text: "How to plan one with a budget and a timeline", step: 4 },
+    { text: "Legal and safety limits, and the follow-up trap", step: 5 },
+    { text: "How to measure the result in cost per result", step: 6 }
+  ],
+  metrics: [
+    { id: "cost", label: "Total cost", icon: "DollarSign" },
+    { id: "signups", label: "Sign-ups", icon: "Users" },
+    { id: "cpr", label: "Cost per redemption", icon: "Target" }
+  ],
+  scene: guerrillaScene,
+  cheat: [
+    "Swap media budget for surprise, creativity and the right place.",
+    "Formula: real audience in a real place, one clear idea, a hook worth sharing, a cheap way to capture it.",
+    "Plan the money and the dates: costs added up, weeks counted back from the day.",
+    "Check permits, property, safety and local rules first. Never deceive or harm anyone.",
+    "Give every stunt a next step: a code, a link or a sign-up. Cost per result = total cost \xF7 results."
+  ],
+  steps: [
+    {
+      tag: "PROBLEM",
+      title: "No media budget? Use surprise and place",
+      body: `Paid ads buy attention with money. **Guerrilla marketing** tries to earn it with an unexpected idea, shown in a place where it feels natural and a little surprising.
+
+It is not about being loud or rude. The best examples are simple: a small thing, in the right spot, that people want to photograph and tell a friend about.
+
+Small businesses use it because it costs more imagination than cash. But it still needs a plan, a budget and a way to count what happened.`,
+      example: {
+        label: "Example (illustrative)",
+        text: `A bakery wants new customers on a quiet street. Instead of paying for ads, it puts a warm "bread bench" outside with a sign: "Sit. Smell. Free slice if you ask." Passers-by stop, smile, and a few post a photo.`
+      },
+      note: { label: "Key idea", text: "Money buys reach. Guerrilla marketing earns it with an idea, a place and timing." },
+      state: { hl: "idea", counts: true, unit: 1, flows: [fl(["a"], 2, "view", [0.9])] }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Seven forms to choose from",
+      body: `Pick the form that fits your audience and your budget.
+
+- **Street and ambient:** a bench, a sign or a display that changes how a place looks.
+- **Stunts and flash events:** a short surprise at a set time.
+- **Stickers and posters:** cheap, placed only where allowed.
+- **Projection and installations:** light or objects that make people look up.
+- **Ambush and piggyback:** joining a big event nearby, without claiming to be part of it.
+- **Viral moments:** something made to be filmed and shared.
+- **Product sampling:** let people try it where they already are.`,
+      example: {
+        label: "Matching form to business (illustrative)",
+        text: `Bakery: sampling and a flash event.
+Bike shop: a "free tyre check" stand next to a cycle path.
+Gym: chalk-free stencil messages on private walls, with the owner's written permission.`
+      },
+      state: { hl: "place", flows: [fl(["a"], 2, "msg"), fl(["b"], 1.5, "view")] }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "The formula: four parts, all needed",
+      body: `A good guerrilla idea has four parts. If one is missing, it usually falls flat.
+
+1. **A real audience in a real place.** Go where your buyers already walk, wait or gather.
+2. **One clear idea.** If it needs explaining, it is too complicated.
+3. **A hook people want to share.** Surprise, humour, beauty or a small reward.
+4. **A cheap way to capture it.** A phone camera, a hashtag, a code on a card.
+
+The last part is what turns a nice moment into reach and results.`,
+      example: {
+        label: "Before and after",
+        text: `Before: "We will hand out flyers downtown."
+After: "Friday at 12:30, in the market square, we give a free warm slice to anyone who brings a coin as a 'ticket'. A helper films the reactions. Each slice comes with a card with the code BREAD10."`
+      },
+      state: {
+        hl: "hook",
+        callout: { node: "hook", text: "Why would anyone share it?" },
+        flows: [fl(["a"], 1.5, "msg"), fl(["b"], 1.5, "msg"), fl(["c"], 1.5, "view")]
+      }
+    },
+    {
+      tag: "EXAMPLE",
+      title: "Plan it with a budget and a timeline",
+      body: `Write the costs line by line, add them up, and count weeks backwards from the day. A plan fits on one page.
+
+**Timeline:**
+- Week 1: idea, location, permission request.
+- Week 2: build or buy materials, brief the helpers, test it once.
+- Day of: run it, film it, hand out codes.
+- Week after: post the best clips, send follow-ups, count results.`,
+      example: {
+        label: "Worked example (illustrative budget)",
+        text: `Stall fee or permit: $50
+Samples: 120 \xD7 $0.80 = $96
+Signs and code cards: $64
+Helpers: 2 people \xD7 3 hours \xD7 $15 = $90
+
+Total: 50 + 96 + 64 + 90 = $300.
+Add a 10% buffer: $300 \xD7 1.10 = $330 to hold in reserve.`
+      },
+      state: {
+        hl: "capture",
+        calc: ["50 + 96 + 64 + 90 = $300", "$300 \xD7 1.10 = $330 with buffer"],
+        flows: [fl(["b"], 1.5, "cash"), fl(["c"], 1.5, "cash")]
+      },
+      metrics: { cost: "$300" }
+    },
+    {
+      tag: "PITFALL",
+      title: "Know your limits, and give people a next step",
+      body: `Rules differ by country and by city, so this is general caution, not legal advice. Ask the local authority or the property owner before you start.
+
+- **Permits:** many public spaces need one for events, stands or sampling.
+- **Property:** never paint, stick or project on property without permission.
+- **Safety:** keep exits clear, avoid blocking paths, think about crowds, weather and food rules.
+- **No deception, no harm:** do not fake emergencies or frighten people.
+- **Brand risk:** if it goes wrong, the story is the mistake, not the idea.`,
+      example: {
+        label: "Two ways it goes wrong (illustrative)",
+        text: `A shop sprays stencils on a pavement with no permission. It gets a fine, an angry local post, and the opposite of good will.
+
+Another team runs a lovely flash event, 1,200 people see the video, and nobody can tell what to do next. No code, no link, no sign-up: fun, but nothing to count.`
+      },
+      note: { label: "Pitfall", text: "A stunt with no follow-up path is a cost, not a campaign. Add a code, a link or a sign-up before you go." },
+      state: {
+        hl: "capture",
+        callout: { node: "capture", text: "Permission, safety, next step" },
+        flows: [fl(["c"], 1.5, "msg", [0.7]), fl(["d"], 1.5, "lead")]
+      }
+    },
+    {
+      tag: "EXAMPLE",
+      title: "Measure it in cost per result",
+      body: `Decide before the day what counts as a result, then collect it.
+
+- **Reach:** views of your clips, photos and posts.
+- **Shares:** how many people passed it on.
+- **Sign-ups:** emails or follows from the day.
+- **Redemptions:** uses of the code on the card.
+- **Cost per result:** total cost \xF7 number of results.
+
+Compare it with what the same money might get from ads.`,
+      example: {
+        label: "Worked example (illustrative results)",
+        text: `Total cost: $300.
+Views online: 6,000. Shares: 90 (90 \xF7 6,000 = 1.5%).
+Sign-ups: 60 \u2192 $300 \xF7 60 = $5 each.
+Code BREAD10 redeemed: 30 \u2192 $300 \xF7 30 = $10 each.
+
+If an average first order is worth $12, 30 \xD7 $12 = $360 comes back in the first month. The real prize is the 60 people you can now email.`
+      },
+      state: {
+        hl: "result",
+        calc: ["$300 \xF7 60 sign-ups = $5", "$300 \xF7 30 redemptions = $10", "30 \xD7 $12 = $360 first orders"],
+        counts: true,
+        unit: 10,
+        flows: [fl(["c"], 3, "view", [0.9]), fl(["d"], 1.5, "sale")]
+      },
+      metrics: { cost: "$300", signups: "60", cpr: "$10" }
+    }
+  ]
+};
+var campaign2 = {
+  slug: "influencer-campaigns",
+  track: "promotion",
+  title: "Influencer Campaigns",
+  minutes: 11,
+  level: "Intermediate",
+  hook: "Run a creator campaign from start to finish: choose by fit, agree the terms, track every sale, and learn from the numbers.",
+  learn: [
+    { text: "How to choose a creator by fit, not follower count", step: 1 },
+    { text: "How to check that an audience is real", step: 2 },
+    { text: "How to write a brief and a clear agreement", step: 3 },
+    { text: "How the pay models compare, with arithmetic", step: 4 },
+    { text: "How to track and compare two creators", step: 5 },
+    { text: "What to avoid, and what to do after the campaign", step: 6 }
+  ],
+  metrics: [
+    { id: "cpm", label: "CPM", icon: "Eye" },
+    { id: "cps", label: "Cost per sale", icon: "ShoppingCart" },
+    { id: "roas", label: "ROAS", icon: "Percent" }
+  ],
+  scene: campaignScene2,
+  cheat: [
+    "Choose by audience fit and trust, not by follower count.",
+    "Check real engagement, audience location and age, past sponsored posts, and the comments.",
+    "The brief: goal, one message, must-haves, creative freedom, deliverables, dates.",
+    "Label paid or gifted posts clearly. Rules differ by country, and both brand and creator are responsible.",
+    "Give each creator a code and a tagged link. ROAS = revenue \xF7 cost; cost per sale = cost \xF7 sales."
+  ],
+  steps: [
+    {
+      tag: "PROBLEM",
+      title: "Choose by fit, not by follower count",
+      body: `A big number is not the same as a good match. What matters is whether **the creator's audience is your customer**, and whether they trust the creator.
+
+Rough tiers (the cut-offs vary by platform):
+- **Nano** (about 1,000 to 10,000): close, trusting, cheap. Good for local and niche products.
+- **Micro** (10,000 to 100,000): strong engagement, still affordable.
+- **Mid** (100,000 to 500,000): wider reach, higher fees.
+- **Macro** (500,000 and up): awareness, high cost, weaker personal link.`,
+      example: {
+        label: "Example (illustrative)",
+        text: `A local bakery with one shop does better with five nano creators in its own city than with one national name. Most of that big audience cannot walk into the shop.`
+      },
+      note: { label: "Key idea", text: "Ask first: do these people live where I sell, and would they buy what I sell?" },
+      state: { hl: "fit", counts: true, unit: 1, flows: [fl(["a"], 2, "view", [0.8])] }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Check that the audience is real",
+      body: `Before you write to anyone, spend ten minutes on their profile.
+
+- **Engagement quality:** likes and comments from real accounts, not only emojis and generic praise.
+- **Audience location and age:** ask for the platform's audience screenshots. Do they match your market?
+- **Past sponsored posts:** do they promote everything, or only things they use? How did people react?
+- **Comments:** real questions and conversation are a good sign. Repeated spam or odd bursts are not.
+- **Growth:** sudden jumps can mean bought followers.`,
+      example: {
+        label: "Before and after (illustrative)",
+        text: `Before: "50,000 followers, 40 likes a post, 90% of the audience in another country."
+After: "12,000 followers, 600 likes, real replies, 70% in your region." The smaller account is the better buy.`
+      },
+      state: { hl: "fit", callout: { node: "fit", text: "Real people, right place" }, flows: [fl(["a"], 1.5, "msg")] }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Write the brief and agree the terms",
+      body: `A brief is short and gives the creator room. Include the **goal**, **one message**, **must-haves** (offer, link, tags), the **freedom** they keep, the **deliverables** (for example one video and two stories) and the **dates**.
+
+Then put the deal in writing: payment terms, usage rights, exclusivity, and approval rounds.
+
+**Disclosure:** paid or gifted content must be clearly labelled, using the platform's tool and a plain word like "ad" or "gifted". Rules differ by country, and the creator and the brand can both be responsible.`,
+      example: {
+        label: "Brief in one line each (illustrative)",
+        text: `Goal: 30 first orders in two weeks.
+Message: fresh bread, baked at 6 am.
+Must-have: code and link, "ad" label.
+Freedom: their own voice and style.
+Deliverables: 1 video, 2 stories.
+Dates: draft by the 5th, post on the 12th.`
+      },
+      note: { label: "Not legal advice", text: "Check the rules where you and the creator live, and have a professional review any contract." },
+      state: { hl: "brief", flows: [fl(["a"], 1.5, "msg"), fl(["b"], 1.5, "msg")] }
+    },
+    {
+      tag: "EXAMPLE",
+      title: "Compare the pay models with arithmetic",
+      body: `Four common ways to pay:
+
+- **Flat fee:** a set price per post. Simple, but you carry the risk.
+- **Gifted product:** product only. Cheap, but the creator has no duty to post unless you agree it.
+- **Affiliate commission:** a percentage of sales through their code or link. Low risk for you.
+- **Mix:** a smaller fee plus commission.
+
+Assume each sale is $40 and the campaign brings 30 sales.`,
+      example: {
+        label: "Worked example (illustrative)",
+        text: `Flat fee $500: 500 \xF7 30 = $16.67 per sale.
+Commission 10%: 30 \xD7 $40 = $1,200 sales; 10% = $120; 120 \xF7 30 = $4 per sale.
+Mix of $200 + 10%: 200 + 120 = $320; 320 \xF7 30 = $10.67 per sale.
+Gifted: product $18 plus $4 postage = $22, if they post.
+
+Commission looks cheapest, but good creators may ask for a fee too.`
+      },
+      state: {
+        hl: "deal",
+        calc: ["Flat: $500 \xF7 30 = $16.67", "Commission: $120 \xF7 30 = $4", "Mix: ($200 + $120) \xF7 30 = $10.67"],
+        flows: [fl(["b"], 1.5, "cash"), fl(["c"], 1.5, "cash")]
+      },
+      metrics: { cps: "$16.67" }
+    },
+    {
+      tag: "CASE",
+      title: "Track every post and compare the creators",
+      body: `Set up tracking before the post goes live.
+
+- A **unique code** for each creator (for example ANA10).
+- A **unique link** with UTM tags, so analytics show which creator sent the visit.
+- A **landing page** that matches the post and shows the offer.
+
+Then use four numbers: **CPM** (cost per 1,000 views), **cost per click**, **cost per sale**, and **ROAS** (revenue \xF7 cost).`,
+      example: {
+        label: "Two creators (illustrative), $40 per sale",
+        text: `A: micro, fee $300, 6,000 views, 3% click = 180 clicks, 10% buy = 18 sales.
+CPM 300 \xF7 6 = $50. Per click $1.67. Per sale $16.67. Revenue 18 \xD7 40 = $720. ROAS 2.4.
+
+B: macro, fee $2,000, 80,000 views, 0.5% click = 400 clicks, 2% buy = 8 sales.
+CPM 2,000 \xF7 80 = $25. Per click $5. Per sale $250. Revenue 8 \xD7 40 = $320. ROAS 0.16.
+
+B is cheaper per view. A is far better per sale.`
+      },
+      state: {
+        hl: "post",
+        calc: ["A: CPM $50, sale $16.67, ROAS 2.4", "B: CPM $25, sale $250, ROAS 0.16"],
+        counts: true,
+        unit: 10,
+        flows: [fl(["c"], 3, "view", [0.9]), fl(["d"], 1.5, "sale", [0.5])]
+      },
+      metrics: { cpm: "$50", cps: "$16.67", roas: "2.4" }
+    },
+    {
+      tag: "PITFALL",
+      title: "Reach with no tracking, then what to do next",
+      body: `The classic mistake is paying for reach and having no way to see what it did. Buying followers or views is worse: fake accounts do not buy anything.
+
+Use the same plain checks every time: a code, a tagged link, a landing page.
+
+**After the campaign:**
+- Ask permission, in writing, before reusing a creator's content in your ads or on your site.
+- Repeat with the winners: a longer deal, new content, a fresh offer.
+- Drop the ones that failed the numbers, kindly and clearly.`,
+      example: {
+        label: "Example (illustrative)",
+        text: `A shop pays $1,000 for "50,000 views". CPM = 1,000 \xF7 50 = $20, which looks cheap. But no code and no link means the week's 5 extra orders cannot be tied to the post. Nobody knows if it worked, so nobody knows what to do next.`
+      },
+      note: { label: "Pitfall", text: "If you cannot track it, you cannot repeat it. Set up the code and link before the creator posts." },
+      state: { hl: "result", callout: { node: "result", text: "Repeat the winners" }, flows: [fl(["d"], 2, "sale")] },
+      metrics: { cpm: "$20" }
+    }
+  ]
+};
+var lessonsJ = [guerrilla, campaign2];
+
 // src/content/lessons.ts
 var m1 = {
   slug: "what-is-marketing",
@@ -9522,7 +9875,7 @@ var m6 = {
     }
   ]
 };
-var lessons = [m1, m2, m3, m4, m5, m6, ...moreLessons, ...moreLessons2, ...moreLessons3, ...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD, ...lessonsE, ...lessonsF, ...lessonsG, ...lessonsH, ...lessonsI];
+var lessons = [m1, m2, m3, m4, m5, m6, ...moreLessons, ...moreLessons2, ...moreLessons3, ...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD, ...lessonsE, ...lessonsF, ...lessonsG, ...lessonsH, ...lessonsI, ...lessonsJ];
 var lessonBySlug = (slug) => lessons.find((l) => l.slug === slug);
 
 // src/content/practice2.ts
@@ -12505,6 +12858,161 @@ var practiceF = [
   }
 ];
 
+// src/content/practiceG.ts
+var stuntBase = { hl: "capture", flows: [fl(["a", "b", "c"], 2, "view", [0.9, 0.8, 0.7])] };
+var creatorBase2 = { hl: "deal", flows: [fl(["c", "d"], 2, "view", [0.8, 0.4])] };
+var briefBase = { hl: "brief", flows: [fl(["a", "b"], 1.5, "msg")] };
+var practiceG = [
+  {
+    id: "stunt-no-capture",
+    group: "Spot the weak point",
+    title: "A flash stunt nobody can follow up",
+    teaser: "3,000 people watched the clip. How many can you count as customers?",
+    lesson: "guerrilla-marketing",
+    lessonTitle: lessonBySlug("guerrilla-marketing").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("guerrilla-marketing").scene,
+    metricLabels: { cost: "Total cost", results: "Sign-ups" },
+    start: { state: stuntBase, metrics: { cost: "$320", results: "0" } },
+    situation: 'A bike shop plans a Friday flash stunt on a cycle path: a "free tyre check" pop-up that is easy to film. The permit is booked and costs $60, props cost $140, and two helpers work 4 hours each at $15 an hour. The plan has no code, link or sign-up card, and the clip is expected to reach about 3,000 views.',
+    question: "What is the best fix before the day?",
+    options: [
+      {
+        text: "Keep the stunt and add a code card with a sign-up link, 200 cards for $40",
+        verdict: "best",
+        state: {
+          hl: "capture",
+          callout: { node: "capture", text: "a next step to count" },
+          calc: ["60 + 140 + (2 \xD7 4 \xD7 15 = 120) = $320", "320 + 40 = $360", "If 45 sign: 360 \xF7 45 = $8 each"],
+          flows: [fl(["c", "d"], 2, "lead", [0.8, 0.7])]
+        },
+        result: "A cheap capture step turns a fun moment into something you can count and follow up. Total cost is $320 + $40 = $360, so if 45 people sign up (a made-up figure) each costs $360 \xF7 45 = $8.",
+        metrics: { cost: "$360", results: "~45" }
+      },
+      {
+        text: "Run the same stunt again next week to double the reach",
+        verdict: "bad",
+        state: { ...stuntBase, calc: ["2 \xD7 $320 = $640", "0 sign-ups \xF7 $640: nothing to measure"] },
+        result: "Doubling the cost to $640 gives you more views but the same hole: there is still no way to capture anyone. Fix the missing next step before you repeat anything.",
+        metrics: { cost: "$640", results: "0" }
+      },
+      {
+        text: "Post a sign-up link in the caption of the clip afterwards, at no extra cost",
+        verdict: "ok",
+        state: { hl: "capture", calc: ["Cost stays $320", "Only online viewers see the caption"], flows: [fl(["c", "d"], 2, "lead", [0.5, 0.3])] },
+        result: "It costs nothing and is better than no next step. But it misses the people standing in front of you who never watch the clip, and a card in the hand converts far more easily.",
+        metrics: { cost: "$320", results: "few" }
+      },
+      {
+        text: "Skip the $60 permit to save money; it is only a small stand",
+        verdict: "bad",
+        state: { hl: "place", callout: { node: "place", text: "ask before you start" }, calc: ["320 \u2212 60 = $260", "Risk: fine, shut down, bad story"], flows: [fl(["a", "b"], 2, "view", [0.6, 0.2])] },
+        result: "Saving $60 (down to $260) risks a fine or a shutdown on the day, and then the story is the mistake, not your idea. Rules differ by place, so check with the local authority and never skip permission.",
+        metrics: { cost: "$260", results: "0" }
+      }
+    ],
+    takeaway: "Every stunt needs a code, link or sign-up so you can count results: cost per result = total cost \xF7 results."
+  },
+  {
+    id: "creator-a-or-b",
+    group: "Do the math",
+    title: "Two creators, one budget",
+    teaser: "One has 8,000 views and a $400 fee. The other has 60,000 and asks $1,500.",
+    lesson: "influencer-campaigns",
+    lessonTitle: lessonBySlug("influencer-campaigns").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("influencer-campaigns").scene,
+    metricLabels: { cps: "Cost per sale", roas: "ROAS" },
+    start: { state: creatorBase2, metrics: { cps: "?", roas: "?" } },
+    situation: "You can afford one creator, and each sale is worth $30. Creator A (micro): fee $400, 8,000 views, 2.5% click, 10% of clickers buy. Creator B (macro): fee $1,500, 60,000 views, 0.5% click, 5% of clickers buy.",
+    question: "Which creator do you choose?",
+    options: [
+      {
+        text: "Creator A: $20 per sale and ROAS 1.5",
+        verdict: "best",
+        state: {
+          hl: "deal",
+          callout: { node: "deal", text: "judge by cost per sale" },
+          calc: ["A: 8,000 \xD7 2.5% = 200 clicks; 200 \xD7 10% = 20 sales", "$400 \xF7 20 = $20 per sale", "20 \xD7 $30 = $600; ROAS 600 \xF7 400 = 1.5"],
+          flows: [fl(["c", "d"], 2, "sale", [0.8, 0.6])]
+        },
+        result: "A brings 20 sales for $400, so $20 each and $600 back, ROAS 1.5. B brings 60,000 \xD7 0.5% = 300 clicks and 300 \xD7 5% = 15 sales for $1,500: $100 per sale and only $450 back, ROAS 0.3.",
+        metrics: { cps: "$20", roas: "1.5" }
+      },
+      {
+        text: "Creator B: reach is cheaper, $25 per 1,000 views against $50",
+        verdict: "bad",
+        state: { hl: "deal", calc: ["B CPM: 1,500 \xF7 60 = $25", "B sales: 300 \xD7 5% = 15", "$1,500 \xF7 15 = $100 per sale", "ROAS 450 \xF7 1,500 = 0.3"], flows: [fl(["c", "d"], 2, "view", [0.9, 0.2])] },
+        result: "The CPM is right (A is 400 \xF7 8 = $50) but views are not sales. B earns $15 \xD7 $30 = $450 on a $1,500 fee, a loss of $1,050 before product costs. Judge by cost per sale.",
+        metrics: { cps: "$100", roas: "0.3" }
+      },
+      {
+        text: "Creator B: it has more clicks, 300 against 200",
+        verdict: "bad",
+        state: { hl: "deal", calc: ["A: $400 \xF7 200 = $2 a click", "B: $1,500 \xF7 300 = $5 a click"], flows: [fl(["c", "d"], 2, "view", [0.7, 0.3])] },
+        result: "B does get 100 more clicks, but each costs $5 against $2 for A, and fewer of them buy (5% against 10%). More clicks at a higher price and a lower conversion is not a win.",
+        metrics: { cps: "$100", roas: "0.3" }
+      },
+      {
+        text: "Creator A, but test it at this size and ask for a lower fee next time",
+        verdict: "ok",
+        state: { hl: "deal", calc: ["A: $400 \xF7 20 = $20 per sale", "ROAS 1.5"], flows: [fl(["c", "d"], 2, "sale", [0.8, 0.5])] },
+        result: "Choosing A is right, and wanting a better price is sensible. But you do not need to wait: A already pays back $600 on $400. Repeat it, track it, then negotiate on proof.",
+        metrics: { cps: "$20", roas: "1.5" }
+      }
+    ],
+    takeaway: "Cost per sale = fee \xF7 sales and ROAS = revenue \xF7 cost. Cheap reach is not the same as cheap sales."
+  },
+  {
+    id: "brief-rights-gap",
+    group: "Spot the weak point",
+    title: "What does this creator deal leave out?",
+    teaser: "The brief looks complete, but you plan to reuse the video in ads.",
+    lesson: "influencer-campaigns",
+    lessonTitle: lessonBySlug("influencer-campaigns").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("influencer-campaigns").scene,
+    metricLabels: { gap: "Gap" },
+    start: { state: briefBase, metrics: { gap: "?" } },
+    situation: 'A shop agrees a $500 deal with a creator: 1 video and 2 stories, a code ANA10 with a tagged link, a clear "ad" label, and a post date. Next month the shop plans to run the same video as a paid ad on its own account. The agreement says nothing else about the video after the post goes live.',
+    question: "What is the most important thing missing?",
+    options: [
+      {
+        text: "Usage rights in writing: where the video can be reused, for how long, and at what extra fee",
+        verdict: "best",
+        state: { hl: "deal", callout: { node: "deal", text: "rights in writing" }, flows: [fl(["b", "c"], 1.5, "msg", [1, 0.8])] },
+        result: "A creator owns their content unless the deal says otherwise, so reusing it in ads without permission can end in a dispute. Agree the use, the length of time and any fee in writing, and have a professional check the contract.",
+        metrics: { gap: "Usage rights" }
+      },
+      {
+        text: "A tracking code and link, so sales can be tied to the creator",
+        verdict: "bad",
+        state: { hl: "post", calc: ["ANA10 and the tagged link are already in the deal"], flows: [fl(["c", "d"], 1.5, "sale", [0.9, 0.5])] },
+        result: "Tracking is vital, but this deal already has it: code ANA10 and a tagged link. The gap is elsewhere, and the plan to reuse the video is what exposes it.",
+        metrics: { gap: "Already covered" }
+      },
+      {
+        text: "An approval round so the shop can check the draft before it goes live",
+        verdict: "ok",
+        state: { hl: "brief", calc: ["Draft by the 5th, post on the 12th"], flows: [fl(["a", "b", "c"], 1.5, "msg", [1, 0.9, 0.8])] },
+        result: "A good habit, since it catches mistakes before posting, and one round is usually enough. But it does not solve the reuse plan, which is the bigger risk in this deal.",
+        metrics: { gap: "Useful, not first" }
+      },
+      {
+        text: "A script that the creator must read word for word",
+        verdict: "bad",
+        state: { hl: "brief", callout: { node: "brief", text: "leave them their voice" }, flows: [fl(["a", "b"], 1.5, "msg", [0.6, 0.5])] },
+        result: "A rigid script usually makes the post sound like an ad and lowers trust in the creator. A brief gives one message and the must-haves, then leaves their own voice. It also does nothing for the rights gap.",
+        metrics: { gap: "Wrong fix" }
+      }
+    ],
+    takeaway: "Put usage rights in writing before you reuse a creator's content, alongside the code, the label and the dates."
+  }
+];
+
 // src/content/practice.ts
 var funnelBase = {
   show: ["visit", "engaged", "signup", "buy"],
@@ -12713,7 +13221,7 @@ var baseExercises = [
     takeaway: "Use only urgency that is real, and explain the reason for it."
   }
 ];
-var exercises = [...baseExercises, ...moreExercises, ...moreExercises2, ...practiceA, ...practiceB, ...practiceC, ...practiceD, ...practiceE, ...practiceF];
+var exercises = [...baseExercises, ...moreExercises, ...moreExercises2, ...practiceA, ...practiceB, ...practiceC, ...practiceD, ...practiceE, ...practiceF, ...practiceG];
 
 // src/content/tracks.ts
 var tracks = [
@@ -12814,7 +13322,9 @@ var tracks = [
       { title: "Community", slug: "community" },
       { title: "Promo Budgeting", slug: "promo-budgeting" },
       { title: "PR & Press Kits", slug: "pr-and-press-kits" },
-      { title: "Giveaways & Contests", slug: "giveaways-and-contests" }
+      { title: "Giveaways & Contests", slug: "giveaways-and-contests" },
+      { title: "Guerrilla Marketing", slug: "guerrilla-marketing" },
+      { title: "Influencer Campaigns", slug: "influencer-campaigns" }
     ]
   },
   {
