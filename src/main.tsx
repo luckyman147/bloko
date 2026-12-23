@@ -7,6 +7,7 @@ import { LessonPage } from './pages/Lesson'
 import { PracticeHub, PracticePage } from './pages/Practice'
 import { ReportPage } from './pages/Report'
 import { initLang, t, useLang } from './i18n/lang'
+import { updateSeo } from './seo'
 import { useRoute } from './store'
 import './styles.css'
 
@@ -37,6 +38,12 @@ function App() {
   else if (a === 'cheatsheets') page = <CheatsheetsPage />
   else if (a === 'report') page = <ReportPage />
   else page = <LessonPage slug={a} step={Number(b) || 1} />
+
+  const lang = useLang()
+  useEffect(() => {
+    const id = setTimeout(() => updateSeo(route), 0)
+    return () => clearTimeout(id)
+  }, [route.join('/'), lang])
 
   return (
     <>

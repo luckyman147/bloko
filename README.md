@@ -13,6 +13,122 @@ An independent project: the format is inspired by interactive step-by-step expla
 - **Cheatsheets** and a **Progress** page.
 - Progress, stars, theme and language are stored in `localStorage` (`mdt:*`). There is no backend.
 
+## Lessons
+
+Every lesson has 5-6 pages, each with a moving board, a worked example and a scoreboard. Times are reading times.
+
+### MKT 101: Marketing Fundamentals
+
+Customers, positioning, offers and the 4Ps.
+
+1. **What Marketing Really Is** (8 min, 6 pages)
+2. **The 4Ps and 7Ps** (8 min, 5 pages)
+3. **Segmentation & Targeting** (9 min, 5 pages, 1 practice)
+4. **Positioning & Value Proposition** (9 min, 5 pages, 1 practice)
+5. **The Customer Journey** (9 min, 5 pages)
+6. **Pricing Basics** (10 min, 5 pages, 1 practice)
+7. **Brand** (8 min, 5 pages, 1 practice)
+8. **Market Research & Surveys** (9 min, 5 pages)
+9. **Competitor Analysis (SWOT)** (9 min, 5 pages)
+10. **Marketing Plan, Budget & KPIs** (11 min, 5 pages, 1 practice)
+11. **Ethics & Legal Basics** (10 min, 6 pages, 1 practice)
+
+### SAL 120: Selling
+
+From first message to a signed yes.
+
+1. **Prospecting** (9 min, 5 pages, 1 practice)
+2. **Discovery Questions** (9 min, 5 pages, 1 practice)
+3. **Handling Objections** (9 min, 6 pages)
+4. **SPIN & Consultative Selling** (10 min, 5 pages, 1 practice)
+5. **Closing** (8 min, 5 pages)
+6. **Follow-up** (8 min, 5 pages, 1 practice)
+7. **Pipeline Math** (9 min, 5 pages, 1 practice)
+8. **Cold Outreach** (9 min, 5 pages)
+9. **The Pitch & Demo** (9 min, 5 pages, 1 practice)
+10. **Negotiation** (10 min, 5 pages, 1 practice)
+11. **Upsell & Retention** (9 min, 5 pages, 1 practice)
+
+### DIG 210: Online Marketing
+
+Funnels, search, email, ads and analytics.
+
+1. **The Marketing Funnel (AARRR)** (10 min, 6 pages, 2 practice)
+2. **SEO Basics** (9 min, 5 pages)
+3. **Content Marketing** (9 min, 5 pages, 1 practice)
+4. **Email & Lists** (9 min, 5 pages, 1 practice)
+5. **Paid Ads: Auction, CPC, ROAS** (11 min, 5 pages, 1 practice)
+6. **Landing Pages & Conversion** (9 min, 5 pages, 1 practice)
+7. **Analytics & Attribution** (10 min, 5 pages, 1 practice)
+8. **Retargeting** (9 min, 5 pages, 1 practice)
+9. **A/B Testing** (9 min, 5 pages, 1 practice)
+10. **Local SEO & Reviews** (8 min, 5 pages, 1 practice)
+
+### PER 230: Art of Persuasion
+
+Why people say yes, and how to stay honest.
+
+1. **Social Proof, Scarcity & Anchoring** (10 min, 6 pages, 1 practice)
+2. **Reciprocity, Commitment & Liking** (10 min, 6 pages, 1 practice)
+3. **Authority & Unity** (9 min, 5 pages, 1 practice)
+4. **Framing** (8 min, 4 pages, 1 practice)
+5. **Storytelling** (8 min, 5 pages)
+6. **Copywriting: AIDA & PAS** (9 min, 5 pages)
+7. **Loss Aversion & Nudges** (9 min, 5 pages, 1 practice)
+8. **Persuasion vs Manipulation** (9 min, 5 pages, 1 practice)
+
+### PRM 240: Online Promotion
+
+Channels, creators, launches and loops.
+
+1. **Choosing Social Channels** (8 min, 5 pages)
+2. **Influencers & Affiliates** (10 min, 5 pages, 1 practice)
+3. **Planning a Launch** (10 min, 5 pages)
+4. **Viral Loops & Referrals** (10 min, 5 pages, 1 practice)
+5. **Community** (8 min, 5 pages, 1 practice)
+6. **Promo Budgeting** (9 min, 5 pages, 1 practice)
+7. **PR & Press Kits** (9 min, 5 pages, 1 practice)
+8. **Giveaways & Contests** (8 min, 5 pages, 1 practice)
+
+### VID 301: Video Scriptwriting
+
+Hooks, structure and scripts that sell.
+
+1. **Why Video Sells** (8 min, 5 pages, 1 practice)
+2. **Write a 30-Second Video Script** (9 min, 6 pages, 1 practice)
+3. **Script Formats: Ads, Explainers, UGC** (10 min, 5 pages)
+4. **Founder Story & Testimonials** (10 min, 5 pages, 1 practice)
+5. **Short-form vs Long-form** (9 min, 5 pages, 1 practice)
+6. **Product Demo Scripts** (9 min, 5 pages, 1 practice)
+7. **Script Review Checklist** (8 min, 5 pages, 1 practice)
+
+### PRD 310: Shooting & Production
+
+Gear, light, sound, shots and editing.
+
+1. **Plan a Shoot Day** (11 min, 6 pages)
+2. **Gear on a Budget** (10 min, 5 pages, 1 practice)
+3. **Framing & Shot Types** (9 min, 5 pages)
+4. **Lighting** (9 min, 5 pages)
+5. **Sound** (10 min, 5 pages, 1 practice)
+6. **Directing Non-actors** (9 min, 5 pages, 1 practice)
+7. **Editing & Pacing** (9 min, 5 pages, 1 practice)
+8. **Captions, Thumbnails & Export** (9 min, 5 pages, 1 practice)
+
+### CAM 401: Big Projects & Campaigns
+
+Crew, budgets, scene prep and approvals.
+
+1. **Brief & Creative Concept** (10 min, 5 pages, 1 practice)
+2. **The Production Budget** (10 min, 5 pages, 1 practice)
+3. **Crew Roles** (10 min, 5 pages)
+4. **Scheduling a Multi-day Shoot** (11 min, 5 pages, 1 practice)
+5. **Preparing Scenes: Breakdowns & Lists** (9 min, 5 pages)
+6. **Casting & Releases** (10 min, 5 pages, 1 practice)
+7. **Risk & Insurance** (10 min, 5 pages, 1 practice)
+8. **Approvals & Feedback Rounds** (9 min, 5 pages, 1 practice)
+9. **Launch & Measure a Video Campaign** (11 min, 6 pages, 1 practice)
+
 ## Run
 
 ```
@@ -51,6 +167,13 @@ New or changed English text needs new entries in `fr.json` and `ar.json`; missin
 3. Validate with `node tools/check-chunk.cjs cNN both`, then merge with `node tools/merge.cjs`.
 
 The French and Arabic text has not been reviewed by native speakers yet.
+
+## SEO
+
+- `index.html` has the title, description, keywords, robots, theme colour, Open Graph and Twitter tags, two JSON-LD blocks (`WebSite`, `Course`) and a `<noscript>` summary.
+- `src/seo.ts` updates the description and share tags for every page and language (a lesson uses its hook as the description) and `<html lang dir>` follows the chosen language.
+- `public/robots.txt` allows crawling; `public/favicon.svg` is the icon.
+- Known limit: pages use `#/` hash routes, which search engines treat as one page. Real per-lesson indexing needs path routes (`/lesson/slug`), a host rewrite to `index.html`, a sitemap with the final domain, and pre-rendering. Not done yet.
 
 ## Design
 
