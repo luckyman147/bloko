@@ -20,6 +20,11 @@ export const tracks: Track[] = [
       { title: 'Competitor Analysis (SWOT)', slug: 'swot-and-competitors' },
       { title: 'Marketing Plan, Budget & KPIs', slug: 'marketing-plan-kpis' },
       { title: 'Ethics & Legal Basics', slug: 'ethics-and-legal-basics' },
+      { title: 'Types of Marketing', slug: 'types-of-marketing' },
+      { title: 'B2B Marketing', slug: 'b2b-marketing' },
+      { title: 'B2C Marketing', slug: 'b2c-marketing' },
+      { title: 'Buyer Personas', slug: 'buyer-personas' },
+      { title: 'Segmentation Models', slug: 'segmentation-models' },
     ],
   },
   {
@@ -59,6 +64,8 @@ export const tracks: Track[] = [
       { title: 'Retargeting', slug: 'retargeting' },
       { title: 'A/B Testing', slug: 'ab-testing' },
       { title: 'Local SEO & Reviews', slug: 'local-seo-and-reviews' },
+      { title: 'Meta Business Suite & Pixel', slug: 'meta-business-basics' },
+      { title: 'Build the Perfect Meta Campaign', slug: 'perfect-meta-campaign' },
     ],
   },
   {

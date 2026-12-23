@@ -7792,6 +7792,1087 @@ Change **one** thing at a time (the first seconds, the thumbnail, the link text,
 };
 var lessonsF = [risk, approvals, campaign];
 
+// src/content/lessonsG.ts
+var typesScene = {
+  id: "types-of-marketing-map",
+  nodes: [
+    { id: "goal", x: 110, y: 220, label: "Your goal", sub: "what you need", icon: "Target", tone: "blue" },
+    { id: "owned", x: 400, y: 90, label: "Owned", sub: "site, email", icon: "Mail", tone: "mint" },
+    { id: "paid", x: 400, y: 220, label: "Paid", sub: "ads, sponsors", icon: "DollarSign", tone: "yellow" },
+    { id: "earned", x: 400, y: 350, label: "Earned", sub: "press, reviews", icon: "Star", tone: "violet" },
+    { id: "out", x: 690, y: 220, label: "Customers", sub: "who say yes", icon: "ShoppingCart", tone: "coral" }
+  ],
+  links: [
+    { id: "g1", from: "goal", to: "owned" },
+    { id: "g2", from: "goal", to: "paid" },
+    { id: "g3", from: "goal", to: "earned" },
+    { id: "o1", from: "owned", to: "out" },
+    { id: "o2", from: "paid", to: "out" },
+    { id: "o3", from: "earned", to: "out" }
+  ]
+};
+var b2bScene = chain5("b2b-marketing-pipeline", [
+  ["lead", "Leads", "show interest", "Users"],
+  ["mql", "MQL", "marketing ready", "Mail"],
+  ["sql", "SQL", "sales ready", "Handshake"],
+  ["prop", "Proposal", "sent", "FileText"],
+  ["won", "Won", "signed deal", "CircleCheck"]
+]);
+var b2cScene = chain5("b2c-marketing-loop", [
+  ["see", "Sees it", "ad, post, shelf", "Eye"],
+  ["trust", "Trusts it", "reviews, brand", "Star"],
+  ["buy", "Buys", "first order", "ShoppingCart"],
+  ["again", "Buys again", "repeat order", "Repeat"],
+  ["tell", "Tells friends", "word of mouth", "Heart"]
+]);
+var types = {
+  slug: "types-of-marketing",
+  track: "fundamentals",
+  title: "Types of Marketing",
+  minutes: 9,
+  level: "Beginner",
+  hook: "There are dozens of ways to market. A simple map shows what exists, and a few questions tell you which to try first.",
+  learn: [
+    { text: "Why a map of marketing types helps", step: 1 },
+    { text: "The difference between paid, owned and earned media", step: 2 },
+    { text: "The main kinds of marketing and inbound vs outbound", step: 3 },
+    { text: "How to choose by goal, budget and audience", step: 4 },
+    { text: "Why trying everything at once fails", step: 5 }
+  ],
+  metrics: [
+    { id: "budget", label: "Monthly budget", icon: "DollarSign" },
+    { id: "picked", label: "Types chosen", icon: "Target" },
+    { id: "share", label: "Biggest share", icon: "Percent" }
+  ],
+  scene: typesScene,
+  cheat: [
+    "Start from the goal, then the audience, then the budget. The type comes last.",
+    "Owned media you control, paid media you rent, earned media others give you.",
+    "Inbound pulls people in with help. Outbound reaches out first.",
+    "Pick one or two types and run them for a full cycle before adding more.",
+    "Match the type to where your buyers already look."
+  ],
+  steps: [
+    {
+      tag: "PROBLEM",
+      title: "So many types, no map",
+      body: `Content, SEO, ads, social, email, influencers, events, PR, cold calls, flyers. A beginner hears about all of them at once and does not know where to start.
+
+Every type is a **different way to get a message in front of the right person**. They differ in speed, cost, and how much trust they build. None is best for everyone.
+
+A map helps you see the options before you commit.`,
+      example: {
+        label: "Example (illustrative)",
+        text: `A new bakery owner reads that she "must" be on TikTok, run Google ads, send a newsletter and sponsor the school fair. She has $1,200 a month and eight hours a week. She cannot do it all, and she does not yet know which one fits.`
+      },
+      state: {
+        hl: "goal",
+        flows: [fl(["g1"], 1.2, "msg"), fl(["g2"], 1.2, "msg"), fl(["g3"], 1.2, "msg")]
+      }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Paid, owned and earned",
+      body: `The fastest way to sort the types is by **who controls the channel**.
+
+- **Paid:** you pay to use someone else's space. Search ads, social ads, sponsorships. Fast, but it stops when you stop paying.
+- **Owned:** you control it. Your website, blog, email list, shop window. Slow to build, cheap to keep.
+- **Earned:** others spread it for you. Press, reviews, word of mouth, shares. Cannot be bought directly, and builds the most trust.`,
+      example: {
+        label: "Example (illustrative)",
+        text: `The bakery pays for a local Instagram ad (paid), writes a weekly email with the menu (owned), and a food blogger posts about the sourdough (earned). One loaf, three routes to the customer.`
+      },
+      note: { label: "Key idea", text: "Paid brings speed. Owned brings control. Earned brings trust. Most good plans use a mix." },
+      state: {
+        hl: "owned",
+        labels: { owned: "you control it", paid: "you rent it", earned: "others give it" },
+        flows: [fl(["g1", "o1"], 1.5, "sale", [0.8, 0.5]), fl(["g2", "o2"], 2, "sale", [0.8, 0.4]), fl(["g3", "o3"], 0.8, "sale", [0.8, 0.7])]
+      }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "The main kinds, in plain words",
+      body: `- **Content and SEO:** useful articles and videos that search engines show. Slow, lasting.
+- **Paid search and social ads:** instant reach, priced per click or view.
+- **Social media:** posts and community. Good for discovery and brand.
+- **Email:** messages to people who said yes. Cheap and direct.
+- **Influencer and affiliate:** creators and partners promote you, often for a fee or commission.
+- **Referral and word of mouth:** customers bring customers.
+- **Events, partnerships, PR:** meet people in person, share audiences, earn press.
+- **Outbound sales, offline, guerrilla:** direct outreach, flyers, signs, stunts.
+
+**Inbound** pulls people in by helping them. **Outbound** reaches out first.`,
+      example: {
+        label: "Inbound vs outbound",
+        text: `Inbound: a plumber writes "how to bleed a radiator" and gets calls from people who searched it.
+Outbound: a plumber knocks on doors in a cold street. Both can work. Inbound is slower to start and cheaper per customer.`
+      },
+      state: {
+        hl: "paid",
+        callout: { node: "paid", text: "Reach out, or pull in" },
+        flows: [fl(["g1"], 1.5, "msg"), fl(["g2"], 1.5, "msg"), fl(["g3"], 1.5, "msg")]
+      }
+    },
+    {
+      tag: "EXAMPLE",
+      title: "Choose by goal, audience and budget",
+      body: `Ask three questions, in this order.
+
+1. **Goal:** awareness, leads, sales, or repeat orders?
+2. **Audience:** where do these people already spend time?
+3. **Budget:** how much money and how many hours do you really have?
+
+Then pick the one or two types that fit all three, and put most of the money there.`,
+      example: {
+        label: "Worked example (illustrative)",
+        text: `Bakery goal: 40 new weekly customers within 3 months.
+Audience: people within 3 km, aged 25 to 45, active on Instagram and Google Maps.
+Budget: $1,200 a month.
+
+Pick two: local social ads (60%) and email plus loyalty card (25%), plus 15% for flyers at the school.
+$1,200 \xD7 60% = $720 ads
+$1,200 \xD7 25% = $300 email and cards
+$1,200 \xD7 15% = $180 flyers`
+      },
+      note: { label: "Try it", text: "Write your goal, audience and budget in one line each. Cross out every type that does not fit all three." },
+      state: {
+        hl: "paid",
+        calc: ["$1,200 \xD7 60% = $720 ads", "$1,200 \xD7 25% = $300 email, cards", "$1,200 \xD7 15% = $180 flyers"],
+        labels: { owned: "25% of budget", paid: "60% of budget", earned: "15% of budget" },
+        meters: { owned: 0.25, paid: 0.6, earned: 0.15 },
+        flows: [fl(["g2", "o2"], 2, "sale", [0.9, 0.5])]
+      },
+      metrics: { budget: "$1,200", picked: "3", share: "60%" }
+    },
+    {
+      tag: "PITFALL",
+      title: "Doing all of them at once",
+      body: `The common mistake is to launch five types in the same week. Time and money get split so thin that none of them works, and you cannot tell which one would have.
+
+- Run **one or two** types for a full cycle, often 8 to 12 weeks.
+- Keep notes on cost and results for each.
+- Add a new type only when the first has a steady, measured result.`,
+      example: {
+        label: "Before and after",
+        text: `Before: $1,200 split across ads, a blog, influencers, a podcast and flyers. $240 each, and no clear result from any.
+
+After: $900 on local ads and $300 on email for 10 weeks. One clear winner, then a second test.`
+      },
+      state: {
+        hl: "out",
+        callout: { node: "out", text: "Focus beats spread" },
+        flows: [fl(["g2", "o2"], 2, "sale", [0.9, 0.6])]
+      }
+    }
+  ]
+};
+var b2b = {
+  slug: "b2b-marketing",
+  track: "fundamentals",
+  title: "B2B Marketing",
+  minutes: 10,
+  level: "Intermediate",
+  hook: "When you sell to a company, a group decides, the sale takes months, and proof matters more than flair.",
+  learn: [
+    { text: "How B2B buying differs from selling to one person", step: 1 },
+    { text: "The buying committee and the proof each role needs", step: 2 },
+    { text: "The main B2B channels and ABM", step: 3 },
+    { text: "How to count a pipeline from lead to deal", step: 4 },
+    { text: "How to align sales and marketing on qualification", step: 5 }
+  ],
+  metrics: [
+    { id: "leads", label: "Leads", icon: "Users" },
+    { id: "deals", label: "Deals won", icon: "Handshake" },
+    { id: "rev", label: "Yearly revenue", icon: "DollarSign" }
+  ],
+  scene: b2bScene,
+  cheat: [
+    "Several people decide: user, champion, economic buyer, blocker. Speak to each.",
+    "Expect long cycles and higher prices. Trust is the product.",
+    "Proof wins: case studies, numbers, references, clear ROI.",
+    "MQL means marketing thinks they fit. SQL means sales agrees. Write the rules down.",
+    "Pipeline maths: leads \xD7 each stage rate \xD7 average deal size."
+  ],
+  steps: [
+    {
+      tag: "PROBLEM",
+      title: "Selling to a business is not selling to a person",
+      body: `A business buyer is spending **company money**, so mistakes can cost them their job. That changes everything.
+
+- Several people take part in the decision.
+- Prices are higher, and the sale can take weeks or months.
+- Buyers compare, ask for references, and need a reason they can defend to their boss.
+
+The message is less "you will love it" and more "here is the risk we remove and the number we improve".`,
+      example: {
+        label: "Example (illustrative)",
+        text: `A company sells booking software to gyms for $500 a month. The gym owner likes the demo, but the manager, the accountant and the front desk team all have a say. The first call is in March and the contract is signed in June.`
+      },
+      state: { hl: "lead", counts: true, unit: 10, flows: [fl(["a"], 3, "lead", [0.5])] }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Know the buying committee and give each proof",
+      body: `Most B2B deals involve four kinds of people.
+
+- **User:** will use it daily. Cares about ease.
+- **Champion:** likes it and pushes inside. Give them tools to sell it.
+- **Economic buyer:** signs the budget. Cares about return and risk.
+- **Blocker:** worried about security, cost or change. Answer their worry early.
+
+Trust comes from **proof**: case studies with real numbers, references, free trials and a clear ROI.`,
+      example: {
+        label: "What proof looks like",
+        text: `"A gym in Leeds cut missed bookings from 18% to 7% in 3 months. At 400 bookings a month that is 44 more kept sessions."
+
+A one-page case study like this helps the champion and the economic buyer in the same sentence.`
+      },
+      note: { label: "Key idea", text: "Give your champion what they need to win the argument when you are not in the room." },
+      state: {
+        hl: "prop",
+        labels: { prop: "case study, ROI" },
+        flows: [fl(["c"], 2, "msg", [0.7]), fl(["d"], 1.2, "lead", [0.4])]
+      }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "B2B channels: LinkedIn, email, webinars, ABM",
+      body: `Go where professionals already look for work answers.
+
+- **LinkedIn:** organic posts and targeted ads by job title and company size.
+- **Email:** useful guides and short sequences to people who opted in.
+- **Webinars and events:** show expertise and collect interested leads.
+- **Content and search:** guides that answer the questions buyers ask before they talk to anyone.
+- **Account-based marketing (ABM):** pick a short list of ideal companies and aim everything at them, by name.`,
+      example: {
+        label: "Example (illustrative)",
+        text: `The gym software company lists 50 gym chains it wants. Sales emails the owners, LinkedIn ads show only to those companies, and a webinar "Cut no-shows" is sent to their managers. Fewer people, but every one matters.`
+      },
+      state: {
+        hl: "mql",
+        callout: { node: "mql", text: "Right people, not most people" },
+        flows: [fl(["a"], 2.5, "lead", [0.6]), fl(["b"], 1.2, "msg", [0.5])]
+      }
+    },
+    {
+      tag: "EXAMPLE",
+      title: "Count the pipeline",
+      body: `Pipeline maths turns channel results into revenue. Multiply the leads by the rate at each stage, then by the average deal size.
+
+- **MQL:** a lead marketing judges a good fit and interested.
+- **SQL:** an MQL that sales has talked to and accepts as a real chance.`,
+      example: {
+        label: "Worked example (illustrative)",
+        text: `400 leads a quarter.
+Lead to MQL 30%: 400 \xD7 30% = 120
+MQL to SQL 40%: 120 \xD7 40% = 48
+SQL to proposal 75%: 48 \xD7 75% = 36
+Proposal to won 33%: 36 \xD7 33% = 12 deals
+Average deal $6,000 a year: 12 \xD7 $6,000 = $72,000.
+
+If marketing spent $18,000, cost per deal is $18,000 \xF7 12 = $1,500.`
+      },
+      state: {
+        hl: "won",
+        counts: true,
+        unit: 10,
+        calc: ["400 \xD7 30% \xD7 40% = 48 SQL", "48 \xD7 75% \xD7 33% = 12 deals", "12 \xD7 $6,000 = $72,000"],
+        flows: [fl(["a", "b", "c", "d"], 3, "sale", [0.3, 0.4, 0.75, 0.33])]
+      },
+      metrics: { leads: "400", deals: "12", rev: "$72,000" }
+    },
+    {
+      tag: "PITFALL",
+      title: "Marketing and sales that do not agree",
+      body: `Marketing hands over lots of "leads". Sales says they are poor and ignores them. Marketing says sales is slow. Both are partly right, because **nobody agreed what a good lead is**.
+
+- Write the MQL and SQL rules together: company size, role, need, timing.
+- Agree how fast sales follows up, for example within one working day.
+- Meet monthly and review which leads became deals, then fix the rules.`,
+      note: { label: "Pitfall", text: "Counting leads without counting deals rewards volume over quality." },
+      state: {
+        hl: "sql",
+        callout: { node: "sql", text: "One shared definition" },
+        flows: [fl(["b"], 2, "lead", [0.4]), fl(["c"], 1.5, "lead", [0.75])]
+      },
+      metrics: { leads: "400", deals: "12" }
+    }
+  ]
+};
+var b2c = {
+  slug: "b2c-marketing",
+  track: "fundamentals",
+  title: "B2C Marketing",
+  minutes: 9,
+  level: "Beginner",
+  hook: "When you sell to consumers, decisions are quick and emotional, so brand, proof and repeat purchase do most of the work.",
+  learn: [
+    { text: "How consumers decide, and how B2C compares with B2B", step: 1 },
+    { text: "How brand, story and short video earn attention", step: 2 },
+    { text: "How reviews, promotions and pricing psychology help", step: 3 },
+    { text: "How to calculate conversion and repeat purchase", step: 4 },
+    { text: "How to avoid discount habits and build loyalty", step: 5 }
+  ],
+  metrics: [
+    { id: "orders", label: "First orders", icon: "ShoppingCart" },
+    { id: "repeat", label: "Repeat orders", icon: "Repeat" },
+    { id: "rev", label: "Revenue", icon: "DollarSign" }
+  ],
+  scene: b2cScene,
+  cheat: [
+    "Consumers choose fast and feel first. Make the next step easy and the benefit clear.",
+    "Impulse buys need a spark and low risk. Considered buys need proof and comparison.",
+    "Tell a story people remember. Show it in short video where they scroll.",
+    "Reviews and photos from real buyers beat your own claims.",
+    "Count repeat orders. Keeping a customer is cheaper than finding a new one."
+  ],
+  steps: [
+    {
+      tag: "PROBLEM",
+      title: "Consumers decide fast and feel first",
+      body: `Most consumer purchases take minutes or seconds. People decide on feeling, then justify with reasons.
+
+- **Impulse purchases** (a snack, a phone case): low price, low risk, a quick spark is enough.
+- **Considered purchases** (a mattress, a laptop): higher price, so people read reviews and compare.
+
+Your job is to match the type. Make impulse buys easy. Give considered buys proof and time.`,
+      example: {
+        label: "B2B vs B2C",
+        text: `B2C: one buyer or a family, minutes to weeks, emotion plus price, reviews and social, lower value per sale.
+B2B: a committee, weeks to months, return on investment, case studies and sales calls, higher value per sale.
+
+Same skill, different pace and proof.`
+      },
+      state: { hl: "see", counts: true, unit: 10, flows: [fl(["a"], 3, "view", [0.5])] }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Brand, story and short video",
+      body: `When products look alike, people pick the one they **remember and like**. That is brand: the feeling and the promise behind the name.
+
+- A clear **story**: who you help, what you stand for, why you exist.
+- **Short video** (15 to 45 seconds) on social platforms: show the product being used, a face, a result.
+- Be consistent in look and voice, so people know you at a glance.`,
+      example: {
+        label: "Example (illustrative)",
+        text: `A small candle brand posts 20-second clips of pouring wax in a home kitchen, with the founder's voice. People remember "the candles from the kitchen" more than any ad slogan.`
+      },
+      note: { label: "Key idea", text: "Do not just show the product. Show the moment it improves." },
+      state: { hl: "see", callout: { node: "see", text: "Be remembered, not just seen" }, flows: [fl(["a"], 2.5, "view", [0.6])] }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Reviews, promotions and price psychology",
+      body: `People trust other buyers more than brands, so **reviews, photos and ratings** are your strongest proof. Ask every happy customer.
+
+Promotions work when they have a reason and an end date: a launch offer, a bundle, free delivery over a set amount.
+
+Pricing psychology is useful, not magic:
+- $19 feels lower than $20.
+- A crossed-out "was" price shows a gain, but only if it was real.
+- Three options make the middle one look sensible.`,
+      example: {
+        label: "Before and after",
+        text: `Before: "Best candles in town. Buy now!"
+After: "4.8 stars from 312 buyers. Free delivery over $35. Launch offer ends Sunday."`
+      },
+      state: { hl: "trust", labels: { trust: "4.8 stars, 312 reviews" }, flows: [fl(["a"], 2, "view", [0.7]), fl(["b"], 1.5, "lead", [0.6])] }
+    },
+    {
+      tag: "EXAMPLE",
+      title: "Count conversion and repeat purchase",
+      body: `Two numbers tell most of the B2C story: **conversion rate** (visitors who buy) and **repeat rate** (buyers who come back). Many small shops make more profit from the second than the first.`,
+      example: {
+        label: "Worked example (illustrative)",
+        text: `2,000 visitors a month.
+Conversion 2.5%: 2,000 \xD7 2.5% = 50 first orders.
+Average order $30: 50 \xD7 $30 = $1,500.
+Repeat rate 30%: 50 \xD7 30% = 15 repeat orders = $450.
+Total: 65 orders and $1,950, or 1.3 orders per customer.
+
+Raise repeat from 30% to 40% and you get 5 more orders: $150 extra, with no new ad spend.`
+      },
+      state: {
+        hl: "again",
+        counts: true,
+        unit: 10,
+        calc: ["2,000 \xD7 2.5% = 50 first orders", "50 \xD7 30% = 15 repeat orders", "65 orders \xD7 $30 = $1,950"],
+        flows: [fl(["a", "b"], 3, "view", [0.3, 0.08]), fl(["c"], 1.2, "sale", [0.3])]
+      },
+      metrics: { orders: "50", repeat: "15", rev: "$1,950" }
+    },
+    {
+      tag: "PITFALL",
+      title: "Discounts as a habit, loyalty as a plan",
+      body: `Constant sales teach customers to wait. Margin shrinks and the brand looks cheap.
+
+- Use discounts for a reason: a launch, a bundle, a first order.
+- Build loyalty with **small rewards**: a stamp card, early access, a thank-you note, a reminder when it is time to reorder.
+- Make it easy to share: a referral code, a review request after delivery.`,
+      note: { label: "Pitfall", text: "If every order needs a discount, people are buying the discount, not you." },
+      state: { hl: "tell", callout: { node: "tell", text: "Happy buyers bring buyers" }, flows: [fl(["d"], 1.5, "sale", [0.5])] }
+    }
+  ]
+};
+var lessonsG = [types, b2b, b2c];
+
+// src/content/lessonsH.ts
+var personaScene = chain5("buyer-personas-flow", [
+  ["evid", "Evidence", "talk, tickets, data", "Search"],
+  ["pat", "Patterns", "what repeats", "Eye"],
+  ["pers", "Persona", "one page", "User"],
+  ["copy", "Copy", "their words", "Type"],
+  ["chan", "Channels", "where they look", "Megaphone"]
+]);
+var segModelScene = {
+  id: "segmentation-models-flow",
+  h: 350,
+  nodes: [
+    { id: "mkt", x: 140, y: 95, label: "Market", sub: "everyone nearby", icon: "Globe", tone: "blue", crowd: true },
+    { id: "split", x: 400, y: 95, label: "Split", sub: "pick a model", icon: "Divide", tone: "violet" },
+    { id: "test", x: 660, y: 95, label: "Test", sub: "five checks", icon: "ClipboardCheck", tone: "yellow" },
+    { id: "size", x: 660, y: 245, label: "Size", sub: "simple arithmetic", icon: "DollarSign", tone: "coral" },
+    { id: "pick", x: 400, y: 245, label: "Target", sub: "start with one", icon: "Target", tone: "mint" }
+  ],
+  links: [
+    { id: "a", from: "mkt", to: "split" },
+    { id: "b", from: "split", to: "test" },
+    { id: "c", from: "test", to: "size" },
+    { id: "d", from: "size", to: "pick" }
+  ]
+};
+var personas = {
+  slug: "buyer-personas",
+  track: "fundamentals",
+  title: "Buyer Personas",
+  minutes: 10,
+  level: "Beginner",
+  hook: "A persona is a short, evidence-based picture of one kind of buyer. Done well, it tells you what to say and where to say it.",
+  learn: [
+    { text: "What a persona is, and what it is not", step: 1 },
+    { text: "How to build one from real evidence", step: 2 },
+    { text: "The fields that matter, with a worked example", step: 3 },
+    { text: "Jobs-to-be-done, negative personas and B2B", step: 4 },
+    { text: "How to use a persona, and the stereotype trap", step: 5 }
+  ],
+  metrics: [
+    { id: "src", label: "Evidence sources", icon: "Library" },
+    { id: "quotes", label: "Customer quotes", icon: "Users" },
+    { id: "pers", label: "Personas", icon: "User" }
+  ],
+  scene: personaScene,
+  cheat: [
+    "A persona is a summary of patterns in real customers, not a made-up character.",
+    "Build it from at least five conversations plus tickets, reviews and data.",
+    "Fields that matter: goal, trigger, pains, objections, where they look, who decides, their words.",
+    "Write the job they hire your product to do, not only who they are.",
+    "Name a negative persona: the person you are not trying to win.",
+    "Check every persona claim against evidence. Stereotypes are not evidence."
+  ],
+  steps: [
+    {
+      tag: "PROBLEM",
+      title: "A persona is a summary of patterns, not a character",
+      body: `A **buyer persona** is a short description of one type of customer, built from what real customers said and did. Its job is simple: help everyone on the team make the same decision about words, offers and channels.
+
+It is **not** a stock photo with a name and a hobby list. "Marketing Mia, 32, loves yoga and lattes" tells you nothing about why she buys.
+
+A useful persona answers one question: what would this person need to hear to say yes?`,
+      example: {
+        label: "Example (illustrative)",
+        text: `A bakery says "our customer is a woman aged 25 to 45". That is a demographic, and it does not help write a single sign. The persona "office organiser who must feed 12 people by Friday and cannot get it wrong" does.`
+      },
+      note: { label: "Key idea", text: "Describe motivation and situation first. Age and gender rarely explain a purchase." },
+      state: { hl: "pers", flows: [fl(["a"], 2, "view", [0.9]), fl(["b"], 1.5, "msg")] }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Build it from evidence you already have",
+      body: `Start with what is near you. Each source shows a different side of the buyer.
+
+- **Interviews:** five to eight short calls with recent customers. Ask what happened before they bought.
+- **Support tickets and chats:** the exact questions and complaints.
+- **Reviews:** yours and your competitors', for words and disappointments.
+- **Sales calls and emails:** objections and the questions asked before a yes.
+- **Analytics:** which pages, searches and sources the buyers used.
+
+Highlight phrases that repeat. A pattern is something you hear **three or more times**.`,
+      example: {
+        label: "Worked example (illustrative)",
+        text: `Sources: 6 interviews, 40 support tickets, 25 reviews, 10 sales emails.
+In 11 of the 40 tickets: "Can you deliver by Thursday?"
+In 9 of the 25 reviews: "Arrived on time for our meeting."
+
+Pattern: timing matters more than price for this group.`
+      },
+      state: {
+        hl: "evid",
+        calc: ["6 interviews + 40 tickets", "+ 25 reviews + 10 emails", "= 4 sources, 81 pieces of evidence"],
+        flows: [fl(["a"], 2, "msg"), fl(["b"], 1.2, "lead", [0.5])]
+      },
+      metrics: { src: "4", quotes: "81" }
+    },
+    {
+      tag: "EXAMPLE",
+      title: "The fields that matter, in one page",
+      body: `Keep the persona to a page. Use these fields and cut the rest.
+
+- **Goal:** what they are trying to get done.
+- **Trigger:** the event that makes them start looking.
+- **Pains:** what is hard or risky today.
+- **Objections:** reasons they might not choose you.
+- **Where they look:** places they search and ask.
+- **Who decides:** who uses it, who pays, who can veto.
+- **Their words:** phrases copied from real quotes.`,
+      example: {
+        label: "Short persona (illustrative): the office organiser",
+        text: `Goal: feed 12 colleagues on Friday without fuss.
+Trigger: a client visit was just added to the calendar.
+Pains: late delivery, forgotten allergies, no invoice.
+Objections: "Is it too expensive for a lunch?"
+Where they look: Google Maps search, a colleague's tip.
+Who decides: she picks, the manager approves above $150.
+Their words: "order by Wednesday", "something for everyone".`
+      },
+      state: { hl: "pers", flows: [fl(["b"], 1.5, "msg"), fl(["c"], 2, "lead", [0.6])] }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Jobs, negative personas and B2B",
+      body: `**Jobs-to-be-done:** people "hire" a product to make progress. Write it as: *When [situation], I want to [motivation], so I can [outcome].* The job often matters more than the person.
+
+**Negative persona:** the buyer you should not chase, for example a bargain hunter who will never pay your price or someone who needs a feature you will not build. It stops you wasting ads.
+
+**B2B:** there are several people. Write a persona for the **user**, the **buyer** who holds the budget, and any **blocker** such as IT or legal. Each has different goals and objections.`,
+      example: {
+        label: "Job statement (illustrative)",
+        text: `When a client visit is added to my calendar, I want food ordered in two minutes, so I look organised and do not spend my morning on it.
+
+Negative persona: the person who only wants the cheapest sandwich platter and compares five prices.`
+      },
+      note: { label: "B2B tip", text: "If the user and the buyer are different people, your page must speak to both." },
+      state: { hl: "pat", callout: { node: "pat", text: "Job, not just person" }, flows: [fl(["a"], 1.5, "view"), fl(["b"], 1.5, "msg")] }
+    },
+    {
+      tag: "PITFALL",
+      title: "Use it in copy and channels, and avoid stereotypes",
+      body: `Put the persona to work. Open the copy with the **trigger**. Use **their words** in headlines. Answer the top **objection** near the button. Pick channels from **where they look**, not from where you are comfortable.
+
+The pitfall is inventing a persona from stereotypes, such as "young people use TikTok". If you cannot point to a quote, a ticket or a data point behind a line, mark it as a guess and test it.`,
+      example: {
+        label: "Before and after",
+        text: `Before: "Delicious catering for every occasion."
+After: "Lunch for 12, ordered by Wednesday, with an invoice and every allergy labelled."
+
+The second line uses the trigger, the pains and her own words.`
+      },
+      note: { label: "Try it", text: "Mark each line of your persona as Evidence or Guess. Turn every Guess into a question for your next customer call." },
+      state: {
+        hl: "chan",
+        callout: { node: "chan", text: "Go where they look" },
+        flows: [fl(["c"], 1.5, "msg"), fl(["d"], 2, "sale", [0.7])]
+      },
+      metrics: { pers: "1" }
+    }
+  ]
+};
+var segModels = {
+  slug: "segmentation-models",
+  track: "fundamentals",
+  title: "Segmentation Models",
+  minutes: 11,
+  level: "Intermediate",
+  hook: "There are many ways to split a market. Learn the main models, test each segment, and size it with simple arithmetic.",
+  learn: [
+    { text: "The main segmentation models", step: 1 },
+    { text: "B2B firmographics and needs-based splits", step: 2 },
+    { text: "RFM scoring with a small table", step: 3 },
+    { text: "Five tests for a segment worth targeting", step: 4 },
+    { text: "How to size a segment, and the tiny segment trap", step: 5 }
+  ],
+  metrics: [
+    { id: "score", label: "RFM score", icon: "Star" },
+    { id: "seg", label: "Segment size", icon: "Users" },
+    { id: "rev", label: "Yearly revenue", icon: "DollarSign" }
+  ],
+  scene: segModelScene,
+  cheat: [
+    "Models: demographic, geographic, psychographic, behavioural, needs-based, firmographic.",
+    "Behaviour splits by usage, loyalty and purchase stage predict action best.",
+    "RFM: score Recency, Frequency and Monetary value from 1 to 5.",
+    "A good segment is measurable, reachable, big enough, different and profitable.",
+    "Size = market \xD7 share that fits \xD7 share you can reach \xD7 share you win \xD7 value.",
+    "Start with a few segments. Many tiny ones cost more than they earn."
+  ],
+  steps: [
+    {
+      tag: "TECHNIQUE",
+      title: "Six ways to split a market",
+      body: `Segmentation divides a market into groups that respond differently. The existing lesson on segmentation covers why. Here are the models in more depth.
+
+- **Demographic:** age, income, job, household.
+- **Geographic:** city, neighbourhood, climate, language.
+- **Psychographic:** values, interests, attitudes.
+- **Behavioural:** usage level, loyalty, purchase stage, occasion.
+- **Needs-based:** the problem they want solved.
+- **Firmographic (B2B):** company size, industry, role.
+
+Behaviour and needs usually predict purchases better than demographics.`,
+      example: {
+        label: "Example: a local gym (illustrative)",
+        text: `Demographic: adults 25 to 40.
+Geographic: within 3 km.
+Behavioural: members who visited 8+ times last month.
+Needs-based: "I want to be fit for my wedding in 4 months".
+
+The last two tell you what to say, the first two only whom to say it to.`
+      },
+      state: { hl: "split", flows: [fl(["a"], 2, "view", [0.9]), fl(["b"], 1.5, "lead", [0.6])] }
+    },
+    {
+      tag: "EXAMPLE",
+      title: "Behaviour, needs and B2B firmographics",
+      body: `Behavioural splits are practical because you can measure them.
+
+- **Usage:** heavy, light, non-users.
+- **Loyalty:** first-time, repeat, lapsed.
+- **Purchase stage:** just browsing, comparing, ready to buy.
+
+In B2B, **firmographics** play the role of demographics: company size, industry and the role of the person you talk to. A 5-person studio and a 500-person firm buy differently even in the same industry.`,
+      example: {
+        label: "Example: accounting software (illustrative)",
+        text: `Size: freelancers vs 10 to 50 staff.
+Industry: creative studios vs building firms.
+Role: owner (cares about cost) vs finance lead (cares about reports).
+
+Three different headlines for the same product.`
+      },
+      note: { label: "Key idea", text: 'Use two or three variables at once, for example "owners of 10 to 50 person studios who are comparing tools".' },
+      state: { hl: "split", callout: { node: "split", text: "Mix two or three variables" }, flows: [fl(["a"], 1.5, "msg"), fl(["b"], 1.5, "lead")] }
+    },
+    {
+      tag: "EXAMPLE",
+      title: "RFM: score customers by what they did",
+      body: `**RFM** ranks existing customers by three behaviours:
+
+- **Recency:** how recently they bought.
+- **Frequency:** how often they buy.
+- **Monetary:** how much they spend.
+
+Give each a score from 1 (weak) to 5 (strong), then read the pattern. 5-5-5 is your best customers. 1-3-3 bought a while ago and is slipping away.`,
+      example: {
+        label: "Worked scoring (illustrative)",
+        text: `Customer | Last order | Orders/yr | Spend | R F M | Sum
+Anna | 4 days | 14 | $620 | 5 5 5 | 15
+Ben | 20 days | 6 | $240 | 4 3 3 | 10
+Cara | 200 days | 5 | $300 | 1 3 3 | 7
+Dev | 10 days | 1 | $30 | 5 1 1 | 7
+
+Anna: reward and ask for referrals. Cara: win-back offer. Dev: help him buy a second time.`
+      },
+      state: {
+        hl: "size",
+        calc: ["Anna 5 + 5 + 5 = 15", "Ben 4 + 3 + 3 = 10", "Cara 1 + 3 + 3 = 7, Dev 5 + 1 + 1 = 7"],
+        flows: [fl(["c"], 1.5, "sale", [0.8])]
+      },
+      metrics: { score: "15 / 10 / 7" }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Five tests for a segment worth targeting",
+      body: `Not every split is useful. Before you invest, check the segment is:
+
+- **Measurable:** you can tell who is in it and count them.
+- **Reachable:** a channel exists where you can talk to them.
+- **Big enough:** enough people to pay for your effort.
+- **Different:** they respond to a different message or offer.
+- **Profitable:** value per customer is higher than the cost to win them.
+
+A segment that fails one test needs a fix. One that fails two should be dropped.`,
+      example: {
+        label: 'Test: "dog owners who want fresh food" (illustrative)',
+        text: `Measurable: yes, pet shop loyalty cards.
+Reachable: yes, vet clinics and local groups.
+Big enough: about 2,000 in the city.
+Different: they care about ingredients, not price.
+Profitable: $45 a month against a $60 cost to win.
+
+5 of 5. A good first target.`
+      },
+      note: { label: "Try it", text: "Score your own segment 1 to 5 on each test and fix the lowest score first." },
+      state: {
+        hl: "test",
+        callout: { node: "test", text: "Fail two, drop it" },
+        flows: [fl(["b"], 2, "lead", [0.7]), fl(["c"], 1.5, "sale", [0.6])]
+      }
+    },
+    {
+      tag: "PITFALL",
+      title: "Size it, then resist tiny segments",
+      body: `Sizing is a chain of shares. Start from the whole market and narrow step by step, then multiply by value.
+
+The pitfall is **too many tiny segments**. Each one needs its own message, page and tests. If a segment cannot cover that work, merge it into a neighbour. Three to five segments are plenty for a small team.`,
+      example: {
+        label: "Worked example (illustrative)",
+        text: `City: 10,000 dog owners.
+Want fresh food: 20% = 2,000.
+Reachable: 50% = 1,000.
+You can win: 8% = 80 customers.
+Value: 80 \xD7 $45 \xD7 12 = $43,200 a year.
+
+If you split this into 8 sub-segments, each has about 10 customers. That is not enough to learn from or to pay for a page.`
+      },
+      state: {
+        hl: "pick",
+        calc: ["10,000 \xD7 20% \xD7 50% = 1,000", "1,000 \xD7 8% = 80 customers", "80 \xD7 $45 \xD7 12 = $43,200 a year"],
+        flows: [fl(["c"], 1.5, "lead", [0.8]), fl(["d"], 1.5, "cash")]
+      },
+      metrics: { seg: "1,000", rev: "$43,200" }
+    }
+  ]
+};
+var lessonsH = [personas, segModels];
+
+// src/content/lessonsI.ts
+var metaSetupScene = {
+  id: "meta-business-basics-flow",
+  h: 350,
+  nodes: [
+    { id: "port", x: 140, y: 95, label: "Business portfolio", sub: "owns the assets", icon: "Store", tone: "blue" },
+    { id: "suite", x: 400, y: 95, label: "Business Suite", sub: "posts + inbox", icon: "Mail", tone: "violet" },
+    { id: "ads", x: 660, y: 95, label: "Ads Manager", sub: "paid campaigns", icon: "Megaphone", tone: "yellow" },
+    { id: "site", x: 140, y: 245, label: "Your website", sub: "visitors act", icon: "Globe", tone: "coral", crowd: true },
+    { id: "events", x: 400, y: 245, label: "Pixel + CAPI", sub: "Events Manager", icon: "Target", tone: "mint" },
+    { id: "aud", x: 660, y: 245, label: "Audiences", sub: "who to reach", icon: "Users", tone: "blue" }
+  ],
+  links: [
+    { id: "a", from: "port", to: "suite" },
+    { id: "b", from: "suite", to: "ads" },
+    { id: "c", from: "site", to: "events" },
+    { id: "d", from: "events", to: "aud" },
+    { id: "e", from: "aud", to: "ads" }
+  ]
+};
+var metaCampaignScene = chain5("perfect-meta-campaign-flow", [
+  ["obj", "Objective", "one goal", "Target"],
+  ["aud", "Audience", "who sees it", "Users"],
+  ["bud", "Budget", "test size", "DollarSign"],
+  ["cre", "Creative", "hook + offer", "Video"],
+  ["opt", "Measure", "keep or kill", "ClipboardCheck"]
+]);
+var metaBasics = {
+  slug: "meta-business-basics",
+  track: "online",
+  title: "Meta Business Suite & Pixel",
+  minutes: 10,
+  level: "Intermediate",
+  hook: "Before you spend on Meta ads, set up the accounts and tracking properly, or you will pay to learn nothing.",
+  learn: [
+    { text: "What the Business portfolio holds and who owns it", step: 1 },
+    { text: "When to use Business Suite and when to use Ads Manager", step: 2 },
+    { text: "What the Pixel and the Conversions API do, and why you want both", step: 3 },
+    { text: "Why domain verification and consent matter", step: 4 },
+    { text: "The four kinds of audience", step: 5 },
+    { text: "A simple set-up checklist", step: 6 }
+  ],
+  metrics: [
+    { id: "assets", label: "Assets", icon: "Store" },
+    { id: "events", label: "Events seen", icon: "Target" },
+    { id: "size", label: "Audience", icon: "Users" }
+  ],
+  scene: metaSetupScene,
+  cheat: [
+    "The business portfolio owns the Page, Instagram account, ad account and payment method, not a person.",
+    "Business Suite is for organic posts and messages. Ads Manager is for paid campaigns.",
+    "Use the Pixel and the Conversions API together, and deduplicate with an event ID.",
+    "Verify your domain, ask for consent where the law requires it, and send only the data you need.",
+    "Audiences: core, custom, lookalike. Start broad, and keep your customer list clean."
+  ],
+  steps: [
+    {
+      tag: "PROBLEM",
+      title: "One company, many accounts, one place to own them",
+      body: `Meta runs Facebook, Instagram, Messenger and WhatsApp. One ad campaign can reach people on several of them. Small businesses often start with a personal profile and a few loose accounts, and then lose access when one person leaves.
+
+The fix is a **Business portfolio** (formerly called Business Manager). It is the container that owns your business assets:
+
+- Facebook Page and Instagram account
+- Ad account
+- Payment method
+- People and their roles
+
+Button names change from time to time. The ideas stay the same.`,
+      example: {
+        label: "Example (illustrative)",
+        text: `A bakery has one portfolio. Inside it: the Page, the Instagram account, one ad account and one card. The owner is admin. A freelancer gets access to ads only, and it can be removed in one click when the job ends.`
+      },
+      note: { label: "Key idea", text: "Business assets belong to the portfolio, not to one person." },
+      state: { hl: "port", flows: [fl(["a"], 1.5, "msg")] },
+      metrics: { assets: "4" }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Business Suite for organic, Ads Manager for paid",
+      body: `**Business Suite** is the everyday tool: schedule posts, answer comments and read messages from Facebook, Instagram, Messenger and sometimes WhatsApp in one inbox.
+
+**Ads Manager** is where paid campaigns are built, budgeted and measured.
+
+Give people the least access they need. Someone who answers messages does not need to see the card or change ads.`,
+      example: {
+        label: "Who gets what (illustrative)",
+        text: `Owner: full control of the portfolio.
+Community helper: inbox and posting only.
+Freelance media buyer: ads only, no payment settings.
+
+Check the list every few months and remove people who have left.`
+      },
+      state: { hl: "suite", flows: [fl(["a"], 1.5, "msg"), fl(["b"], 1.2, "msg")] }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "The Pixel and the Conversions API",
+      body: `**Events Manager** is where you connect tracking. Two tools send the same kind of signal:
+
+- The **Pixel** is a small code snippet in the browser. It reports actions on your site.
+- The **Conversions API** sends events from your server, so browser limits and blockers affect it less.
+
+Use **both**, and give each event the same event ID so Meta counts it once. Standard events include PageView, ViewContent, AddToCart, Lead and Purchase.`,
+      example: {
+        label: "Worked example (illustrative)",
+        text: `50 real purchases this week.
+Pixel alone records 38 of them.
+With the Conversions API added and deduplicated: 47.
+
+Without an event ID, the same purchase could be counted twice: 38 + 47 = 85, which is wrong.`
+      },
+      state: {
+        hl: "events",
+        calc: ["Pixel alone: 38 of 50", "Pixel + server, deduplicated: 47 of 50", "No event ID: 38 + 47 = 85 (double)"],
+        flows: [fl(["c"], 2, "visit", [0.8]), fl(["d"], 1.2, "lead")]
+      },
+      metrics: { events: "47" }
+    },
+    {
+      tag: "PITFALL",
+      title: "Verify your domain and respect consent",
+      body: `**Domain verification** proves the website is yours. It protects your events and helps Meta trust them.
+
+**Consent** is about people. Many countries and regions require a notice, and often an opt-in, before tracking cookies or sharing data with ad platforms. Rules differ and change, so ask a professional for your situation.
+
+- Show a clear privacy policy and a cookie banner that works.
+- Send only the data you need.
+- Never send sensitive data such as health details.`,
+      note: { label: "Pitfall", text: "Pasting a Pixel snippet and ignoring consent can create legal risk and bad data. Set up both." },
+      state: { hl: "events", callout: { node: "events", text: "Verify + consent first" }, flows: [fl(["c"], 1.5, "visit", [0.9])] }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Four kinds of audience",
+      body: `An audience is the group of people your ad can reach.
+
+- **Core:** chosen by place, age, language and interests.
+- **Custom:** people who visited your site, engaged with your Page or video, or are on your customer list.
+- **Lookalike:** people similar to a source audience, such as your best customers.
+- **Retargeting:** a custom audience of people who already know you.
+
+A clean, large source gives a better lookalike.`,
+      example: {
+        label: "Worked example (illustrative)",
+        text: `Customer list: 1,000 emails.
+Matched to accounts: 1,000 \xD7 60% = 600 people.
+
+That custom audience can be used for retargeting, excluded from a "new customers" campaign, or used as the source of a lookalike.`
+      },
+      state: {
+        hl: "aud",
+        calc: ["1,000 emails \xD7 60% match = 600 people"],
+        flows: [fl(["c", "d", "e"], 1.5, "lead", [0.9, 0.7, 0.9])]
+      },
+      metrics: { size: "600" }
+    },
+    {
+      tag: "EXAMPLE",
+      title: "A simple set-up checklist",
+      body: `Do it in this order, and write down who owns each login.
+
+1. Create the Business portfolio with a business email.
+2. Add your Page and Instagram account.
+3. Add an ad account and a payment method.
+4. Add people with the least access they need.
+5. Verify your domain.
+6. Install the Pixel and the Conversions API, then test events.
+7. Add a consent banner and privacy policy.
+8. Build a first custom audience.`,
+      example: {
+        label: "Test it (illustrative)",
+        text: `Open your site, add a product to the cart, and check that Events Manager shows ViewContent and AddToCart within a few minutes. If it shows nothing, fix tracking before you spend.`
+      },
+      state: { hl: "ads", flows: [fl(["c", "d", "e"], 1.5, "sale", [0.9, 0.8, 0.9])] }
+    }
+  ]
+};
+var metaCampaign = {
+  slug: "perfect-meta-campaign",
+  track: "online",
+  title: "Build the Perfect Meta Campaign",
+  minutes: 11,
+  level: "Intermediate",
+  hook: "A repeatable five-step method: one goal, one audience, a test budget you can afford, one clear creative, and patient measuring.",
+  learn: [
+    { text: "How to match one objective to your goal, and the three levels", step: 1 },
+    { text: "How to choose and shape an audience", step: 2 },
+    { text: "How to size a test budget with arithmetic", step: 3 },
+    { text: "How to build a creative that earns the first two seconds", step: 4 },
+    { text: "How to read the numbers and decide to keep, kill or scale", step: 5 },
+    { text: "A launch checklist and the pitfall to avoid", step: 6 }
+  ],
+  metrics: [
+    { id: "spend", label: "Spend", icon: "DollarSign" },
+    { id: "cpc", label: "CPC", icon: "MousePointerClick" },
+    { id: "cpa", label: "CPA", icon: "ShoppingCart" },
+    { id: "roas", label: "ROAS", icon: "Divide" }
+  ],
+  scene: metaCampaignScene,
+  cheat: [
+    "One campaign, one objective, one business goal.",
+    "Start broad, exclude existing customers, and watch frequency.",
+    "Budget for the test: target CPA \xD7 the conversions you need to learn.",
+    "Hook in two seconds, one message, one clear call to action.",
+    "Wait several days, change one thing at a time, and know your break-even ROAS."
+  ],
+  steps: [
+    {
+      tag: "TECHNIQUE",
+      title: "Step 1: one objective, three levels",
+      body: `Meta builds a campaign on three levels:
+
+- **Campaign:** the objective (awareness, traffic, engagement, leads or sales).
+- **Ad set:** audience, placements, budget and schedule.
+- **Ad:** the creative and the call to action.
+
+Pick the objective that matches the business goal. Meta then looks for the people most likely to take that action.`,
+      example: {
+        label: "Before and after",
+        text: `Before: the goal is online sales, but the objective is "traffic". Meta finds people who click and browse, not people who buy.
+
+After: the objective is "sales", optimised for Purchase. Same shop, different people reached.`
+      },
+      note: { label: "Key idea", text: "Choose the objective by the result you want to pay for." },
+      state: { hl: "obj", flows: [fl(["a"], 1.5, "msg")] }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Step 2: audience, size and exclusions",
+      body: `Four options, from widest to closest:
+
+- **Broad:** only place and age. Meta finds buyers using your tracking.
+- **Interest:** people grouped by topics.
+- **Lookalike:** people similar to your customers.
+- **Retargeting:** people who already know you.
+
+Start broad or lookalike for new customers, retargeting for warm ones. **Exclude** current customers from acquisition ads. Keep the audience large enough: a tiny one repeats the ad to the same people.`,
+      example: {
+        label: "Worked example (illustrative)",
+        text: `Audience of 5,000 people, 14,000 impressions in a week.
+Frequency = 14,000 \xF7 5,000 = 2.8 per person.
+
+The same ad with a 500,000 audience: 14,000 \xF7 500,000 = 0.03 per person. Plenty of room.`
+      },
+      state: {
+        hl: "aud",
+        calc: ["14,000 \xF7 5,000 = 2.8 frequency", "14,000 \xF7 500,000 = 0.03 frequency"],
+        flows: [fl(["a"], 1.5, "msg"), fl(["b"], 1.5, "visit", [0.9])]
+      }
+    },
+    {
+      tag: "EXAMPLE",
+      title: "Step 3: placements and budget",
+      body: `Start with automatic placements, so Meta can find the cheapest results. Choose a **daily** budget for tests, or a **lifetime** budget when you have a fixed total and an end date.
+
+An ad set needs time and results to learn. Meta describes a **learning phase** and commonly points to roughly 50 conversions in a week. Check the current guidance, because it can change.`,
+      example: {
+        label: "Worked example (illustrative)",
+        text: `Target CPA $20. 50 conversions \xD7 $20 = $1,000 a week = $143 a day.
+
+You can only spend $20 a day: $140 a week. That buys about 7 purchases, not 50.
+
+Option: optimise for AddToCart at about $5 each. 50 \xD7 $5 = $250 a week, about $36 a day. Still more than $20, so run it longer or accept slower learning.`
+      },
+      note: { label: "Try it", text: "Write your CPA target first. Then multiply by the conversions you need." },
+      state: {
+        hl: "bud",
+        calc: ["50 \xD7 $20 = $1,000 a week", "$1,000 \xF7 7 = $143 a day", "$20 \xD7 7 = $140 buys about 7 purchases"],
+        flows: [fl(["b"], 1.5, "cash"), fl(["c"], 1.5, "cash", [0.8])]
+      },
+      metrics: { spend: "$140" }
+    },
+    {
+      tag: "TECHNIQUE",
+      title: "Step 4: a creative that earns two seconds",
+      body: `People scroll fast. The first two seconds decide whether they stop.
+
+- **Hook:** show the result or the problem at once.
+- **One message:** one offer per ad.
+- **Formats:** image, short video, carousel, UGC (a real customer filmed on a phone).
+- **Safe areas:** keep text away from the edges, where the app interface covers it.
+- **Captions:** many people watch with the sound off.
+- **Call to action:** say what happens next.`,
+      example: {
+        label: "Before and after",
+        text: `Before: a logo for three seconds, then a list of ten products.
+
+After: a close-up of a warm loaf being cut, with the words "Fresh sourdough, delivered by 8 am", captions on, and a "Shop now" button.
+
+Make two or three variations to test.`
+      },
+      state: { hl: "cre", flows: [fl(["c"], 1.5, "msg"), fl(["d"], 1.5, "view", [0.9])] }
+    },
+    {
+      tag: "EXAMPLE",
+      title: "Step 5: measure and decide",
+      body: `Read the chain from the top:
+
+- **CPM:** cost per 1,000 impressions.
+- **CTR:** clicks \xF7 impressions.
+- **CPC:** spend \xF7 clicks.
+- **Conversion rate:** purchases \xF7 clicks.
+- **CPA:** spend \xF7 purchases.
+- **ROAS:** revenue \xF7 spend.
+
+Break-even ROAS = 1 \xF7 profit margin.`,
+      example: {
+        label: "Worked example (illustrative)",
+        text: `$20 a day for 7 days = $140. CPM $10.
+Impressions: $140 \xF7 $10 \xD7 1,000 = 14,000.
+CTR 2%: 14,000 \xD7 2% = 280 clicks. CPC = $140 \xF7 280 = $0.50.
+Conversion rate 2.5%: 280 \xD7 2.5% = 7 purchases. CPA = $140 \xF7 7 = $20.
+
+Price $50, margin 40%: $20 profit a sale. Break-even CPA = $20. Revenue 7 \xD7 $50 = $350. ROAS = $350 \xF7 $140 = 2.5 = break-even (1 \xF7 0.40).`
+      },
+      state: {
+        hl: "opt",
+        calc: ["14,000 \xD7 2% = 280 clicks, CPC $0.50", "280 \xD7 2.5% = 7 purchases, CPA $20", "ROAS 2.5 = break-even (1 \xF7 40%)"],
+        flows: [fl(["d"], 1.5, "view"), fl(["a", "b", "c", "d"], 1.2, "sale", [0.9, 0.8, 0.5, 0.3], true)]
+      },
+      metrics: { spend: "$140", cpc: "$0.50", cpa: "$20", roas: "2.5" }
+    },
+    {
+      tag: "PITFALL",
+      title: "Wait, change one thing, then use a launch checklist",
+      body: `The classic mistake is editing ads every day. Big edits can restart learning, and you never see what worked. Wait several days, or until you have enough conversions. Change **one thing** at a time.
+
+- **Kill:** spend of 2\xD7 target CPA ($40) with no purchase.
+- **Scale:** raise budget by about 20% every few days while CPA holds.
+- **Fatigue:** frequency up and CTR down means a fresh creative.
+
+**Launch checklist:** objective, tracking tested, audience excludes customers, budget sized, two creatives, rules written down.`,
+      note: { label: "Pitfall", text: "Break-even is not failure for a test. A test that earns its spend back while it learns is a fair start." },
+      state: { hl: "opt", callout: { node: "opt", text: "One change at a time" }, flows: [fl(["d"], 1.5, "sale", [0.9])] }
+    }
+  ]
+};
+var lessonsI = [metaBasics, metaCampaign];
+
 // src/content/lessons.ts
 var m1 = {
   slug: "what-is-marketing",
@@ -8441,7 +9522,7 @@ var m6 = {
     }
   ]
 };
-var lessons = [m1, m2, m3, m4, m5, m6, ...moreLessons, ...moreLessons2, ...moreLessons3, ...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD, ...lessonsE, ...lessonsF];
+var lessons = [m1, m2, m3, m4, m5, m6, ...moreLessons, ...moreLessons2, ...moreLessons3, ...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD, ...lessonsE, ...lessonsF, ...lessonsG, ...lessonsH, ...lessonsI];
 var lessonBySlug = (slug) => lessons.find((l) => l.slug === slug);
 
 // src/content/practice2.ts
@@ -10967,6 +12048,463 @@ var practiceD = [
   }
 ];
 
+// src/content/practiceE.ts
+var typesBase = { hl: "goal", flows: [fl(["g2", "o2"], 2, "sale", [0.5, 0.3])] };
+var pipeBase2 = {
+  hl: "sql",
+  counts: true,
+  unit: 10,
+  calc: ["400 \xD7 30% = 120 MQL", "120 \xD7 25% = 30 SQL", "30 \xD7 60% \xD7 50% = 9 deals"],
+  flows: [fl(["a", "b", "c", "d"], 3, "sale", [0.3, 0.25, 0.6, 0.5])]
+};
+var repeatBase = {
+  hl: "again",
+  counts: true,
+  unit: 10,
+  calc: ["60 first + 12 repeat = 72 orders", "72 \xD7 $40 = $2,880"],
+  flows: [fl(["b", "c"], 3, "view", [0.4, 0.2])]
+};
+var personaBase = { hl: "pers", flows: [fl(["c"], 2, "view", [0.9])] };
+var practiceE = [
+  {
+    id: "types-clinic-mix",
+    group: "Fix the campaign",
+    title: "Pick the mix for a local clinic",
+    teaser: "$1,500 a month, 5 hours a week and a goal of 20 new patients.",
+    lesson: "types-of-marketing",
+    lessonTitle: lessonBySlug("types-of-marketing").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("types-of-marketing").scene,
+    metricLabels: { budget: "Monthly budget", picked: "Types chosen", pat: "Expected patients" },
+    start: { state: typesBase, metrics: { budget: "$1,500", picked: "0", pat: "?" } },
+    situation: 'A dental clinic wants 20 new patients a month within 3 months. Its audience is people within 5 km who search "dentist near me" and read reviews. The budget is $1,500 a month and about 5 hours a week of staff time. In similar clinics, local search ads cost about $60 per new patient.',
+    question: "Which plan fits the goal, the audience and the budget?",
+    options: [
+      {
+        text: "Local search ads at $900 a month, plus $600 on recall emails, a review request and a referral card",
+        verdict: "best",
+        state: {
+          hl: "paid",
+          calc: ["$1,500 \xD7 60% = $900 ads", "$900 \xF7 $60 = 15 patients", "$1,500 \xD7 40% = $600 owned and earned", "15 + 5 target = 20"],
+          labels: { paid: "60% of budget", owned: "40% of budget" },
+          meters: { paid: 0.6, owned: 0.4 },
+          flows: [fl(["g2", "o2"], 2, "sale", [0.9, 0.5]), fl(["g1", "o1"], 1.5, "sale", [0.8, 0.4])]
+        },
+        result: "Paid search puts the clinic in front of people who are already looking, and $900 \xF7 $60 = 15 patients. The other $600 builds owned and earned media (emails, reviews, referrals) that aim at the last 5 and keep working after the ads stop.",
+        metrics: { budget: "$1,500", picked: "2", pat: "20" }
+      },
+      {
+        text: "Spread it over five types at $300 each: ads, blog, influencer, podcast and flyers",
+        verdict: "bad",
+        state: {
+          hl: "goal",
+          calc: ["$1,500 \xF7 5 = $300 each", "$300 \xF7 $60 = 5 patients from ads", "Four other types untested"],
+          flows: [fl(["g1"], 1, "msg", [0.4]), fl(["g2"], 1, "msg", [0.4]), fl(["g3"], 1, "msg", [0.4])]
+        },
+        result: "$300 of ads buys only 5 patients, and the other four types are too thin to give a result. You also cannot tell which one worked. Run one or two types for a full cycle first.",
+        metrics: { budget: "$1,500", picked: "5", pat: "~5" }
+      },
+      {
+        text: "Put the whole $1,500 into a regional TV spot to build awareness",
+        verdict: "bad",
+        state: { hl: "paid", callout: { node: "paid", text: "wrong reach" }, flows: [fl(["g2", "o2"], 2, "sale", [0.4, 0.05])] },
+        result: "TV reaches a whole region, but only a small share lives within 5 km, and the goal is bookings, not awareness. $1,500 is also too small for a meaningful run. Match the type to where the buyers already look.",
+        metrics: { budget: "$1,500", picked: "1", pat: "Few" }
+      },
+      {
+        text: "Spend nothing: write blog posts and wait for search traffic and press",
+        verdict: "ok",
+        state: { hl: "owned", callout: { node: "owned", text: "slow to build" }, flows: [fl(["g1", "o1"], 1.5, "sale", [0.7, 0.2])] },
+        result: "Owned and earned media are cheap and lasting, but they take months to rank and build trust. Your goal is 20 patients inside 3 months, and $1,500 a month is available. Use it to buy speed while the slow channels grow.",
+        metrics: { budget: "$0", picked: "2", pat: "Slow" }
+      }
+    ],
+    takeaway: "Start from goal, audience and budget, then fund one or two types that fit all three."
+  },
+  {
+    id: "b2b-weak-stage",
+    group: "Spot the weak point",
+    title: "Find the weak stage in the pipeline",
+    teaser: "9 deals last quarter, 12 needed. Where is the cheapest fix?",
+    lesson: "b2b-marketing",
+    lessonTitle: lessonBySlug("b2b-marketing").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("b2b-marketing").scene,
+    metricLabels: { deals: "Deals won", rev: "Revenue", cpd: "Cost per deal" },
+    start: { state: pipeBase2, metrics: { deals: "9", rev: "$72,000", cpd: "$2,000" } },
+    situation: 'Last quarter: 400 leads, 30% became MQLs (120), 25% of those became SQLs (30), 60% of SQLs got a proposal (18) and 50% of proposals were won: 9 deals at $8,000 each. Marketing spent $18,000. Sales says most MQLs are "the wrong role or no budget". The target is 12 deals next quarter.',
+    question: "What is the best move?",
+    options: [
+      {
+        text: "Write the MQL rules with sales (role, company size, budget) so that 1 in 3 MQLs is accepted",
+        verdict: "best",
+        state: {
+          hl: "sql",
+          callout: { node: "sql", text: "one shared definition" },
+          counts: true,
+          unit: 10,
+          calc: ["120 \xD7 1/3 = 40 SQL", "40 \xD7 60% = 24 proposals", "24 \xD7 50% = 12 deals", "$18,000 \xF7 12 = $1,500"],
+          flows: [fl(["a", "b", "c", "d"], 3, "sale", [0.3, 0.33, 0.6, 0.5])]
+        },
+        result: "MQL to SQL is the lowest rate and the stage where marketing and sales disagree. Moving it from 25% to 1 in 3 gives 40 SQLs, 24 proposals and 12 deals, which is $96,000 on the same $18,000. Cost per deal falls from $2,000 to $1,500.",
+        metrics: { deals: "12", rev: "$96,000", cpd: "$1,500" }
+      },
+      {
+        text: "Double the spend to $36,000 to get 800 leads",
+        verdict: "ok",
+        state: {
+          hl: "lead",
+          counts: true,
+          unit: 10,
+          calc: ["800 \xD7 30% = 240 MQL", "240 \xD7 25% = 60 SQL", "60 \xD7 60% \xD7 50% = 18 deals", "$36,000 \xF7 18 = $2,000"],
+          flows: [fl(["a", "b", "c", "d"], 6, "sale", [0.3, 0.25, 0.6, 0.5])]
+        },
+        result: "It works: 18 deals and $144,000. But cost per deal stays at $2,000 and you pay twice as much, and the leak between MQL and SQL is still there. Fix the weak stage first, then scale spend.",
+        metrics: { deals: "18", rev: "$144,000", cpd: "$2,000" }
+      },
+      {
+        text: "Ask sales to accept every MQL as an SQL",
+        verdict: "bad",
+        state: {
+          hl: "sql",
+          callout: { node: "sql", text: "poor fit wastes time" },
+          counts: true,
+          unit: 10,
+          calc: ["120 SQL \xD7 15% = 18 proposals", "18 \xD7 50% = 9 deals", "Same 9 deals, more sales time"],
+          flows: [fl(["a", "b", "c", "d"], 3, "sale", [0.3, 1, 0.15, 0.5])]
+        },
+        result: "The SQL count jumps to 120, but most are poor fits, so only 15% reach a proposal: 120 \xD7 15% = 18, the same as before. Deals stay at 9 and sales wastes hours on leads that cannot buy.",
+        metrics: { deals: "9", rev: "$72,000", cpd: "$2,000" }
+      },
+      {
+        text: "Reward marketing for the number of leads, so volume goes up",
+        verdict: "bad",
+        state: {
+          hl: "lead",
+          callout: { node: "lead", text: "volume is not quality" },
+          counts: true,
+          unit: 10,
+          calc: ["Leads up, fit down", "MQL to SQL falls below 25%", "Deals can fall below 9"],
+          flows: [fl(["a", "b", "c", "d"], 5, "sale", [0.3, 0.15, 0.6, 0.5])]
+        },
+        result: "Counting leads without counting deals rewards volume over quality. More poor-fit leads push the MQL to SQL rate down, which deepens the disagreement with sales. Measure deals and cost per deal instead.",
+        metrics: { deals: "9", rev: "$72,000", cpd: "$2,000" }
+      }
+    ],
+    takeaway: "Multiply each stage rate, find the weakest handoff, and fix it before buying more leads."
+  },
+  {
+    id: "b2c-repeat-boxes",
+    group: "Do the math",
+    title: "Win the second order, not just the first",
+    teaser: "A 4-week coffee supply and only 20% come back. Which fix pays most?",
+    lesson: "b2c-marketing",
+    lessonTitle: lessonBySlug("b2c-marketing").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("b2c-marketing").scene,
+    metricLabels: { orders: "Orders", rev: "Revenue", rep: "Repeat rate" },
+    start: { state: repeatBase, metrics: { orders: "72", rev: "$2,880", rep: "20%" } },
+    situation: "A coffee shop sells a bag that lasts about 4 weeks for $40. Each month 3,000 visitors arrive and 2% buy: 60 first orders. Only 20% of buyers order again (12 orders), so total revenue is 72 \xD7 $40 = $2,880. The owner wants more revenue without more ad spend.",
+    question: "Which fix gives the most revenue?",
+    options: [
+      {
+        text: "Send a reorder reminder at week 3 and a thank-you note, lifting repeat to 35%",
+        verdict: "best",
+        state: {
+          hl: "again",
+          callout: { node: "again", text: "remind at the right time" },
+          counts: true,
+          unit: 10,
+          calc: ["60 \xD7 35% = 21 repeat", "60 + 21 = 81 orders", "81 \xD7 $40 = $3,240"],
+          flows: [fl(["b", "c"], 3, "view", [0.4, 0.35])]
+        },
+        result: "60 \xD7 35% = 21 repeat orders, so 81 orders in total and $3,240 at full price. That is $360 more than now, with no new ads and no discount.",
+        metrics: { orders: "81", rev: "$3,240", rep: "35%" }
+      },
+      {
+        text: "Give 15% off every order, lifting conversion to 2.5%",
+        verdict: "bad",
+        state: {
+          hl: "buy",
+          counts: true,
+          unit: 10,
+          calc: ["3,000 \xD7 2.5% = 75 first", "75 \xD7 20% = 15 repeat", "90 \xD7 $34 = $3,060"],
+          flows: [fl(["b", "c"], 3, "view", [0.5, 0.2])]
+        },
+        result: "You win more orders (90), but at $40 \xD7 85% = $34 each, revenue is $3,060, less than the reminder plan, and margin shrinks on every bag. People also learn to wait for the discount.",
+        metrics: { orders: "90", rev: "$3,060", rep: "20%" }
+      },
+      {
+        text: "Email past buyers a 25% code every month, lifting repeat to 40%",
+        verdict: "ok",
+        state: {
+          hl: "again",
+          counts: true,
+          unit: 10,
+          calc: ["60 \xD7 40% = 24 repeat", "24 \xD7 $30 = $720", "60 \xD7 $40 = $2,400", "$2,400 + $720 = $3,120"],
+          flows: [fl(["b", "c"], 3, "view", [0.4, 0.4])]
+        },
+        result: "Revenue rises to $3,120 and repeat is strong, but you give up $10 on each of 24 orders and train buyers to wait for the code. A timely reminder with no discount earns $120 more.",
+        metrics: { orders: "84", rev: "$3,120", rep: "40%" }
+      },
+      {
+        text: "Do nothing on repeat orders and trust that happy buyers will return",
+        verdict: "bad",
+        state: { hl: "again", calc: ["Repeat stays at 20%", "Revenue stays at $2,880"], flows: [fl(["b", "c"], 3, "view", [0.4, 0.2])] },
+        result: "Happy buyers still forget. When a bag lasts 4 weeks, the reorder moment is predictable, so ignoring it leaves the 80% who never come back untouched. Revenue stays at $2,880.",
+        metrics: { orders: "72", rev: "$2,880", rep: "20%" }
+      }
+    ],
+    takeaway: "Repeat orders are free revenue: remind buyers when they run out, before reaching for discounts."
+  },
+  {
+    id: "persona-no-evidence",
+    group: "Spot the weak point",
+    title: "What is wrong with this persona?",
+    teaser: '"Sara, 34, loves yoga and lattes." Where did that come from?',
+    lesson: "buyer-personas",
+    lessonTitle: lessonBySlug("buyer-personas").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("buyer-personas").scene,
+    metricLabels: { src: "Evidence sources", quotes: "Customer quotes" },
+    start: { state: personaBase, metrics: { src: "0", quotes: "0" } },
+    situation: 'A meal-kit startup wrote a persona in a team meeting: "Sara, 34, lives in the city, loves yoga and lattes, wants healthy food". No customer was asked, and no tickets or reviews were read. The team will use it to choose ad channels next week.',
+    question: "What is the real weak point, and the fix?",
+    options: [
+      {
+        text: "It rests on no evidence. Interview 6 recent buyers and read 30 tickets and 24 reviews, then keep only repeating patterns",
+        verdict: "best",
+        state: {
+          hl: "evid",
+          callout: { node: "evid", text: "evidence first" },
+          calc: ["6 interviews + 30 tickets + 24 reviews", "= 60 pieces from 3 sources", "Keep what repeats 3+ times"],
+          flows: [fl(["a", "b"], 2, "msg", [0.9, 0.6])]
+        },
+        result: "A persona is a summary of patterns in real customers. 6 + 30 + 24 = 60 pieces of evidence from 3 sources gives you quotes, triggers and objections to write from. Mark everything else as a guess and test it.",
+        metrics: { src: "3", quotes: "60" }
+      },
+      {
+        text: "Sara is too young: change her age to 42",
+        verdict: "bad",
+        state: { hl: "pers", calc: ["Age 34 to 42", "Evidence: still 0"], flows: [fl(["c"], 2, "view", [0.5])] },
+        result: "Changing one guess for another guess fixes nothing. Age rarely explains a purchase, and you still have no customer quote behind any line.",
+        metrics: { src: "0", quotes: "0" }
+      },
+      {
+        text: "Add more detail: a photo, her favourite shows, and her weekend plans",
+        verdict: "bad",
+        state: { hl: "pers", callout: { node: "pers", text: "detail is not evidence" }, flows: [fl(["c"], 2, "view", [0.4])] },
+        result: "More invented detail makes the persona feel real while staying false. Cut detail that does not change a decision about words, offers or channels.",
+        metrics: { src: "0", quotes: "0" }
+      },
+      {
+        text: "Run a 200-person survey asking only age, gender and city",
+        verdict: "ok",
+        state: { hl: "evid", calc: ["200 answers, 0 quotes", "No goals, triggers or objections"], flows: [fl(["a"], 2, "msg", [0.7])] },
+        result: "It is real data from a real sample, which beats a guess. But demographics alone say nothing about why people buy. You need goals, triggers and objections, and interviews and tickets give those.",
+        metrics: { src: "1", quotes: "0" }
+      }
+    ],
+    takeaway: "Build personas from what customers said and did, and label every line Evidence or Guess."
+  }
+];
+
+// src/content/practiceF.ts
+var pickBase = { hl: "size", flows: [fl(["c", "d"], 2, "sale", [0.6, 0.5])] };
+var tinyBase = { hl: "split", flows: [fl(["a", "b"], 2, "view", [0.9, 0.6])] };
+var eventsBase = { hl: "events", flows: [fl(["c", "d"], 2, "visit", [0.8, 0.8])] };
+var adSetBase = { hl: "opt", flows: [fl(["d"], 2, "cash", [0.8])] };
+var practiceF = [
+  {
+    id: "segment-size-pick",
+    group: "Do the math",
+    title: "Which segment is worth targeting?",
+    teaser: "Three segments, three sets of numbers. The biggest one is not the winner.",
+    lesson: "segmentation-models",
+    lessonTitle: lessonBySlug("segmentation-models").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("segmentation-models").scene,
+    metricLabels: { won: "Customers won", rev: "Yearly revenue" },
+    start: { state: pickBase, metrics: { won: "?", rev: "?" } },
+    situation: "A meal-kit start-up sizes three segments with: people in the segment \xD7 share you can reach \xD7 share you win \xD7 yearly value per customer. A: 6,000 people, 50% reachable, 4% won, $80 a year. B: 2,000 people, 80% reachable, 10% won, $150 a year. C: 20,000 people, 20% reachable, 2% won, $60 a year. All numbers are made up.",
+    question: "Which segment do you target first?",
+    options: [
+      {
+        text: "Segment B: the smallest, but the best fit and the easiest to reach",
+        verdict: "best",
+        state: { hl: "pick", calc: ["B: 2,000 \xD7 80% = 1,600 reachable", "1,600 \xD7 10% = 160 customers", "160 \xD7 $150 = $24,000 a year"], flows: [fl(["c", "d"], 2, "sale", [0.9, 0.8])] },
+        result: "B yields 160 customers and $24,000 a year. A yields $9,600 and C only $4,800. Sizing multiplies every step, so a small segment with strong reach and win rates can beat a large one.",
+        metrics: { won: "160", rev: "$24,000" }
+      },
+      {
+        text: "Segment C: 20,000 people is the biggest market",
+        verdict: "bad",
+        state: { ...pickBase, calc: ["C: 20,000 \xD7 20% = 4,000 reachable", "4,000 \xD7 2% = 80 customers", "80 \xD7 $60 = $4,800 a year"] },
+        result: "Raw size misleads. Only 20% can be reached and 2% are won, so C gives 80 customers and $4,800 a year, the lowest of the three.",
+        metrics: { won: "80", rev: "$4,800" }
+      },
+      {
+        text: "Segment A: a middle size with a decent price",
+        verdict: "ok",
+        state: { ...pickBase, calc: ["A: 6,000 \xD7 50% = 3,000 reachable", "3,000 \xD7 4% = 120 customers", "120 \xD7 $80 = $9,600 a year"] },
+        result: "A is a real option at $9,600 a year, and it is better than C. But B earns $14,400 more a year from fewer people, so start with B and keep A for later.",
+        metrics: { won: "120", rev: "$9,600" }
+      },
+      {
+        text: "Split the budget equally across all three",
+        verdict: "bad",
+        state: { ...pickBase, calc: ["Yearly revenue: A $9,600, B $24,000, C $4,800", "Two thirds of the money goes to weaker segments"] },
+        result: "Spreading evenly funds the weak segments as much as the strong one. Start with the best segment, learn from it and add the next one when it works.",
+        metrics: { won: "?", rev: "Diluted" }
+      }
+    ],
+    takeaway: "Size = people \xD7 share reachable \xD7 share won \xD7 value. Multiply it out before you choose."
+  },
+  {
+    id: "segment-too-many-tiny",
+    group: "Spot the weak point",
+    title: "Why is this segmentation not useful?",
+    teaser: "48 segments for 1,200 customers. Find the real problem.",
+    lesson: "segmentation-models",
+    lessonTitle: lessonBySlug("segmentation-models").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("segmentation-models").scene,
+    metricLabels: { segs: "Segments", avg: "Customers each" },
+    start: { state: tinyBase, metrics: { segs: "48", avg: "25" } },
+    situation: "A cafe has 1,200 loyalty customers. It splits them by 4 age bands \xD7 4 districts \xD7 3 favourite drinks = 48 segments, with an average of 25 customers each. The monthly marketing budget is $600 and every segment gets its own message.",
+    question: "What is the main weak point?",
+    options: [
+      {
+        text: "Too many tiny segments: merge them into about 4 groups by behaviour",
+        verdict: "best",
+        state: { hl: "test", callout: { node: "test", text: "big enough?" }, calc: ["1,200 \xF7 48 = 25 each", "$600 \xF7 48 = $12.50 each", "1,200 \xF7 4 = 300 each, $600 \xF7 4 = $150 each"], flows: [fl(["b", "c"], 2, "view", [0.9, 0.8])] },
+        result: "At 25 customers and $12.50 each, no segment is big enough to pay for its own message. Four behavioural groups of about 300 customers and $150 each are usable and easier to measure.",
+        metrics: { segs: "4", avg: "300" }
+      },
+      {
+        text: "Add more variables such as job and income for more precision",
+        verdict: "bad",
+        state: { ...tinyBase, calc: ["48 \xD7 2 = 96 segments", "1,200 \xF7 96 = 12.5 each"] },
+        result: "Doubling the splits gives 96 segments of about 12 customers. More precision makes the tiny segment trap worse, not better.",
+        metrics: { segs: "96", avg: "12.5" }
+      },
+      {
+        text: "Keep all 48 and write a message for each one",
+        verdict: "bad",
+        state: { ...tinyBase, calc: ["$600 \xF7 48 = $12.50 a segment"] },
+        result: "You would spend most of the effort writing and checking messages, and $12.50 a segment buys almost nothing. Tiny segments cost more to run than they earn.",
+        metrics: { segs: "48", avg: "25" }
+      },
+      {
+        text: "Keep only the 8 largest segments and ignore the rest",
+        verdict: "ok",
+        state: { hl: "test", calc: ["8 segments of about 25 to 40 customers", "Most customers are left out"] },
+        result: "Fewer segments is the right direction, but 8 segments are still small and you would drop most customers. Merging similar groups keeps everyone.",
+        metrics: { segs: "8", avg: "~40" }
+      }
+    ],
+    takeaway: "Start with a few segments that are big enough to act on. Many tiny ones cost more than they earn."
+  },
+  {
+    id: "meta-double-counted-events",
+    group: "Spot the weak point",
+    title: "Why does Meta show too many purchases?",
+    teaser: "60 real orders, 97 reported. The set-up has a flaw.",
+    lesson: "meta-business-basics",
+    lessonTitle: lessonBySlug("meta-business-basics").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("meta-business-basics").scene,
+    metricLabels: { seen: "Purchases seen", cpa: "Reported CPA" },
+    start: { state: eventsBase, metrics: { seen: "97", cpa: "$15.46" } },
+    situation: "A shop had 60 real orders last week and spent $1,500 on ads. The Pixel recorded 42 purchases. Then someone added server events through the Conversions API, which sent 55, but with no event ID. Events Manager now shows 42 + 55 = 97 purchases, so Ads Manager reports a CPA of $1,500 \xF7 97 = $15.46.",
+    question: "What do you do?",
+    options: [
+      {
+        text: "Send the same event ID from the Pixel and the server so duplicates merge",
+        verdict: "best",
+        state: { hl: "events", callout: { node: "events", text: "same ID, counted once" }, calc: ["Real orders: 60", "Merged count: about 55", "$1,500 \xF7 55 = $27.27 CPA"], flows: [fl(["c", "d"], 2, "visit", [0.9, 0.9])] },
+        result: "With a shared event ID, each order is counted once, and the count falls to about 55 of 60. The true CPA is near $27.27, not $15.46, so you can judge the ads on honest numbers.",
+        metrics: { seen: "55", cpa: "$27.27" }
+      },
+      {
+        text: "Keep it as it is: more purchases and a lower CPA is good news",
+        verdict: "bad",
+        state: { ...eventsBase, calc: ["97 reported vs 60 real orders", "$1,500 \xF7 60 = $25.00 real CPA"] },
+        result: "You cannot sell 97 products when there were 60 orders. The CPA of $15.46 is flattering, and the real one is $25.00 or worse. Decisions made on it would overspend.",
+        metrics: { seen: "97", cpa: "$15.46" }
+      },
+      {
+        text: "Switch off the server events and use the Pixel alone",
+        verdict: "ok",
+        state: { hl: "events", calc: ["Pixel alone: 42 of 60", "$1,500 \xF7 42 = $35.71 reported CPA"] },
+        result: "It removes the double count, but the Pixel misses 18 orders, so the CPA looks worse than it is and Meta learns from less data. Fixing the event ID keeps both signals.",
+        metrics: { seen: "42", cpa: "$35.71" }
+      },
+      {
+        text: "Cut the budget until the reported numbers match the orders",
+        verdict: "bad",
+        state: { ...eventsBase, calc: ["The count is wrong, spending less does not fix it"] },
+        result: "A budget cut treats the symptom. The tracking will still double count, and now you also learn more slowly. Fix the tracking first.",
+        metrics: { seen: "97", cpa: "$15.46" }
+      }
+    ],
+    takeaway: "Use the Pixel and the Conversions API together, and deduplicate with a shared event ID."
+  },
+  {
+    id: "meta-adset-kill-scale",
+    group: "Do the math",
+    title: "Scale, wait or kill this ad set?",
+    teaser: "$300 spent, 6 purchases, a 35% margin. Is it profitable?",
+    lesson: "perfect-meta-campaign",
+    lessonTitle: lessonBySlug("perfect-meta-campaign").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("perfect-meta-campaign").scene,
+    metricLabels: { cpa: "CPA", roas: "ROAS" },
+    start: { state: adSetBase, metrics: { cpa: "?", roas: "?" } },
+    situation: "An ad set spent $300 over 5 days at a CPM of $12 and a CTR of 1.2%. That is 25,000 impressions and 300 clicks, so CPC is $1.00. 2% of clicks bought: 6 purchases at $60 each. The product margin is 35%.",
+    question: "What do you do with this ad set?",
+    options: [
+      {
+        text: "Pause it and test a new creative or offer: it loses money at this CPA",
+        verdict: "best",
+        state: { hl: "opt", callout: { node: "opt", text: "below break-even" }, calc: ["CPA: $300 \xF7 6 = $50", "Profit per sale: $60 \xD7 35% = $21", "ROAS: 6 \xD7 $60 = $360 \xF7 $300 = 1.2", "Break-even ROAS: 1 \xF7 0.35 = 2.86"], flows: [fl(["d"], 2, "cash", [0.3])] },
+        result: "You pay $50 to win a sale that earns $21, so each sale loses $29. ROAS of 1.2 is far below the break-even of 2.86. After 300 clicks the gap is too wide to hope for luck, so stop the spend and test something new.",
+        metrics: { cpa: "$50", roas: "1.2" }
+      },
+      {
+        text: "Scale it to $100 a day because 1.2% CTR is decent",
+        verdict: "bad",
+        state: { hl: "opt", calc: ["6 \xD7 $21 = $126 profit before ads", "$126 \u2212 $300 = \u2212$174 so far", "At $100 a day the loss grows faster"] },
+        result: "A good click rate does not pay the bills. The ad set has lost $174 so far, and more spend only loses faster. Scale an ad set only when ROAS is above break-even.",
+        metrics: { cpa: "$50", roas: "1.2" }
+      },
+      {
+        text: "Wait another 5 days at the same budget to reach more conversions",
+        verdict: "ok",
+        state: { hl: "opt", calc: ["Another $300 at the same rates: about 6 more sales", "Expected loss: another $174"] },
+        result: "Waiting is sensible when data is thin, and 6 purchases is thin. But the CPA is $29 above what you can afford, so the odds of a turnaround are poor. Change the creative and keep the learning cost low.",
+        metrics: { cpa: "$50", roas: "1.2" }
+      },
+      {
+        text: "Keep it, because it is only $29 over the target CPA",
+        verdict: "bad",
+        state: { hl: "opt", calc: ["Break-even CPA: $21", "Actual CPA: $50, about 2.4 times too high"] },
+        result: "Being $29 over means paying more than twice what you can afford, $50 against $21. It is not a small gap. Every sale at this rate loses $29.",
+        metrics: { cpa: "$50", roas: "1.2" }
+      }
+    ],
+    takeaway: "Break-even ROAS = 1 \xF7 margin. Compare your CPA with profit per sale before you scale, wait or kill."
+  }
+];
+
 // src/content/practice.ts
 var funnelBase = {
   show: ["visit", "engaged", "signup", "buy"],
@@ -11175,7 +12713,7 @@ var baseExercises = [
     takeaway: "Use only urgency that is real, and explain the reason for it."
   }
 ];
-var exercises = [...baseExercises, ...moreExercises, ...moreExercises2, ...practiceA, ...practiceB, ...practiceC, ...practiceD];
+var exercises = [...baseExercises, ...moreExercises, ...moreExercises2, ...practiceA, ...practiceB, ...practiceC, ...practiceD, ...practiceE, ...practiceF];
 
 // src/content/tracks.ts
 var tracks = [
@@ -11196,7 +12734,12 @@ var tracks = [
       { title: "Market Research & Surveys", slug: "market-research" },
       { title: "Competitor Analysis (SWOT)", slug: "swot-and-competitors" },
       { title: "Marketing Plan, Budget & KPIs", slug: "marketing-plan-kpis" },
-      { title: "Ethics & Legal Basics", slug: "ethics-and-legal-basics" }
+      { title: "Ethics & Legal Basics", slug: "ethics-and-legal-basics" },
+      { title: "Types of Marketing", slug: "types-of-marketing" },
+      { title: "B2B Marketing", slug: "b2b-marketing" },
+      { title: "B2C Marketing", slug: "b2c-marketing" },
+      { title: "Buyer Personas", slug: "buyer-personas" },
+      { title: "Segmentation Models", slug: "segmentation-models" }
     ]
   },
   {
@@ -11235,7 +12778,9 @@ var tracks = [
       { title: "Analytics & Attribution", slug: "analytics-attribution" },
       { title: "Retargeting", slug: "retargeting" },
       { title: "A/B Testing", slug: "ab-testing" },
-      { title: "Local SEO & Reviews", slug: "local-seo-and-reviews" }
+      { title: "Local SEO & Reviews", slug: "local-seo-and-reviews" },
+      { title: "Meta Business Suite & Pixel", slug: "meta-business-basics" },
+      { title: "Build the Perfect Meta Campaign", slug: "perfect-meta-campaign" }
     ]
   },
   {
@@ -11462,8 +13007,9 @@ var UI_EN = {
   "tick.5": "Scripts, shots and call sheets",
   "tick.6": "Practice rounds that mark you",
   "tick.7": "Gold stars for the brave",
-  "foot": "Market Design \xB7 an independent learning project. Example numbers are illustrative.",
-  "doc.home": "Market Design \xB7 Watch marketing move",
+  "seo.desc": "Learn marketing, selling, persuasion, online promotion and video production with short interactive lessons, animated 3D diagrams, practice rounds and cheatsheets. Free, in English, French and Arabic.",
+  "foot": "Bloko \xB7 an independent learning project. Example numbers are illustrative.",
+  "doc.home": "Bloko \xB7 Watch marketing move",
   // home
   "home.h1.1": "Watch",
   "home.h1.2": "marketing",

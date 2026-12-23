@@ -7,8 +7,8 @@ An independent project: the format is inspired by interactive step-by-step expla
 
 ## What is inside
 
-- **72 lessons** in 8 courses: Marketing fundamentals, Selling, Online marketing, Persuasion, Promotion, Video scriptwriting, Production and shooting, and Big-project production.
-- **54 practice rounds**: pick an answer, watch the board react, win a gold star.
+- **79 lessons** in 8 courses: Marketing fundamentals, Selling, Online marketing, Persuasion, Promotion, Video scriptwriting, Production and shooting, and Big-project production.
+- **62 practice rounds**: pick an answer, watch the board react, win a gold star.
 - **2 blueprints**: whole campaigns at four budgets, with a slider.
 - **Cheatsheets** and a **Progress** page.
 - Progress, stars, theme and language are stored in `localStorage` (`mdt:*`). There is no backend.
@@ -32,6 +32,11 @@ Customers, positioning, offers and the 4Ps.
 9. **Competitor Analysis (SWOT)** (9 min, 5 pages)
 10. **Marketing Plan, Budget & KPIs** (11 min, 5 pages, 1 practice)
 11. **Ethics & Legal Basics** (10 min, 6 pages, 1 practice)
+12. **Types of Marketing** (9 min, 5 pages, 1 practice)
+13. **B2B Marketing** (10 min, 5 pages, 1 practice)
+14. **B2C Marketing** (9 min, 5 pages, 1 practice)
+15. **Buyer Personas** (10 min, 5 pages, 1 practice)
+16. **Segmentation Models** (11 min, 5 pages, 2 practice)
 
 ### SAL 120: Selling
 
@@ -63,6 +68,8 @@ Funnels, search, email, ads and analytics.
 8. **Retargeting** (9 min, 5 pages, 1 practice)
 9. **A/B Testing** (9 min, 5 pages, 1 practice)
 10. **Local SEO & Reviews** (8 min, 5 pages, 1 practice)
+11. **Meta Business Suite & Pixel** (10 min, 6 pages, 1 practice)
+12. **Build the Perfect Meta Campaign** (11 min, 6 pages, 1 practice)
 
 ### PER 230: Art of Persuasion
 
@@ -147,7 +154,7 @@ npm run build    # type-check + production build into dist/
   - `map.ts`: walks the course content and passes every string through a function, so extraction and translation use the same keys.
   - `fr.json`, `ar.json`: flat key-to-text dictionaries, loaded only when that language is chosen.
   - `lang.ts`, `content.ts`: the language store and cached localised copies of the content.
-- `i18n-work/`: `en.json` (all 5,982 source strings) and `glossary.md` (term choices).
+- `i18n-work/`: `en.json` (all 6,726 source strings) and `glossary.md` (term choices).
 - `tools/`: `extract` (rebuild `en.json`), `chunk.cjs`, `check-chunk.cjs` (validates a translated chunk: keys, numbers, markup, placeholders) and `merge.cjs` (builds `fr.json` and `ar.json`).
 
 ## Add a lesson
