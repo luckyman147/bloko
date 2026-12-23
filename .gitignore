@@ -1,0 +1,6 @@
+node_modules
+dist
+.claude
+i18n-work/chunks
+i18n-work/out
+*.tmp.cjs
