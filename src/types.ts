@@ -51,6 +51,8 @@ export interface Step {
   note?: { label: string; text: string }
   state: StageState
   metrics?: Record<string, string>
+  /** longer explanation with more worked examples, shown as "Go deeper" */
+  more?: string
 }
 export interface MetricDef {
   id: string

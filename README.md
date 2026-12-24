@@ -21,7 +21,7 @@ An independent project: the format is inspired by interactive step-by-step expla
 
 ## Lessons
 
-Every lesson has 5-6 pages, each with a moving board, a worked example and a scoreboard. Times are reading times.
+Every lesson has 5-7 pages, each with a moving board, a worked example, a scoreboard and a collapsible **Go deeper** section: a longer explanation plus two more worked examples with numbers, and a Try it exercise or a common mistake (about 200 words per page, 417 pages in all). Times are reading times.
 
 ### MKT 101: Marketing Fundamentals
 
@@ -163,10 +163,12 @@ npm run build    # type-check, production build, then pre-rendered pages + sitem
   - `map.ts`: walks the course content and passes every string through a function, so extraction and translation use the same keys.
   - `fr.json`, `ar.json`: flat key-to-text dictionaries, loaded only when that language is chosen.
   - `lang.ts`, `content.ts`: the language store and cached localised copies of the content.
-- `i18n-work/`: `en.json` (all 6,955 source strings) and `glossary.md` (term choices).
+- `i18n-work/`: `en.json` (all 7,375 source strings) and `glossary.md` (term choices).
 - `tools/`: `extract` (rebuild `en.json`), `chunk.cjs`, `check-chunk.cjs` (validates a translated chunk: keys, numbers, markup, placeholders) and `merge.cjs` (builds `fr.json` and `ar.json`).
 
 ## Add a lesson
+
+Each page also needs its "Go deeper" text: add it to a file in `src/content/deeper/` (`{ "slug": ["text for page 1", ...] }`, one string per page, 130 to 330 words, at least 3 paragraphs, bold lead-ins, numbers in the examples) and list the slug in `i18n-work/deeper-assign.json`. `npm run check` enforces this.
 
 1. Add a scene to `scenes.ts`, or reuse one.
 2. Add a `Lesson` to a `lessons*.ts` file (each step: tag, title, body, example, note, `state`, optional `metrics`) and register it in `lessons.ts`.

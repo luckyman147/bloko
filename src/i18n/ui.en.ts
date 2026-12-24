@@ -82,6 +82,7 @@ export const UI_EN: Record<string, string> = {
   'lesson.back': 'Back',
   'lesson.next': 'Next: {title}',
   'lesson.practise': 'Now practise it',
+  'lesson.deeper': 'Go deeper',
   'lesson.keys': 'Keys:',
   'lesson.keys.change': 'change page',
   'lesson.keys.replay': 'replay',

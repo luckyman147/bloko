@@ -171,6 +171,13 @@ export function LessonPage({ slug, step: stepParam }: { slug: string; step: numb
               </section>
             )}
 
+            {s.more && (
+              <details className="more" open>
+                <summary>{t('lesson.deeper')}</summary>
+                <Rich text={s.more} />
+              </details>
+            )}
+
             {s.note && (
               <aside className="remark">
                 <h3>{s.note.label}</h3>

@@ -109,6 +109,7 @@ for (const lang of LANGS) {
           `<p>${link('/', NAME)} / ${esc(tr.name)}</p><h1>${esc(l.title)}</h1><p>${esc(l.hook)}</p><h2>${i + 1}. ${esc(s.title)}</h2>${md(s.body)}` +
           (s.example ? `<h3>${esc(s.example.label)}</h3>${md(s.example.text)}` : '') +
           (s.note ? `<h3>${esc(s.note.label)}</h3>${md(s.note.text)}` : '') +
+          (s.more ? `<h3>${esc(ui('lesson.deeper'))}</h3>${md(s.more)}` : '') +
           `<h2>${esc(ui('lesson.pages'))}</h2><ol>${l.steps.map((x, k) => `<li>${link(`/${l.slug}/${k + 1}`, x.title)}</li>`).join('')}</ol>` +
           `<h2>${esc(ui('lesson.learn'))}</h2><ul>${l.learn.map((x) => `<li>${esc(x.text)}</li>`).join('')}</ul>` +
           `<h2>${esc(ui('cheat.title'))}</h2><ul>${l.cheat.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`,

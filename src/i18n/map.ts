@@ -50,6 +50,7 @@ export function mapLesson(l: Lesson, f: F): Lesson {
         body: f(`${q}.body`, s.body),
         ...(s.example ? { example: { label: f(`${q}.ex.label`, s.example.label), text: f(`${q}.ex.text`, s.example.text) } } : {}),
         ...(s.note ? { note: { label: f(`${q}.note.label`, s.note.label), text: f(`${q}.note.text`, s.note.text) } } : {}),
+        ...(s.more ? { more: f(`${q}.more`, s.more) } : {}),
         state: mapState(q, s.state, f),
         ...(s.metrics ? { metrics: mapObj(`${q}.m`, s.metrics, f) } : {}),
       }

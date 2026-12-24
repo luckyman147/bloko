@@ -1,4 +1,5 @@
 import type { Lesson } from '../types'
+import { deeper } from './deeper'
 import { moreLessons } from './lessons2'
 import { moreLessons2 } from './lessons3'
 import { moreLessons3 } from './lessons4'
@@ -727,5 +728,6 @@ const m6: Lesson = {
   ],
 }
 
-export const lessons: Lesson[] = [m1, m2, m3, m4, m5, m6, ...moreLessons, ...moreLessons2, ...moreLessons3, ...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD, ...lessonsE, ...lessonsF, ...lessonsG, ...lessonsH, ...lessonsI, ...lessonsJ]
+const baseLessons: Lesson[] = [m1, m2, m3, m4, m5, m6, ...moreLessons, ...moreLessons2, ...moreLessons3, ...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD, ...lessonsE, ...lessonsF, ...lessonsG, ...lessonsH, ...lessonsI, ...lessonsJ]
+export const lessons: Lesson[] = baseLessons.map((l) => ({ ...l, steps: l.steps.map((s, i) => ({ ...s, ...(deeper[l.slug]?.[i] ? { more: deeper[l.slug][i] } : {}) })) }))
 export const lessonBySlug = (slug: string) => lessons.find((l) => l.slug === slug)
