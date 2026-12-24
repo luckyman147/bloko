@@ -5,6 +5,12 @@ Available in **English, French and Arabic** (Arabic switches the whole layout to
 
 An independent project: the format is inspired by interactive step-by-step explainers; all code, copy, art and palette are original.
 
+## Watch the film
+
+[![Bloko promo film: click to play the 60-second video](docs/promo-preview.gif)](docs/bloko-promo.mp4)
+
+**[Play the 60-second film](docs/bloko-promo.mp4)** (female narration, 1280x720, 6 MB). It shows the real app and the real diagram engine. How it was made is in [film/README.md](film/README.md).
+
 ## What is inside
 
 - **81 lessons** in 8 courses: Marketing fundamentals, Selling, Online marketing, Persuasion, Promotion, Video scriptwriting, Production and shooting, and Big-project production.
