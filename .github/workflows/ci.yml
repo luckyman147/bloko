@@ -42,11 +42,11 @@ jobs:
           path: dist
           retention-days: 7
 
-  # Optional: deploys from GitHub instead of (or as well as) Netlify's own Git integration.
-  # Turn on by adding the repository variable NETLIFY_DEPLOY=true and the secrets NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID.
+  # Publishes the build that just passed to Netlify. It does nothing until the repository secret
+  # NETLIFY_AUTH_TOKEN exists (GitHub > Settings > Secrets and variables > Actions > New repository secret).
   deploy:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.NETLIFY_DEPLOY == 'true'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -59,5 +59,11 @@ jobs:
       - name: Deploy to Netlify
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-        run: npx --yes netlify-cli deploy --prod --dir=dist --message "GitHub ${{ github.sha }}"
+          # the site id is public (it is in the page source of the site); override with a NETLIFY_SITE_ID secret if it ever changes
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID || '8db87ff2-735f-49f6-b7a3-89b672f6d664' }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then
+            echo "NETLIFY_AUTH_TOKEN is not set: skipping the deploy (add it as a repository secret to turn deploys on)."
+            exit 0
+          fi
+          npx --yes netlify-cli deploy --prod --dir=dist --message "GitHub ${{ github.sha }}"

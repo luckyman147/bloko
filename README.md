@@ -198,7 +198,7 @@ The build reads the site address from Netlify (`URL`), so the canonical links, s
 
 - **Netlify** rebuilds and publishes the site on every push to `main` (and makes a preview link for each pull request) once the repository is connected: Netlify > Site configuration > Build & deploy > Continuous deployment. The settings come from `netlify.toml`, including `SITE_URL = "https://blokoo.netlify.app"`, which the sitemap and canonical links use. Change that value if you add a custom domain.
 - **GitHub Actions** (`.github/workflows/ci.yml`) runs on every push and pull request: type-check, `npm run check` (lesson and practice validators, plus a test that French and Arabic have every string), the full build, and checks on the output (page count, sitemap address, `/fr/` and `/ar/` present). A failing check shows a red cross on the commit.
-- **Optional deploy from GitHub**: if you prefer GitHub to publish instead of Netlify's Git integration, add the repository variable `NETLIFY_DEPLOY=true` and the secrets `NETLIFY_AUTH_TOKEN` (Netlify > User settings > Applications > Personal access tokens) and `NETLIFY_SITE_ID` (Site configuration > Site ID). Then turn off Netlify's own builds so the site is not published twice.
+- **Deploy from GitHub**: the last job of the workflow publishes the build that just passed to Netlify on every push to `main`. It stays idle until you add one repository secret, `NETLIFY_AUTH_TOKEN` (create it in Netlify: User settings > Applications > Personal access tokens; add it in GitHub: Settings > Secrets and variables > Actions > New repository secret). The site id is already in the workflow. If Netlify's own Git integration is also linked, turn off its auto-builds so the site is not published twice.
 
 ## SEO
 
