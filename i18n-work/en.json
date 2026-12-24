@@ -6954,5 +6954,6 @@
  "t.production.blurb": "Gear, light, sound, shots and editing.",
  "t.big.name": "Big Projects & Campaigns",
  "t.big.blurb": "Crew, budgets, scene prep and approvals.",
- "ui.seo.noscript": "Please enable JavaScript to use the interactive diagrams."
+ "ui.seo.noscript": "Please enable JavaScript to use the interactive diagrams.",
+ "ui.stage.swipe": "Swipe the board sideways to see all of it"
 }

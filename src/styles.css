@@ -487,3 +487,53 @@ html, body { overflow-x: clip; }
 .brand { padding-left: 6px; }
 .logo-mark { display: block; overflow: visible; }
 .brand { background: var(--white); } :root[data-theme="dark"] .brand { background: var(--white); color: var(--black); }
+
+/* ---- phones ---- */
+.drawer-tools { display: none; }
+.stage-scroll { direction: ltr; }
+@media (hover: none) { .hints, .figure figcaption { display: none; } }
+@media (max-width: 680px) {
+  /* one slim header row: menu, brand, stars, search. Language and theme live in the menu. */
+  .top { gap: 8px; flex-wrap: nowrap; padding: 8px 10px; }
+  .top > .lang, .top > .icon-btn:last-child { display: none; }
+  .brand { font-size: 18px; padding: 3px 10px 3px 4px; } .starcount { font-size: 16px; padding: 3px 10px 3px 8px; }
+  .icon-btn, .search-btn { width: 44px; height: 44px; }
+  .drawer { width: min(360px, 94vw); }
+  .drawer-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 4px solid var(--edge); background: var(--tint); }
+  .drawer-tools .lang button { padding: 10px 14px; font-size: 14px; }
+  .drawer a, .drawer summary { min-height: 44px; }
+  /* the page list becomes a row of numbered chips: the current page title is already shown below */
+  .toc { padding: 10px 12px; box-shadow: 5px 5px 0 var(--edge); }
+  .toc h2:first-child { display: none; }
+  .toc ol { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 8px; scroll-snap-type: x proximity; }
+  .toc li { flex: 0 0 auto; scroll-snap-align: center; }
+  .toc a, .toc a.cur, :root[data-theme='dark'] .toc a.cur { display: block; padding: 0; font-size: 0; background: none; border-radius: 50%; }
+  .toc a .n { width: 44px; height: 44px; font-size: 18px; }
+  .toc a.cur .n { background: var(--black); color: var(--white); border-color: var(--black); }
+  :root[data-theme='dark'] .toc a.cur .n { background: var(--white); color: var(--black); border-color: var(--white); }
+  /* diagrams: keep the text readable by letting the board scroll sideways instead of shrinking to a postage stamp */
+  .stage-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .stage-scroll svg { min-width: 700px; }
+  .stage .calc { font-size: 13px; }
+  /* progress table as cards */
+  .grades, .grades tbody, .grades tr, .grades th, .grades td { display: block; width: 100%; }
+  .grades thead { display: none; }
+  .grades tr { margin-bottom: 14px; background: var(--tint); border: 3px solid var(--edge); box-shadow: 4px 4px 0 var(--edge); }
+  .grades th, .grades td { border: 0 !important; background: none !important; padding: 8px 14px; }
+  .grades td[data-label] { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .grades td[data-label]::before { content: attr(data-label); font: 800 12px var(--read); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .grades .comment { display: flex !important; }
+  .grades thead th:last-child { display: none; }
+  .palette { width: calc(100vw - 20px); max-width: none; }
+  .palette input, input, select, textarea { font-size: 16px; text-transform: none; }
+  .pager { gap: 10px; } .pager .btn { padding: 10px 12px; font-size: 14px; }
+  .foot { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) { .brand { font-size: 16px; } .page { padding: 14px 10px 70px; } }
+
+.swipe-hint { display: none; }
+.hero > *, .lesson-grid > *, .lec-grid > *, .tv, .stage, figure { min-width: 0; max-width: 100%; }
+@media (max-width: 680px) {
+  .swipe-hint { display: block; margin: 0; padding: 6px 12px; font: 700 12px var(--read); color: var(--muted); text-align: center; background: var(--panel); border-top: 2px dashed var(--edge); }
+  .grades .starcell { flex-wrap: wrap; justify-content: flex-end; }
+}

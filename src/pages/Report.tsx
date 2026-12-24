@@ -54,27 +54,27 @@ export function ReportPage() {
                 </th>
                 {r.taught ? (
                   <>
-                    <td>
+                    <td data-label={t('rep.col.lessons')}>
                       {t('rep.of', { a: r.read, b: r.mine.length })}
                     </td>
-                    <td className="starcell">
+                    <td className="starcell" data-label={t('rep.col.stars')}>
                       {r.ws.length
                         ? r.ws.map((e) => (
                             <I key={e.id} name="Star" size={20} className={progress.practice[e.id] === 'best' ? 'fill gold' : 'empty'} />
                           ))
                         : '—'}
                     </td>
-                    <td>{r.g ? <span className="grade">{r.g.letter}</span> : <span className="muted">—</span>}</td>
-                    <td className="comment">{r.g ? r.g.comment : t('rep.notstarted')}</td>
+                    <td data-label={t('rep.col.level')}>{r.g ? <span className="grade">{r.g.letter}</span> : <span className="muted">—</span>}</td>
+                    <td className="comment" data-label={t('rep.col.note')}>{r.g ? r.g.comment : t('rep.notstarted')}</td>
                   </>
                 ) : (
                   <>
-                    <td>0</td>
-                    <td>—</td>
-                    <td>
+                    <td data-label={t('rep.col.lessons')}>0</td>
+                    <td data-label={t('rep.col.stars')}>—</td>
+                    <td data-label={t('rep.col.level')}>
                       <span className="muted">—</span>
                     </td>
-                    <td className="comment muted">{t('rep.coming')}</td>
+                    <td className="comment muted" data-label={t('rep.col.note')}>{t('rep.coming')}</td>
                   </>
                 )}
               </tr>

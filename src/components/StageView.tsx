@@ -16,6 +16,7 @@ const LEGEND: Record<Kind, string> = {
 export function StageView({ scene, state }: { scene: SceneDef; state: StageState }) {
   useLang()
   const ref = useRef<SVGSVGElement>(null)
+  const scroller = useRef<HTMLDivElement>(null)
   const stage = useRef<Stage | null>(null)
   const [paused, setPaused] = useState(false)
   const [wipe, setWipe] = useState(0)
@@ -27,6 +28,11 @@ export function StageView({ scene, state }: { scene: SceneDef; state: StageState
     s.applyState(latest.current)
     stage.current = s
     setPaused(false)
+    const sc = scroller.current
+    // phones: start with the board centred (after layout, and again once fonts have loaded)
+    const centre = () => { if (sc) sc.scrollLeft = Math.max(0, (sc.scrollWidth - sc.clientWidth) / 2) }
+    requestAnimationFrame(() => requestAnimationFrame(centre))
+    document.fonts?.ready.then(centre)
     return () => {
       s.destroy()
       stage.current = null
@@ -42,12 +48,15 @@ export function StageView({ scene, state }: { scene: SceneDef; state: StageState
   return (
     <div className="stage">
       <div className="eraser" key={wipe} aria-hidden />
-      <svg
-        ref={ref}
-        style={{ aspectRatio: `800 / ${scene.h ?? 440}` }}
-        role="img"
-        aria-label={t('stage.aria')}
-      />
+      <div className="stage-scroll" ref={scroller}>
+        <svg
+          ref={ref}
+          style={{ aspectRatio: `800 / ${scene.h ?? 440}` }}
+          role="img"
+          aria-label={t('stage.aria')}
+        />
+      </div>
+      <p className="swipe-hint">{t('stage.swipe')}</p>
       {state.calc && (
         <div className="calc" aria-live="polite">
           {state.calc.map((l) => (

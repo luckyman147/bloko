@@ -95,6 +95,7 @@ export const UI_EN: Record<string, string> = {
 
   // the board
   'stage.aria': 'Animated diagram for the current step',
+  'stage.swipe': 'Swipe the board sideways to see all of it',
   'stage.replay': 'Replay',
   'stage.replayTitle': 'Replay (R)',
   'stage.pause': 'Pause',

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { I } from '../icons'
 import { Logo } from './Logo'
 import { getExercises, getLessons, getTracks } from '../i18n/content'
-import { LANGS, t, useLang, p } from '../i18n/lang'
+import { LANGS, getVer, t, useLang, p } from '../i18n/lang'
 import { go, switchLang, useProgress, useTheme } from '../store'
 
 const TICKER = [1, 2, 3, 4, 5, 6, 7].map((n) => 'tick.' + n)
@@ -95,7 +95,8 @@ const TRACK_MARK: Record<string, [string, string]> = {
 }
 
 export function Drawer({ open, onClose, current }: { open: boolean; onClose: () => void; current: string }) {
-  useLang()
+  const lang = useLang()
+  const [theme, toggleTheme] = useTheme()
   const lessons = getLessons()
   const tracks = getTracks()
   const progress = useProgress()
@@ -117,6 +118,18 @@ export function Drawer({ open, onClose, current }: { open: boolean; onClose: () 
           </span>
           <button className="icon-btn" aria-label={t('menu.close')} onClick={onClose}>
             <I name="X" size={18} />
+          </button>
+        </div>
+        <div className="drawer-tools">
+          <div className="lang" role="group" aria-label={t('lang.label')}>
+            {LANGS.map((l) => (
+              <button key={l.id} className={l.id === lang ? 'on' : ''} title={l.name} lang={l.id} onClick={() => void switchLang(l.id)}>
+                {l.label}
+              </button>
+            ))}
+          </div>
+          <button className="icon-btn" aria-label={t('theme.toggle')} onClick={toggleTheme}>
+            <I name={theme === 'dark' ? 'Sun' : 'Moon'} size={18} />
           </button>
         </div>
         <div className="drawer-body">
@@ -187,7 +200,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
     for (const tk of tracks)
       for (const l of tk.lessons) if (!l.slug) h.push({ kind: 'planned', title: l.title, sub: tk.name + ' · ' + t('home.soon'), href: '' })
     return h
-  }, [lang])
+  }, [lang, getVer()])
   const hits = useMemo(() => {
     const s = q.trim().toLowerCase()
     const list = s ? all.filter((x) => (x.title + ' ' + x.sub).toLowerCase().includes(s)) : all.filter((x) => x.kind === 'lesson' || x.kind === 'practice')

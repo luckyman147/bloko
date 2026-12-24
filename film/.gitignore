@@ -9,3 +9,6 @@ voice
 mix.wav
 *.mp4
 *.log
+mobile
+m[0-9]
+m[0-9].log
