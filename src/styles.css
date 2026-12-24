@@ -546,3 +546,11 @@ html, body { overflow-x: clip; }
 .more[open] > summary::after { content: '\2212'; }
 .more > :not(summary) { margin-inline: 18px; } .more > p:first-of-type { margin-top: 16px; } .more > :last-child { margin-bottom: 16px; }
 :root[data-theme='dark'] .more > summary { background: var(--white); color: var(--black); }
+
+/* progress */
+.pbar { display: block; position: relative; height: 12px; margin: 6px 0 4px; border: 3px solid var(--black); background: #fff; overflow: hidden; }
+.pbar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); background: var(--black); transition: width 0.4s ease; }
+.ptxt { display: block; margin-bottom: 6px; font: 800 12px var(--read); text-transform: uppercase; letter-spacing: 0.04em; }
+:root[dir='rtl'] .pbar i { inset: 0 0 0 auto; }
+.drawer .count.all { background: var(--black); color: var(--white); border-radius: 999px; padding: 0 8px; }
+:root[data-theme='dark'] .drawer .count.all { background: var(--white); color: var(--black); }

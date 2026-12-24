@@ -3,8 +3,10 @@ import { t, useLang } from '../i18n/lang'
 import { I } from '../icons'
 import { useProgress } from '../store'
 
-function grade(score: number): { letter: string; comment: string } {
+function grade(score: number, read: number, stars: number): { letter: string; comment: string } {
   const letter = score >= 90 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : score >= 35 ? 'D' : 'E'
+  // finished lessons but no gold star yet: say so, instead of "just begun"
+  if (read > 0 && stars === 0 && letter === 'E') return { letter, comment: t('rep.g.practice') }
   return { letter, comment: t('rep.g.' + letter) }
 }
 
@@ -28,7 +30,7 @@ export function ReportPage() {
     if (!mine.length) return { t, taught: false as const }
     const score = (read / mine.length) * 50 + (ws.length ? (stars / ws.length) * 50 : 50 * (read / mine.length))
     const started = read > 0 || stars > 0 || mine.some((l) => (progress.max[l.slug] ?? 0) > 0)
-    return { t, taught: true as const, mine, read, ws, stars, g: started ? grade(score) : null }
+    return { t, taught: true as const, mine, read, ws, stars, g: started ? grade(score, read, stars) : null }
   })
   return (
     <div className="page">

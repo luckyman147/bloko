@@ -142,7 +142,14 @@ export function Drawer({ open, onClose, current }: { open: boolean; onClose: () 
             <details key={tk.id} open={tk.lessons.some((l) => l.slug === current) || ti === 0} style={{ ['--track' as string]: tk.color }}>
               <summary>
                 <span className="trk-ico" style={{ ['--hue' as string]: (TRACK_MARK[tk.id] ?? ['Star', '#56b8ff'])[1] }}><I name={(TRACK_MARK[tk.id] ?? ['Star'])[0]} size={16} /></span> {tk.name}
-                <span className="count">{tk.lessons.filter((l) => l.slug).length}/{tk.lessons.length}</span>
+                {(() => {
+                  const n = tk.lessons.filter((l) => l.slug && (progress.max[l.slug] ?? 0) >= (lessons.find((x) => x.slug === l.slug)?.steps.length ?? 99)).length
+                  return (
+                    <span className={`count ${n === tk.lessons.length ? 'all' : ''}`} title={t('home.done', { n, total: tk.lessons.length })}>
+                      {n}/{tk.lessons.length}
+                    </span>
+                  )
+                })()}
               </summary>
               <ul>
                 {tk.lessons.map((l) =>

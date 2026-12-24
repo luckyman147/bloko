@@ -7986,5 +7986,7 @@
  "t.production.name": "Shooting & Production",
  "t.production.blurb": "Gear, light, sound, shots and editing.",
  "t.big.name": "Big Projects & Campaigns",
- "t.big.blurb": "Crew, budgets, scene prep and approvals."
+ "t.big.blurb": "Crew, budgets, scene prep and approvals.",
+ "ui.home.done": "{n} of {total} done",
+ "ui.rep.g.practice": "Lessons finished. Now try the practice rounds to earn gold stars."
 }

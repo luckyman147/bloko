@@ -31,7 +31,16 @@ export function HomePage() {
   const lessons = getLessons()
   const tracks = getTracks()
   const progress = useProgress()
-  const resume = progress.last || `${lessons[0].slug}/1`
+  const stepsOf = (slug: string) => lessons.find((l) => l.slug === slug)?.steps.length ?? 99
+  const isDone = (slug: string) => (progress.max[slug] ?? 0) >= stepsOf(slug)
+  const order = tracks.flatMap((x) => x.lessons.filter((l) => l.slug).map((l) => l.slug as string))
+  // continue where you stopped; once that lesson is finished, move on to the next unfinished one
+  let resume = progress.last || `${lessons[0].slug}/1`
+  const lastSlug = resume.split('/')[0]
+  if (progress.last && isDone(lastSlug)) {
+    const after = order.slice(order.indexOf(lastSlug) + 1).find((s) => !isDone(s)) ?? order.find((s) => !isDone(s))
+    if (after) resume = `${after}/${Math.max(1, Math.min(progress.max[after] ?? 1, stepsOf(after)))}`
+  }
   const [slug] = resume.split('/')
   const cur = lessons.find((l) => l.slug === slug) ?? lessons[0]
   const curTrack = tracks.find((x) => x.id === cur.track)!
@@ -95,6 +104,10 @@ export function HomePage() {
                 <b>
                   {t('home.ready', { n: built.length, total: tk.lessons.length })}
                 </b>
+                <span className="pbar" style={{ ['--p' as string]: built.filter((l) => isDone(l.slug as string)).length / Math.max(1, tk.lessons.length) }}>
+                  <i />
+                </span>
+                <span className="ptxt">{t('home.done', { n: built.filter((l) => isDone(l.slug as string)).length, total: tk.lessons.length })}</span>
                 {built.length ? (
                   built.map((l) => (
                     <a key={l.slug} className="open" href={p(`/${l.slug}/1`)}>
