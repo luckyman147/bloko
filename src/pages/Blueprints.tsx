@@ -1,6 +1,6 @@
 import { StageView } from '../components/StageView'
 import { getBlueprint, getBlueprints } from '../i18n/content'
-import { t, useLang } from '../i18n/lang'
+import { t, useLang, p } from '../i18n/lang'
 import { I } from '../icons'
 import { go } from '../store'
 
@@ -14,7 +14,7 @@ export function BlueprintHub() {
       <p className="lead">{t('bp.lead')}</p>
       <div className="callsheet">
         {blueprints.map((b) => (
-          <a key={b.id} className="cs-row bp-row" href={`/blueprints/${b.id}/1`}>
+          <a key={b.id} className="cs-row bp-row" href={p(`/blueprints/${b.id}/1`)}>
             <span className="cs-main">
               <b>
                 <I name={b.icon} size={18} /> {b.title}
@@ -38,7 +38,7 @@ export function BlueprintPage({ id, stage }: { id: string; stage: number }) {
     return (
       <div className="page narrow">
         <h1>{t('bp.notfound')}</h1>
-        <a href="/blueprints">{t('bp.back')}</a>
+        <a href={p("/blueprints")}>{t('bp.back')}</a>
       </div>
     )
   const n = Math.min(Math.max(1, stage || 1), bp.stages.length)
@@ -47,7 +47,7 @@ export function BlueprintPage({ id, stage }: { id: string; stage: number }) {
   return (
     <div className="page">
       <div className="crumb">
-        <a href="/blueprints">{t('bp.title')}</a>
+        <a href={p("/blueprints")}>{t('bp.title')}</a>
       </div>
       <div className="row-between">
         <h1>
@@ -90,7 +90,7 @@ export function BlueprintPage({ id, stage }: { id: string; stage: number }) {
             />
             <div className="ticks">
               {bp.stages.map((st, i) => (
-                <a key={i} href={`/blueprints/${bp.id}/${i + 1}`} className={i + 1 === n ? 'cur' : ''}>
+                <a key={i} href={p(`/blueprints/${bp.id}/${i + 1}`)} className={i + 1 === n ? 'cur' : ''}>
                   {st.label}
                 </a>
               ))}

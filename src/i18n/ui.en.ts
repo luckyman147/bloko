@@ -36,6 +36,7 @@ export const UI_EN: Record<string, string> = {
   'tick.6': 'Practice rounds that mark you',
   'tick.7': 'Gold stars for the brave',
   'seo.desc': 'Learn marketing, selling, persuasion, online promotion and video production with short interactive lessons, animated 3D diagrams, practice rounds and cheatsheets. Free, in English, French and Arabic.',
+  'seo.noscript': 'Please enable JavaScript to use the interactive diagrams.',
   'foot': 'Bloko · an independent learning project. Example numbers are illustrative.',
   'doc.home': 'Bloko · Watch marketing move',
 

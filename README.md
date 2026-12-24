@@ -187,12 +187,11 @@ The build reads the site address from Netlify (`URL`), so the canonical links, s
 
 ## SEO
 
-- Every page has its own address: `/customer-journey/3/`, `/practice/leaky-page/`, `/blueprints/local-shop/2/`. Old `#/...` links are upgraded in the browser.
-- `npm run build` runs `scripts/prerender.mjs` after Vite. It writes a real HTML file for each of the ~495 pages (home, every lesson page, practice round and blueprint stage). Each has its own title, description, canonical URL, Open Graph and Twitter tags, structured data (`LearningResource` with `Course` and `BreadcrumbList`, `WebSite`, `Organization`) and a plain-text copy of the lesson in `<noscript>`, so crawlers that do not run JavaScript still see the content.
-- It also writes `sitemap.xml` (every indexable page) and `robots.txt` (points to the sitemap; the progress page is `noindex`). `public/og.png` is the 1200x630 share image.
+- Every page has its own address, in each language: English `/customer-journey/3/`, French `/fr/customer-journey/3/`, Arabic `/ar/customer-journey/3/` (same for practice rounds, blueprint stages and the home page). Old `#/...` links are upgraded in the browser. The language switcher changes the address, and someone who chose French or Arabic before is taken to that version of an English link.
+- `npm run build` runs `scripts/prerender.mjs` after Vite. It writes a real HTML file for each page in each language (about 495 x 3 = 1,485 files). Each has its own translated title and description, a self-referencing canonical URL, `hreflang` links to the other two languages (and `x-default` = English), Open Graph and Twitter tags with the right `og:locale`, `<html lang dir>` (`rtl` for Arabic), structured data (`LearningResource` with `Course` and `BreadcrumbList`, `WebSite`, `Organization`) and a plain-text copy of the lesson in `<noscript>`, so crawlers that do not run JavaScript still see the content.
+- It also writes `sitemap.xml` (every indexable page in all three languages, with language alternates) and `robots.txt` (points to the sitemap; the progress pages are `noindex`). `public/og.png` is the 1200x630 share image.
 - In the browser, `src/seo.ts` keeps the title, description, canonical and share tags correct when you move between pages or change language.
 - After deploying, submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
-- Known limit: the French and Arabic versions use the same address as English (the language is a browser setting), so only the English text is pre-rendered. Separate `/fr/` and `/ar/` addresses would be the next SEO step.
 
 ## Design
 

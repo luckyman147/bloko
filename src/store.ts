@@ -1,4 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import { currentLang, langOfPath, p, prefixOf, setLang, stripLang, type Lang } from './i18n/lang'
 
 function read<T>(key: string, fallback: T): T {
   try {
@@ -70,11 +71,13 @@ export function useTheme(): [string, () => void] {
 
 // ---- path router (history API; Netlify serves index.html for unknown paths)
 const ROUTE_EVENT = 'bloko:route'
-const readRoute = () => location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean)
+const readRoute = () => stripLang(location.pathname).replace(/^\/+|\/+$/g, '').split('/').filter(Boolean)
 export function useRoute(): string[] {
   const [route, setRoute] = useState(readRoute)
   useEffect(() => {
     const on = () => {
+      const l = langOfPath(location.pathname)
+      if (l !== currentLang()) void setLang(l)
       setRoute(readRoute())
       window.scrollTo(0, 0)
     }
@@ -87,15 +90,26 @@ export function useRoute(): string[] {
   }, [])
   return route
 }
-export const go = (path: string) => {
-  const to = '/' + path.replace(/^\/+/, '')
-  if (location.pathname === to) return
+/** Go to an address that already includes any language prefix. */
+export const navigate = (full: string) => {
+  const to = full.startsWith('/') ? full : '/' + full
+  if (location.pathname === to || location.pathname + '/' === to) return
   history.pushState(null, '', to)
+  window.dispatchEvent(new Event(ROUTE_EVENT))
+}
+/** Go to a page of the app in the current language: go('practice') -> /practice or /fr/practice. */
+export const go = (path: string) => navigate(p('/' + path.replace(/^\/+/, '')))
+/** Change language and move to the same page in that language's address. */
+export async function switchLang(l: Lang) {
+  const rest = stripLang(location.pathname)
+  const to = prefixOf(l) + (rest === '/' && l !== 'en' ? '/' : rest) + location.search
+  if (to !== location.pathname + location.search) history.pushState(null, '', to)
+  await setLang(l)
   window.dispatchEvent(new Event(ROUTE_EVENT))
 }
 /** Old links used #/lesson/1; turn them into real paths once at start-up. */
 export function upgradeHashLink() {
-  if (location.hash.startsWith('#/')) history.replaceState(null, '', location.hash.slice(1) || '/')
+  if (location.hash.startsWith('#/')) history.replaceState(null, '', p(location.hash.slice(1) || '/'))
 }
 /** Make every internal <a href="/..."> a client-side navigation. */
 export function interceptLinks() {
@@ -105,6 +119,6 @@ export function interceptLinks() {
     const href = a?.getAttribute('href')
     if (!a || !href || !href.startsWith('/') || href.startsWith('//') || (a.target && a.target !== '_self')) return
     e.preventDefault()
-    go(href.slice(1))
+    navigate(href)
   })
 }

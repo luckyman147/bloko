@@ -1,7 +1,7 @@
 import { StageView } from '../components/StageView'
 import { fl, funnelScene } from '../content/scenes'
 import { getLessons, getScene, getTracks } from '../i18n/content'
-import { t, useLang } from '../i18n/lang'
+import { t, useLang, p } from '../i18n/lang'
 import { I } from '../icons'
 import { useProgress } from '../store'
 import type { StageState } from '../types'
@@ -50,10 +50,10 @@ export function HomePage() {
           </h1>
           <p className="lead">{t('home.lead')}</p>
           <div className="cta-row">
-            <a className="btn primary big" href={`/${resume}`}>
+            <a className="btn primary big" href={p(`/${resume}`)}>
               {t('home.cta', { verb: progress.last ? t('home.continue') : t('home.start'), n: curNo, title: cur.title })} <I name="ArrowRight" size={20} className="flip" />
             </a>
-            <a className="btn big" href="/practice">
+            <a className="btn big" href={p("/practice")}>
               {t('home.try')}
             </a>
           </div>
@@ -81,12 +81,12 @@ export function HomePage() {
       <div className="posters">
         {tracks.map((tk, idx) => {
           const built = tk.lessons.map((l, i) => ({ ...l, no: i + 1 })).filter((l) => l.slug)
-          const p = POSTER[tk.id]
+          const pst = POSTER[tk.id]
           return (
             <section
               key={tk.id}
-              className={`poster pat-${p.pat}`}
-              style={{ ['--a' as string]: p.a, ['--b' as string]: p.b, ['--ink' as string]: p.ink, ['--tilt' as string]: `${idx % 2 ? 1 : -1}deg` }}
+              className={`poster pat-${pst.pat}`}
+              style={{ ['--a' as string]: pst.a, ['--b' as string]: pst.b, ['--ink' as string]: pst.ink, ['--tilt' as string]: `${idx % 2 ? 1 : -1}deg` }}
             >
               <span className="code">{tk.code}</span>
               <h3>{tk.name}</h3>
@@ -97,7 +97,7 @@ export function HomePage() {
                 </b>
                 {built.length ? (
                   built.map((l) => (
-                    <a key={l.slug} className="open" href={`/${l.slug}/1`}>
+                    <a key={l.slug} className="open" href={p(`/${l.slug}/1`)}>
                       <I name="Play" size={14} className="fill" /> {l.title}
                     </a>
                   ))
@@ -115,10 +115,10 @@ export function HomePage() {
       </h2>
       <div className="ways">
         {[
-          { cls: 'w-a', icon: 'BookOpen', name: t('nav.lessons'), text: t('way.lessons.text'), href: `/${lessons[0].slug}/1` },
-          { cls: 'w-b', icon: 'ClipboardCheck', name: t('nav.practice'), text: t('way.practice.text'), href: '/practice' },
-          { cls: 'w-c', icon: 'Library', name: t('nav.blueprints'), text: t('way.blueprints.text'), href: '/blueprints' },
-          { cls: 'w-d', icon: 'NotebookText', name: t('nav.cheatsheets'), text: t('way.cheatsheets.text'), href: '/cheatsheets' },
+          { cls: 'w-a', icon: 'BookOpen', name: t('nav.lessons'), text: t('way.lessons.text'), href: p(`/${lessons[0].slug}/1`) },
+          { cls: 'w-b', icon: 'ClipboardCheck', name: t('nav.practice'), text: t('way.practice.text'), href: p('/practice') },
+          { cls: 'w-c', icon: 'Library', name: t('nav.blueprints'), text: t('way.blueprints.text'), href: p('/blueprints') },
+          { cls: 'w-d', icon: 'NotebookText', name: t('nav.cheatsheets'), text: t('way.cheatsheets.text'), href: p('/cheatsheets') },
         ].map((m) => (
           <a key={m.name} className={`way ${m.cls}`} href={m.href}>
             <span className="badge-ico">
@@ -159,7 +159,7 @@ export function CheatsheetsPage() {
                         <li key={c}>{c}</li>
                       ))}
                     </ul>
-                    <a className="lec-link" href={`/${l.slug}/1`}>
+                    <a className="lec-link" href={p(`/${l.slug}/1`)}>
                       {t('cheat.again')}
                     </a>
                   </div>

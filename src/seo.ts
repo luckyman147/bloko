@@ -1,5 +1,5 @@
 import { getExercise, getLesson } from './i18n/content'
-import { currentLang, t } from './i18n/lang'
+import { currentLang, prefixOf, stripLang, t, type Lang } from './i18n/lang'
 
 const LOCALE = { en: 'en_US', fr: 'fr_FR', ar: 'ar_AR' } as const
 
@@ -27,16 +27,24 @@ export function updateSeo(route: string[]) {
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', desc)
   setMeta('meta[property="og:locale"]', 'property', 'og:locale', LOCALE[currentLang()])
 
-  // canonical URL: a lesson without a page number is page 1
+  // canonical URL: a lesson without a page number is page 1; each language has its own address
   const reserved = ['practice', 'blueprints', 'cheatsheets', 'report']
-  const path = a && !reserved.includes(a) ? `/${a}/${Number(b) || 1}` : location.pathname.replace(/\/+$/, '') || '/'
-  const url = location.origin + (path === '/' ? '/' : path + '/')
-  let link = document.head.querySelector<HTMLLinkElement>('link[rel=canonical]')
-  if (!link) {
-    link = document.createElement('link')
-    link.rel = 'canonical'
-    document.head.appendChild(link)
+  const base = a && !reserved.includes(a) ? `/${a}/${Number(b) || 1}` : stripLang(location.pathname).replace(/\/+$/, '') || '/'
+  const full = (l: Lang) => location.origin + prefixOf(l) + (base === '/' ? '/' : base + '/')
+  const url = full(currentLang())
+  const link = (rel: string, hreflang: string | null, href: string) => {
+    const sel = hreflang ? `link[rel=${rel}][hreflang="${hreflang}"]` : `link[rel=${rel}]`
+    let el = document.head.querySelector<HTMLLinkElement>(sel)
+    if (!el) {
+      el = document.createElement('link')
+      el.rel = rel
+      if (hreflang) el.hreflang = hreflang
+      document.head.appendChild(el)
+    }
+    el.href = href
   }
-  link.href = url
+  link('canonical', null, url)
+  ;('en fr ar'.split(' ') as Lang[]).forEach((l) => link('alternate', l, full(l)))
+  link('alternate', 'x-default', full('en'))
   setMeta('meta[property="og:url"]', 'property', 'og:url', url)
 }

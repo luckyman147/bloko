@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { Rich } from '../components/Rich'
 import { StageView } from '../components/StageView'
 import { getLesson, trackOf } from '../i18n/content'
-import { t, useLang } from '../i18n/lang'
+import { t, useLang, p } from '../i18n/lang'
 import { I } from '../icons'
 import { go, useProgress, visit } from '../store'
 
@@ -44,7 +44,7 @@ export function LessonPage({ slug, step: stepParam }: { slug: string; step: numb
     return (
       <div className="page narrow">
         <h1>{t('lesson.notfound')}</h1>
-        <a href="/">{t('lesson.backtopics')}</a>
+        <a href={p("/")}>{t('lesson.backtopics')}</a>
       </div>
     )
 
@@ -61,7 +61,7 @@ export function LessonPage({ slug, step: stepParam }: { slug: string; step: numb
   return (
     <div className="page lecture" style={{ ['--track' as string]: track.color }}>
       <div className="crumb">
-        <a href="/">{t('lesson.home')}</a>
+        <a href={p("/")}>{t('lesson.home')}</a>
         <span aria-hidden>/</span>
         <span>{track.name}</span>
       </div>
@@ -73,7 +73,7 @@ export function LessonPage({ slug, step: stepParam }: { slug: string; step: numb
             {lesson.steps.map((st, i) => (
               <li key={i}>
                 <a
-                  href={`/${lesson.slug}/${i + 1}`}
+                  href={p(`/${lesson.slug}/${i + 1}`)}
                   className={i + 1 === step ? 'cur' : i + 1 <= max ? 'seen' : ''}
                   aria-current={i + 1 === step ? 'step' : undefined}
                 >
