@@ -143,6 +143,7 @@ Crew, budgets, scene prep and approvals.
 ```
 npm install
 npm run dev      # http://127.0.0.1:5173
+npm run check    # validate lessons, practice rounds and translations
 npm run build    # type-check, production build, then pre-rendered pages + sitemap into dist/
 ```
 
@@ -184,6 +185,12 @@ The French and Arabic text has not been reviewed by native speakers yet.
 Or by hand: Netlify > Add new site > Import from Git > pick this repository. `netlify.toml` already sets the build command (`npm run build`), the publish folder (`dist`), Node 20, caching and security headers, and the fallback to the app for unknown paths. Nothing else is needed.
 
 The build reads the site address from Netlify (`URL`), so the canonical links, share tags and `sitemap.xml` use your real domain. To override it, set an environment variable `SITE_URL` (for example `https://www.example.com`).
+
+## CI/CD (automatic checks and deploys)
+
+- **Netlify** rebuilds and publishes the site on every push to `main` (and makes a preview link for each pull request) once the repository is connected: Netlify > Site configuration > Build & deploy > Continuous deployment. The settings come from `netlify.toml`, including `SITE_URL = "https://blokoo.netlify.app"`, which the sitemap and canonical links use. Change that value if you add a custom domain.
+- **GitHub Actions** (`.github/workflows/ci.yml`) runs on every push and pull request: type-check, `npm run check` (lesson and practice validators, plus a test that French and Arabic have every string), the full build, and checks on the output (page count, sitemap address, `/fr/` and `/ar/` present). A failing check shows a red cross on the commit.
+- **Optional deploy from GitHub**: if you prefer GitHub to publish instead of Netlify's Git integration, add the repository variable `NETLIFY_DEPLOY=true` and the secrets `NETLIFY_AUTH_TOKEN` (Netlify > User settings > Applications > Personal access tokens) and `NETLIFY_SITE_ID` (Site configuration > Site ID). Then turn off Netlify's own builds so the site is not published twice.
 
 ## SEO
 

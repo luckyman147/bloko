@@ -1,0 +1,63 @@
+name: CI and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://blokoo.netlify.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Type-check
+        run: npx tsc --noEmit
+      - name: Check lessons, practice rounds and translations
+        run: npm run check
+      - name: Build (app, pre-rendered pages, sitemap)
+        run: npm run build
+      - name: Check the build output
+        run: |
+          pages=$(find dist -name index.html | wc -l)
+          echo "pages: $pages"
+          test "$pages" -ge 1400
+          grep -q "<loc>https://blokoo.netlify.app/</loc>" dist/sitemap.xml
+          grep -q "Sitemap: https://blokoo.netlify.app/sitemap.xml" dist/robots.txt
+          test -f dist/fr/index.html && test -f dist/ar/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 7
+
+  # Optional: deploys from GitHub instead of (or as well as) Netlify's own Git integration.
+  # Turn on by adding the repository variable NETLIFY_DEPLOY=true and the secrets NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID.
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.NETLIFY_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Deploy to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx --yes netlify-cli deploy --prod --dir=dist --message "GitHub ${{ github.sha }}"

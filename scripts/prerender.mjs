@@ -7,7 +7,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const SITE = (process.env.SITE_URL || process.env.URL || 'https://bloko.netlify.app').replace(/\/+$/, '')
+const SITE = (process.env.SITE_URL || process.env.URL || 'https://blokoo.netlify.app').replace(/\/+$/, '')
 const DIST = 'dist'
 const NAME = 'Bloko'
 const LANGS = ['en', 'fr', 'ar']

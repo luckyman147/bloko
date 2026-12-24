@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check": "node scripts/validate-lessons.cjs && node scripts/validate-practice.cjs && node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "lucide": "^1.96.0",

@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  # Used for canonical links, share tags and sitemap.xml. Change it if you add a custom domain.
+  SITE_URL = "https://blokoo.netlify.app"
 
 # Real pages exist for every lesson page, practice round and blueprint stage (see scripts/prerender.mjs).
 # Anything else falls back to the app, which shows its own "not found" message.
