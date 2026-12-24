@@ -67,7 +67,7 @@ jobs:
             exit 0
           fi
           set +e
-          out=$(npx --yes netlify-cli deploy --prod --dir=dist --site "$NETLIFY_SITE_ID" --message "GitHub ${{ github.sha }}" 2>&1)
+          out=$(npx --yes netlify-cli deploy --prod --no-build --dir=dist --site "$NETLIFY_SITE_ID" --message "GitHub ${{ github.sha }}" 2>&1)
           code=$?
           echo "$out"
           if [ $code -ne 0 ]; then
