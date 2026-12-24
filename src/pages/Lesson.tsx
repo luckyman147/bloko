@@ -44,7 +44,7 @@ export function LessonPage({ slug, step: stepParam }: { slug: string; step: numb
     return (
       <div className="page narrow">
         <h1>{t('lesson.notfound')}</h1>
-        <a href="#/">{t('lesson.backtopics')}</a>
+        <a href="/">{t('lesson.backtopics')}</a>
       </div>
     )
 
@@ -61,7 +61,7 @@ export function LessonPage({ slug, step: stepParam }: { slug: string; step: numb
   return (
     <div className="page lecture" style={{ ['--track' as string]: track.color }}>
       <div className="crumb">
-        <a href="#/">{t('lesson.home')}</a>
+        <a href="/">{t('lesson.home')}</a>
         <span aria-hidden>/</span>
         <span>{track.name}</span>
       </div>
@@ -73,7 +73,7 @@ export function LessonPage({ slug, step: stepParam }: { slug: string; step: numb
             {lesson.steps.map((st, i) => (
               <li key={i}>
                 <a
-                  href={`#/${lesson.slug}/${i + 1}`}
+                  href={`/${lesson.slug}/${i + 1}`}
                   className={i + 1 === step ? 'cur' : i + 1 <= max ? 'seen' : ''}
                   aria-current={i + 1 === step ? 'step' : undefined}
                 >

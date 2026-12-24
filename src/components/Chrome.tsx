@@ -15,7 +15,7 @@ export function TopBar({ route, onMenu, onSearch }: { route: string[]; onMenu: (
   const stars = Object.values(progress.practice).filter((v) => v === 'best').length
   const first = route[0] ?? ''
   const mode = first === 'practice' ? 'practice' : first === 'blueprints' ? 'blueprints' : first === 'cheatsheets' ? 'cheatsheets' : first === 'report' ? 'report' : first ? 'learn' : 'home'
-  const learnHref = `#/${lessons[0].slug}/1`
+  const learnHref = `/${lessons[0].slug}/1`
   return (
     <>
     <div className="marquee" aria-hidden>
@@ -35,7 +35,7 @@ export function TopBar({ route, onMenu, onSearch }: { route: string[]; onMenu: (
       <button className="icon-btn" aria-label={t('menu.open')} onClick={onMenu}>
         <I name="Menu" size={18} />
       </button>
-      <a className="brand" href="#/">
+      <a className="brand" href="/">
         <span className="mark" aria-hidden>
           <Logo size={38} />
         </span>
@@ -45,21 +45,21 @@ export function TopBar({ route, onMenu, onSearch }: { route: string[]; onMenu: (
         <a href={learnHref} className={mode === 'learn' ? 'on' : ''}>
           {t('nav.lessons')}
         </a>
-        <a href="#/practice" className={mode === 'practice' ? 'on' : ''}>
+        <a href="/practice" className={mode === 'practice' ? 'on' : ''}>
           {t('nav.practice')}
         </a>
-        <a href="#/blueprints" className={mode === 'blueprints' ? 'on' : ''}>
+        <a href="/blueprints" className={mode === 'blueprints' ? 'on' : ''}>
           {t('nav.blueprints')}
         </a>
-        <a href="#/cheatsheets" className={mode === 'cheatsheets' ? 'on' : ''}>
+        <a href="/cheatsheets" className={mode === 'cheatsheets' ? 'on' : ''}>
           {t('nav.cheatsheets')}
         </a>
-        <a href="#/report" className={mode === 'report' ? 'on' : ''}>
+        <a href="/report" className={mode === 'report' ? 'on' : ''}>
           {t('nav.progress')}
         </a>
       </nav>
       <span className="spacer" />
-      <a className="starcount" href="#/report" aria-label={t('stars.aria', { n: stars })} title={t('stars.title')}>
+      <a className="starcount" href="/report" aria-label={t('stars.aria', { n: stars })} title={t('stars.title')}>
         <I name="Star" size={18} className="fill" /> {stars}
       </a>
       <button className="search-btn" onClick={onSearch} aria-label={t('search.aria')}>
@@ -113,7 +113,7 @@ export function Drawer({ open, onClose, current }: { open: boolean; onClose: () 
         <div className="drawer-head">
           <b>{t('menu.title')}</b>
           <span className="muted">
-            {t('menu.counts', { ready: lessons.length, planned: tracks.reduce((n, x) => n + x.lessons.length, 0) })}
+            {t('menu.counts', { ready: lessons.length, planned: tracks.reduce((n, x) => n + x.lessons.filter((l) => !l.slug).length, 0) })}
           </span>
           <button className="icon-btn" aria-label={t('menu.close')} onClick={onClose}>
             <I name="X" size={18} />
@@ -121,9 +121,9 @@ export function Drawer({ open, onClose, current }: { open: boolean; onClose: () 
         </div>
         <div className="drawer-body">
           <div className="drawer-modes">
-            <a href="#/practice" onClick={onClose}><I name="ClipboardCheck" size={14} /> {t('nav.practice')}</a>
-            <a href="#/blueprints" onClick={onClose}><I name="Library" size={14} /> {t('nav.blueprints')}</a>
-            <a href="#/cheatsheets" onClick={onClose}><I name="NotebookText" size={14} /> {t('nav.cheatsheets')}</a>
+            <a href="/practice" onClick={onClose}><I name="ClipboardCheck" size={14} /> {t('nav.practice')}</a>
+            <a href="/blueprints" onClick={onClose}><I name="Library" size={14} /> {t('nav.blueprints')}</a>
+            <a href="/cheatsheets" onClick={onClose}><I name="NotebookText" size={14} /> {t('nav.cheatsheets')}</a>
           </div>
           {tracks.map((tk, ti) => (
             <details key={tk.id} open={tk.lessons.some((l) => l.slug === current) || ti === 0} style={{ ['--track' as string]: tk.color }}>
@@ -136,7 +136,7 @@ export function Drawer({ open, onClose, current }: { open: boolean; onClose: () 
                   l.slug ? (
                     <li key={l.title}>
                       <a
-                        href={`#/${l.slug}/1`}
+                        href={`/${l.slug}/1`}
                         className={l.slug === current ? 'cur' : ''}
                         onClick={onClose}
                       >

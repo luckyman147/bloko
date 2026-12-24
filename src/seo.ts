@@ -26,4 +26,17 @@ export function updateSeo(route: string[]) {
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', document.title)
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', desc)
   setMeta('meta[property="og:locale"]', 'property', 'og:locale', LOCALE[currentLang()])
+
+  // canonical URL: a lesson without a page number is page 1
+  const reserved = ['practice', 'blueprints', 'cheatsheets', 'report']
+  const path = a && !reserved.includes(a) ? `/${a}/${Number(b) || 1}` : location.pathname.replace(/\/+$/, '') || '/'
+  const url = location.origin + (path === '/' ? '/' : path + '/')
+  let link = document.head.querySelector<HTMLLinkElement>('link[rel=canonical]')
+  if (!link) {
+    link = document.createElement('link')
+    link.rel = 'canonical'
+    document.head.appendChild(link)
+  }
+  link.href = url
+  setMeta('meta[property="og:url"]', 'property', 'og:url', url)
 }

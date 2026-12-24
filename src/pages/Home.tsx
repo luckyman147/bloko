@@ -50,10 +50,10 @@ export function HomePage() {
           </h1>
           <p className="lead">{t('home.lead')}</p>
           <div className="cta-row">
-            <a className="btn primary big" href={`#/${resume}`}>
+            <a className="btn primary big" href={`/${resume}`}>
               {t('home.cta', { verb: progress.last ? t('home.continue') : t('home.start'), n: curNo, title: cur.title })} <I name="ArrowRight" size={20} className="flip" />
             </a>
-            <a className="btn big" href="#/practice">
+            <a className="btn big" href="/practice">
               {t('home.try')}
             </a>
           </div>
@@ -97,7 +97,7 @@ export function HomePage() {
                 </b>
                 {built.length ? (
                   built.map((l) => (
-                    <a key={l.slug} className="open" href={`#/${l.slug}/1`}>
+                    <a key={l.slug} className="open" href={`/${l.slug}/1`}>
                       <I name="Play" size={14} className="fill" /> {l.title}
                     </a>
                   ))
@@ -115,10 +115,10 @@ export function HomePage() {
       </h2>
       <div className="ways">
         {[
-          { cls: 'w-a', icon: 'BookOpen', name: t('nav.lessons'), text: t('way.lessons.text'), href: `#/${lessons[0].slug}/1` },
-          { cls: 'w-b', icon: 'ClipboardCheck', name: t('nav.practice'), text: t('way.practice.text'), href: '#/practice' },
-          { cls: 'w-c', icon: 'Library', name: t('nav.blueprints'), text: t('way.blueprints.text'), href: '#/blueprints' },
-          { cls: 'w-d', icon: 'NotebookText', name: t('nav.cheatsheets'), text: t('way.cheatsheets.text'), href: '#/cheatsheets' },
+          { cls: 'w-a', icon: 'BookOpen', name: t('nav.lessons'), text: t('way.lessons.text'), href: `/${lessons[0].slug}/1` },
+          { cls: 'w-b', icon: 'ClipboardCheck', name: t('nav.practice'), text: t('way.practice.text'), href: '/practice' },
+          { cls: 'w-c', icon: 'Library', name: t('nav.blueprints'), text: t('way.blueprints.text'), href: '/blueprints' },
+          { cls: 'w-d', icon: 'NotebookText', name: t('nav.cheatsheets'), text: t('way.cheatsheets.text'), href: '/cheatsheets' },
         ].map((m) => (
           <a key={m.name} className={`way ${m.cls}`} href={m.href}>
             <span className="badge-ico">
@@ -159,7 +159,7 @@ export function CheatsheetsPage() {
                         <li key={c}>{c}</li>
                       ))}
                     </ul>
-                    <a className="lec-link" href={`#/${l.slug}/1`}>
+                    <a className="lec-link" href={`/${l.slug}/1`}>
                       {t('cheat.again')}
                     </a>
                   </div>

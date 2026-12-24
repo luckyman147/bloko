@@ -68,20 +68,43 @@ export function useTheme(): [string, () => void] {
   return [theme, toggle]
 }
 
-// ---- hash router
+// ---- path router (history API; Netlify serves index.html for unknown paths)
+const ROUTE_EVENT = 'bloko:route'
+const readRoute = () => location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean)
 export function useRoute(): string[] {
-  const get = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean)
-  const [route, setRoute] = useState(get)
+  const [route, setRoute] = useState(readRoute)
   useEffect(() => {
     const on = () => {
-      setRoute(get())
+      setRoute(readRoute())
       window.scrollTo(0, 0)
     }
-    window.addEventListener('hashchange', on)
-    return () => window.removeEventListener('hashchange', on)
+    window.addEventListener('popstate', on)
+    window.addEventListener(ROUTE_EVENT, on)
+    return () => {
+      window.removeEventListener('popstate', on)
+      window.removeEventListener(ROUTE_EVENT, on)
+    }
   }, [])
   return route
 }
 export const go = (path: string) => {
-  location.hash = '#/' + path
+  const to = '/' + path.replace(/^\/+/, '')
+  if (location.pathname === to) return
+  history.pushState(null, '', to)
+  window.dispatchEvent(new Event(ROUTE_EVENT))
+}
+/** Old links used #/lesson/1; turn them into real paths once at start-up. */
+export function upgradeHashLink() {
+  if (location.hash.startsWith('#/')) history.replaceState(null, '', location.hash.slice(1) || '/')
+}
+/** Make every internal <a href="/..."> a client-side navigation. */
+export function interceptLinks() {
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    const a = (e.target as Element | null)?.closest?.('a')
+    const href = a?.getAttribute('href')
+    if (!a || !href || !href.startsWith('/') || href.startsWith('//') || (a.target && a.target !== '_self')) return
+    e.preventDefault()
+    go(href.slice(1))
+  })
 }

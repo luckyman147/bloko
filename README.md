@@ -143,7 +143,7 @@ Crew, budgets, scene prep and approvals.
 ```
 npm install
 npm run dev      # http://127.0.0.1:5173
-npm run build    # type-check + production build into dist/
+npm run build    # type-check, production build, then pre-rendered pages + sitemap into dist/
 ```
 
 ## Structure
@@ -177,12 +177,22 @@ New or changed English text needs new entries in `fr.json` and `ar.json`; missin
 
 The French and Arabic text has not been reviewed by native speakers yet.
 
+## Deploy on Netlify
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/luckyman147/bloko)
+
+Or by hand: Netlify > Add new site > Import from Git > pick this repository. `netlify.toml` already sets the build command (`npm run build`), the publish folder (`dist`), Node 20, caching and security headers, and the fallback to the app for unknown paths. Nothing else is needed.
+
+The build reads the site address from Netlify (`URL`), so the canonical links, share tags and `sitemap.xml` use your real domain. To override it, set an environment variable `SITE_URL` (for example `https://www.example.com`).
+
 ## SEO
 
-- `index.html` has the title, description, keywords, robots, theme colour, Open Graph and Twitter tags, two JSON-LD blocks (`WebSite`, `Course`) and a `<noscript>` summary.
-- `src/seo.ts` updates the description and share tags for every page and language (a lesson uses its hook as the description) and `<html lang dir>` follows the chosen language.
-- `public/robots.txt` allows crawling; `public/favicon.svg` is the icon.
-- Known limit: pages use `#/` hash routes, which search engines treat as one page. Real per-lesson indexing needs path routes (`/lesson/slug`), a host rewrite to `index.html`, a sitemap with the final domain, and pre-rendering. Not done yet.
+- Every page has its own address: `/customer-journey/3/`, `/practice/leaky-page/`, `/blueprints/local-shop/2/`. Old `#/...` links are upgraded in the browser.
+- `npm run build` runs `scripts/prerender.mjs` after Vite. It writes a real HTML file for each of the ~495 pages (home, every lesson page, practice round and blueprint stage). Each has its own title, description, canonical URL, Open Graph and Twitter tags, structured data (`LearningResource` with `Course` and `BreadcrumbList`, `WebSite`, `Organization`) and a plain-text copy of the lesson in `<noscript>`, so crawlers that do not run JavaScript still see the content.
+- It also writes `sitemap.xml` (every indexable page) and `robots.txt` (points to the sitemap; the progress page is `noindex`). `public/og.png` is the 1200x630 share image.
+- In the browser, `src/seo.ts` keeps the title, description, canonical and share tags correct when you move between pages or change language.
+- After deploying, submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+- Known limit: the French and Arabic versions use the same address as English (the language is a browser setting), so only the English text is pre-rendered. Separate `/fr/` and `/ar/` addresses would be the next SEO step.
 
 ## Design
 

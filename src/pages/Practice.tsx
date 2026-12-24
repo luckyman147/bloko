@@ -32,7 +32,7 @@ export function PracticeHub() {
             {exercises
               .filter((e) => e.group === g)
               .map((e) => (
-                <a key={e.id} className="cs-row" href={`#/practice/${e.id}`}>
+                <a key={e.id} className="cs-row" href={`/practice/${e.id}`}>
                   <span className="cs-main">
                     <b>{e.title}</b>
                     <span>{e.teaser}</span>
@@ -66,7 +66,7 @@ export function PracticePage({ id }: { id: string }) {
     return (
       <div className="page narrow">
         <h1>{t('practice.notfound')}</h1>
-        <a href="#/practice">{t('practice.backto')}</a>
+        <a href="/practice">{t('practice.backto')}</a>
       </div>
     )
   const opt = pick === null ? null : ex.options[pick]
@@ -84,7 +84,7 @@ export function PracticePage({ id }: { id: string }) {
   return (
     <div className="page">
       <div className="crumb">
-        <a href="#/practice">{t('practice.title')}</a> <span>/</span> {t('group.' + ex.group)}
+        <a href="/practice">{t('practice.title')}</a> <span>/</span> {t('group.' + ex.group)}
       </div>
       <div className="row-between">
         <h1>{ex.title}</h1>
@@ -148,7 +148,7 @@ export function PracticePage({ id }: { id: string }) {
                 <p className="take">
                   <b>{t('practice.remember')}</b> {ex.takeaway}
                 </p>
-                <a href={`#/${ex.lesson}/1`}>{t('practice.backlesson')}</a>
+                <a href={`/${ex.lesson}/1`}>{t('practice.backlesson')}</a>
               </div>
             )}
             {pick === null && <p className="muted small">{t('practice.hint')}</p>}
@@ -157,7 +157,7 @@ export function PracticePage({ id }: { id: string }) {
             <button className="btn" disabled={pick === null} onClick={() => setPick(null)}>
               <I name="Undo2" size={16} /> {t('practice.undo')}
             </button>
-            <a className="btn primary" href={`#/practice/${next.id}`}>
+            <a className="btn primary" href={`/practice/${next.id}`}>
               {t('practice.next')} <I name="ArrowRight" size={16} className="flip" />
             </a>
           </div>

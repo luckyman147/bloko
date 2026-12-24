@@ -8,9 +8,11 @@ import { PracticeHub, PracticePage } from './pages/Practice'
 import { ReportPage } from './pages/Report'
 import { initLang, t, useLang } from './i18n/lang'
 import { updateSeo } from './seo'
-import { useRoute } from './store'
+import { interceptLinks, upgradeHashLink, useRoute } from './store'
 import './styles.css'
 
+upgradeHashLink()
+interceptLinks()
 initLang()
 
 function App() {

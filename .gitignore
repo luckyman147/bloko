@@ -6,3 +6,4 @@ i18n-work/out
 *.tmp.cjs
 i18n-work/en.v1.json
 i18n-work/en.v2.json
+preview.log
