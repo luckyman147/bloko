@@ -13932,6 +13932,990 @@ var practiceG = [
   }
 ];
 
+// src/content/practiceH.ts
+var marketBase = { hl: "msg", flows: [fl(["c", "d"], 1.5, "msg", [0.5, 0.4])] };
+var mixBase = { hl: "price", flows: [fl(["b"], 1.5, "cash")] };
+var journeyBase = { hl: "decide", counts: true, unit: 10, flows: [fl(["a", "b", "c"], 6, "visit", [0.4, 0.4, 0.05])] };
+var surveyBase = { hl: "find", flows: [fl(["a", "b", "c", "d"], 1.2, "view")] };
+var swotBase = { hl: "biz", flows: [fl(["a"], 1, "sale"), fl(["b"], 1, "msg"), fl(["c"], 1, "lead"), fl(["d"], 1, "view")] };
+var practiceH = [
+  {
+    id: "bakery-posts-no-orders",
+    group: "Fix the campaign",
+    title: "Beautiful photos, few orders",
+    teaser: "A bakery spends $300 a month on posts. Where does the fix start?",
+    lesson: "what-is-marketing",
+    lessonTitle: lessonBySlug("what-is-marketing").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("what-is-marketing").scene,
+    metricLabels: { spend: "Promo spend", cac: "Cost / customer" },
+    start: { state: marketBase, metrics: { spend: "$300", cac: "$50" } },
+    situation: "A bakery spends $300 a month on cake photos and boosted posts and wins 6 new customers: $300 \xF7 6 = $50 each. An average first order earns about $40 profit, so every new customer costs more than they return. The owner has never spoken to a buyer.",
+    question: "What is the best next move?",
+    options: [
+      {
+        text: "Talk to 5 recent buyers about the last time they ordered a cake, then write the offer from their words",
+        verdict: "best",
+        state: {
+          show: ["prob", "research", "offer"],
+          hl: "research",
+          callout: { node: "research", text: "listen before you post" },
+          calc: ["Now: $300 \xF7 6 = $50 a customer", "If it lifts to 10 customers: $300 \xF7 10 = $30", "$40 profit \u2212 $30 = +$10 each"],
+          flows: [fl(["a", "b"], 1.2, "msg", [1, 1], true)]
+        },
+        result: "Marketing starts with a person and a problem, not a post. Five short conversations show why people really order, and the offer is then built from their words. If that lifted new customers from 6 to 10 on the same $300 (a made-up figure), cost per customer would fall to $30, below the $40 profit.",
+        metrics: { spend: "$300", cac: "$30?" }
+      },
+      {
+        text: "Double the budget to $600 so more people see the same posts",
+        verdict: "bad",
+        state: { hl: "msg", calc: ["$600 \xF7 12 customers = $50 each", "$40 \u2212 $50 = -$10 each", "12 \xD7 -$10 = -$120"], flows: [fl(["c", "d"], 3, "msg", [0.5, 0.4])] },
+        result: "Twice the spend brings about twice the customers, so the cost stays at $50 and each one still loses $10. You would lose $120 instead of $60. Paying more to repeat a message that is not landing only makes the leak bigger.",
+        metrics: { spend: "$600", cac: "$50" }
+      },
+      {
+        text: "Pay a photographer $100 to make the photos better",
+        verdict: "ok",
+        state: { hl: "msg", calc: ["Spend $300 + $100 = $400", "If 7 customers: $400 \xF7 7 \u2248 $57"], flows: [fl(["c", "d"], 1.5, "msg", [0.55, 0.4])] },
+        result: "Good photos help, but her photos are already fine. The weak spot is that she does not know who orders or why. Even if photos won one more customer, $400 \xF7 7 is about $57 each, which is worse than today.",
+        metrics: { spend: "$400", cac: "$57" }
+      },
+      {
+        text: "Cut every price by 25% to attract buyers",
+        verdict: "bad",
+        state: { hl: "buy", calc: ["Profit per order $40 \u2192 $30", "If 8 customers: $300 \xF7 8 = $37.50", "$30 \u2212 $37.50 = -$7.50 each"], flows: [fl(["d", "e"], 1.5, "cash", [0.6, 0.5])] },
+        result: "A discount gives away margin without fixing the message. Even if it won 8 customers, each would cost $300 \xF7 8 = $37.50 against only $30 profit. Fix the offer first, and use price as a deliberate choice.",
+        metrics: { spend: "$300", cac: "$37.50" }
+      }
+    ],
+    takeaway: "Listen first, then make the offer. Cost per customer = promo spend \xF7 new customers."
+  },
+  {
+    id: "lunchbox-price-choice",
+    group: "Do the math",
+    title: "What should the lunch box cost?",
+    teaser: "It costs $12 to make. A supermarket sells one for $10, a premium brand for $45.",
+    lesson: "the-4ps",
+    lessonTitle: lessonBySlug("the-4ps").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("the-4ps").scene,
+    metricLabels: { price: "Price", margin: "Margin" },
+    start: { state: mixBase, metrics: { price: "?", margin: "?" } },
+    situation: "You sell a leak-proof lunch box to office workers. It costs $12 to make and ship. A plain supermarket box sells for $10 and a premium brand for $45. A friend says to price it at $14 so it is the cheapest decent option.",
+    question: "Which price do you set?",
+    options: [
+      {
+        text: "$32: clearly better than the plain box and clearly cheaper than the premium brand",
+        verdict: "best",
+        state: {
+          show: ["product", "price", "cust"],
+          hl: "price",
+          callout: { node: "price", text: "above cost, inside the range" },
+          calc: ["$32 \u2212 $12 = $20", "$20 \xF7 $32 = 62.5% margin", "$10 < $32 < $45"],
+          flows: [fl(["a"], 1.2, "msg"), fl(["b"], 1.2, "cash")]
+        },
+        result: "Price sits above your cost and inside what customers will accept: margin = ($32 \u2212 $12) \xF7 $32 = 62.5%. That leaves room for fees, ads and returns, and the price fits a product that is better than the plain box.",
+        metrics: { price: "$32", margin: "62.5%" }
+      },
+      {
+        text: "$14 to undercut everyone decent",
+        verdict: "bad",
+        state: { hl: "price", calc: ["$14 \u2212 $12 = $2", "$2 \xF7 $14 = 14.3% margin"], flows: [fl(["b"], 1.5, "cash", [0.6])] },
+        result: "The margin is ($14 \u2212 $12) \xF7 $14, about 14%, so $2 a box. One ad, one return or one payment fee can erase it. A low price also makes a good product look cheap, and you cannot easily raise it later.",
+        metrics: { price: "$14", margin: "14.3%" }
+      },
+      {
+        text: "$44, just under the premium brand",
+        verdict: "ok",
+        state: { hl: "price", calc: ["$44 \u2212 $12 = $32", "$32 \xF7 $44 = 72.7% margin"], flows: [fl(["b"], 1.5, "cash", [0.5])] },
+        result: "The margin is high (72.7%), but you would be asking almost the premium price with no known brand and no proof. Buyers compare against $45, and few will pick an unknown name at $44. Price must fit the other Ps, such as promotion and trust.",
+        metrics: { price: "$44", margin: "72.7%" }
+      },
+      {
+        text: "$10 to match the supermarket box",
+        verdict: "bad",
+        state: { hl: "price", calc: ["$10 \u2212 $12 = -$2", "-$2 \xF7 $10 = -20% margin"], flows: [fl(["b"], 1.5, "cash", [0.3])] },
+        result: "At $10 you lose $2 on every box, a margin of -20%. A price below your cost cannot be rescued by selling more, since each extra sale loses more money.",
+        metrics: { price: "$10", margin: "-20%" }
+      }
+    ],
+    takeaway: "Price above your cost and inside what the customer will accept. Margin = (price \u2212 cost) \xF7 price."
+  },
+  {
+    id: "journey-late-shipping",
+    group: "Spot the weak point",
+    title: "Where do buyers drop out?",
+    teaser: "2,000 see the ad, 16 buy. Which step is the leak?",
+    lesson: "customer-journey",
+    lessonTitle: lessonBySlug("customer-journey").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("customer-journey").scene,
+    metricLabels: { buy: "Buyers", rate: "Overall rate" },
+    start: { state: journeyBase, metrics: { buy: "16", rate: "0.8%" } },
+    situation: "2,000 people see the lunch box ad. 800 look into it (40%), 320 are close to deciding (40% of those), and 16 buy (5% of those): 16 \xF7 2,000 = 0.8%. The $9 shipping fee first appears on the last checkout screen, and the page does not mention returns.",
+    question: "What do you fix first?",
+    options: [
+      {
+        text: "Show the shipping cost and a clear returns promise on the product page, to remove doubts at the decision step",
+        verdict: "best",
+        state: {
+          hl: "decide",
+          callout: { node: "decide", text: "the biggest drop" },
+          calc: ["800 \xD7 40% = 320 close to deciding", "320 \xD7 5% = 16 buyers", "If 10%: 320 \xD7 10% = 32 buyers"],
+          counts: true,
+          unit: 10,
+          flows: [fl(["a", "b", "c"], 6, "visit", [0.4, 0.4, 0.1])]
+        },
+        result: "The step from deciding to buying keeps only 5%, far below the others, and the late shipping fee and missing returns promise are classic doubts. If the rate rose to 10% (a made-up figure), 320 \xD7 10% = 32 buyers, or 1.6% overall, with no extra ad spend.",
+        metrics: { buy: "32", rate: "1.6%" }
+      },
+      {
+        text: "Double the ad budget to put it in front of 4,000 people",
+        verdict: "ok",
+        state: { hl: "aware", calc: ["4,000 \xD7 40% = 1,600", "1,600 \xD7 40% = 640", "640 \xD7 5% = 32 buyers"], counts: true, unit: 10, flows: [fl(["a", "b", "c"], 12, "visit", [0.4, 0.4, 0.05])] },
+        result: "It does reach 32 buyers, but you pay twice as much for them and the leak stays open. Fix the weakest step first, so each ad dollar works harder.",
+        metrics: { buy: "32", rate: "0.8%" }
+      },
+      {
+        text: "Add a bigger comparison table to lift the consider step from 40% to 50%",
+        verdict: "bad",
+        state: { hl: "consider", calc: ["2,000 \xD7 50% = 1,000", "1,000 \xD7 40% = 400", "400 \xD7 5% = 20 buyers"], counts: true, unit: 10, flows: [fl(["a", "b", "c"], 6, "visit", [0.5, 0.4, 0.05])] },
+        result: "A bigger table adds only 4 buyers (20 against 16), because the consider step already keeps 40% and the loss is further down. Work where the biggest gap is.",
+        metrics: { buy: "20", rate: "1.0%" }
+      },
+      {
+        text: "Launch a referral reward for happy buyers",
+        verdict: "bad",
+        state: { hl: "advocate", calc: ["16 buyers \xD7 20% \u2248 3 advocates"], flows: [fl(["d"], 2, "sale", [0.3])] },
+        result: "Advocacy matters, but with 16 buyers only about 3 would tell a friend (16 \xD7 20%). A referral scheme cannot fix a leak that stops 95% of near-buyers before they pay.",
+        metrics: { buy: "16", rate: "0.8%" }
+      }
+    ],
+    takeaway: "Measure the drop between stages, then fix the biggest one first. At the decision stage, remove the doubts."
+  },
+  {
+    id: "survey-would-you-buy",
+    group: "Quick check",
+    title: 'Can you trust "40% said yes"?',
+    teaser: "100 people answered a survey. How big an order should you place?",
+    lesson: "market-research",
+    lessonTitle: lessonBySlug("market-research").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("market-research").scene,
+    metricLabels: { people: "People asked", err: "Margin of error" },
+    start: { state: surveyBase, metrics: { people: "100", err: "?" } },
+    situation: 'You ask 100 office workers: "Would you buy a $39 flask like this?" and 40 say yes. A teammate says "40% of our 10,000 local office workers will buy, so order 4,000 flasks".',
+    question: "What is the sound reading of this result?",
+    options: [
+      {
+        text: "Treat it as 30% to 50% at best, and test real buying with a small pre-order before ordering stock",
+        verdict: "best",
+        state: {
+          hl: "find",
+          callout: { node: "find", text: "40% \xB1 10 points" },
+          calc: ["1 \xF7 \u221A100 = 1 \xF7 10 = \xB110 points", "30% to 50% of 10,000 = 3,000 to 5,000", '"Would you" overstates real buying'],
+          flows: [fl(["a", "b", "c", "d"], 1.2, "view")]
+        },
+        result: "With 100 answers the margin of error is about 1 \xF7 \u221A100 = \xB110 points, so the real figure may be anywhere from 30% to 50%. Also, people are poor at predicting what they will buy. A small pre-order shows what they do, which is better evidence than what they say.",
+        metrics: { people: "100", err: "\xB110 pts" }
+      },
+      {
+        text: "Order 4,000 flasks: 40% of 10,000 is a solid number",
+        verdict: "bad",
+        state: { hl: "find", calc: ["40% \xD7 10,000 = 4,000", 'Real range: 3,000 to 5,000, and "yes" is not a purchase'], flows: [fl(["a", "b", "c", "d"], 1.2, "view", [1, 1, 0.8, 0.5])] },
+        result: 'The arithmetic is right (0.4 \xD7 10,000 = 4,000) but 40% is not exact. And a "yes" to a hypothetical question is not a sale. Ordering for every yes risks a warehouse of unsold flasks.',
+        metrics: { people: "100", err: "\xB110 pts" }
+      },
+      {
+        text: "Survey 400 people instead, to cut the margin to \xB15 points",
+        verdict: "ok",
+        state: { hl: "who", calc: ["1 \xF7 \u221A400 = 1 \xF7 20 = \xB15 points", "4 times the answers halves the error"], flows: [fl(["a", "b"], 1.2, "msg", [1, 1], true)] },
+        result: 'The maths is right: 400 answers give about \xB15 points, because four times the answers halves the error. But a tighter number on the same "would you buy" question is still a guess about behaviour. Better evidence is a real pre-order.',
+        metrics: { people: "400", err: "\xB15 pts" }
+      },
+      {
+        text: "Throw it away: 100 people is too few to learn anything",
+        verdict: "bad",
+        state: { hl: "find", calc: ["\xB110 points is wide, not useless", "It still shows interest"], flows: [fl(["a", "b", "c", "d"], 1.2, "view", [1, 1, 0.9, 0.9])] },
+        result: "A wide range is still information. Interest in the range of 30% to 50% is a good reason to run a cheap real test. Small samples are fine for rough direction, as long as you do not claim exact figures.",
+        metrics: { people: "100", err: "\xB110 pts" }
+      }
+    ],
+    takeaway: "Margin of error is about 1 \xF7 \u221An, so read a survey result as a range. Behaviour beats stated intent."
+  },
+  {
+    id: "florist-swot-misfiled",
+    group: "Spot the weak point",
+    title: "Which SWOT entry is in the wrong box?",
+    teaser: "A florist wrote four boxes. One entry sits in the wrong one.",
+    lesson: "swot-and-competitors",
+    lessonTitle: lessonBySlug("swot-and-competitors").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("swot-and-competitors").scene,
+    metricLabels: { fix: "Fix", cap: "Daily capacity" },
+    start: { state: swotBase, metrics: { fix: "?", cap: "$750" } },
+    situation: 'A florist draws up her SWOT. Strengths: 4.8 stars from 210 reviews. Weaknesses: one van, so at most 30 deliveries a day at about $25 each. Opportunities: 3 new office blocks opening nearby. Threats: "we have no website".',
+    question: "What is the weak point in this SWOT?",
+    options: [
+      {
+        text: '"No website" is inside the business, so it belongs under Weaknesses, not Threats',
+        verdict: "best",
+        state: {
+          hl: "w",
+          callout: { node: "w", text: "inside = weakness" },
+          calc: ["Inside the business: S and W", "Outside the world: O and T", "One van: 30 \xD7 $25 = $750 a day"],
+          flows: [fl(["b"], 1.2, "msg"), fl(["c"], 1.2, "lead")]
+        },
+        result: "Strengths and weaknesses are about you, and she can fix a missing website herself. Threats are outside forces, such as a new supermarket florist. Filing it correctly shows she can act on it, then pair it with the opportunity: new offices need an easy way to order.",
+        metrics: { fix: "Move to W", cap: "$750" }
+      },
+      {
+        text: 'Delete "4.8 stars from 210 reviews" because it sounds like boasting',
+        verdict: "bad",
+        state: { hl: "s", callout: { node: "s", text: "evidence, keep it" }, flows: [fl(["a"], 1.2, "sale", [0.6])] },
+        result: "This is the kind of point a SWOT should hold: a fact someone could check. Evidence is the opposite of boasting, and it is a real strength to use on the new office blocks.",
+        metrics: { fix: "Wrong fix", cap: "$750" }
+      },
+      {
+        text: "Delete the one-van weakness because it makes the business look small",
+        verdict: "bad",
+        state: { hl: "w", calc: ["30 \xD7 $25 = $750 a day ceiling", "Marketing cannot beat the ceiling"], flows: [fl(["b"], 1.2, "msg", [0.6])] },
+        result: "A SWOT that flatters you wastes an afternoon. The van caps revenue at 30 \xD7 $25 = $750 a day, however good the marketing, and that is exactly what 3 new office blocks could push against.",
+        metrics: { fix: "Wrong fix", cap: "$750" }
+      },
+      {
+        text: "Add ten more entries to each box so nothing is missed",
+        verdict: "ok",
+        state: { hl: "biz", calc: ["3 or 4 points a box is enough"], flows: [fl(["a"], 1, "sale", [0.5]), fl(["d"], 1, "view", [0.5])] },
+        result: "Thoroughness feels useful, but long lists bury what matters. Keep three or four points per box, each backed by evidence, and fix the misfiled entry first.",
+        metrics: { fix: "Not the issue", cap: "$750" }
+      }
+    ],
+    takeaway: "Strengths and weaknesses are inside, opportunities and threats are outside. Keep each point checkable."
+  }
+];
+
+// src/content/practiceI.ts
+var objectionBase = { hl: "ask", meters: { obj: 0.65 }, flows: [fl(["a", "b", "c"], 1, "msg")] };
+var closingBase = { hl: "ask", flows: [fl(["a", "b"], 1.2, "msg", [1, 0.9])] };
+var outreachBase = { hl: "open", flows: [fl(["a", "b", "c"], 1.5, "msg", [0.4, 0.4, 0.1])] };
+var seoBase = { hl: "rank", counts: true, unit: 100, flows: [fl(["a", "b", "c", "d"], 5, "visit", [1, 1, 0.04, 0.02])] };
+var storyBase = { hl: "hero", flows: [fl(["a", "b"], 1.5, "msg")] };
+var practiceI = [
+  {
+    id: "objection-price-proof",
+    group: "Do the math",
+    title: 'Answer "that is too expensive"',
+    teaser: "You acknowledged and asked. Now the buyer has given you real numbers.",
+    lesson: "handling-objections",
+    lessonTitle: lessonBySlug("handling-objections").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("handling-objections").scene,
+    metricLabels: { trust: "Trust", gain: "Net gain a month" },
+    start: { state: objectionBase, metrics: { trust: "65%", gain: "?" } },
+    situation: 'A buyer says your reporting tool at $180 a month is too expensive. You acknowledged that it is a real cost and asked what they compare it to. She answers: "My assistant spends about 3 hours a week building reports by hand, and I pay her $30 an hour." Prices and hours are made-up examples.',
+    question: "What do you say next?",
+    options: [
+      {
+        text: '"With your numbers, 3 hours a week is $360 a month of time, against $180 for the tool. Shall we try it for 30 days and measure the hours saved?"',
+        verdict: "best",
+        state: {
+          hl: "ans",
+          meters: { obj: 0.9 },
+          calc: ["3 h \xD7 4 weeks \xD7 $30 = $360 / month", "$360 \u2212 $180 = $180 left over"],
+          flows: [fl(["a", "b", "c", "d", "e"], 1, "sale")]
+        },
+        result: "You answered the real objection with her own numbers: 3 \xD7 4 \xD7 $30 = $360 of time against $180, so $180 a month is left over if the tool really saves those hours. Ending with a dated, low-risk trial is the agreed next step.",
+        metrics: { trust: "90%", gain: "$180" }
+      },
+      {
+        text: '"I can take 30% off right now, so you pay $126 a month."',
+        verdict: "bad",
+        state: { hl: "ans", meters: { obj: 0.4 }, calc: ["$180 \xD7 0.70 = $126", "Cost per hour saved still unknown"], flows: [fl(["a", "b", "c", "d"], 1, "msg", [1, 1, 0.5, 0.4])] },
+        result: "You never used what she told you. A quick discount ($180 \xD7 0.70 = $126) suggests the first price was made up, and it does not show any value. Show the value first, and only discuss price if it still stands in the way.",
+        metrics: { trust: "40%", gain: "?" }
+      },
+      {
+        text: '"Our customers love it and it is the best tool on the market."',
+        verdict: "ok",
+        state: { hl: "ans", meters: { obj: 0.6 }, flows: [fl(["a", "b", "c", "d"], 1, "msg", [1, 1, 0.8, 0.6])] },
+        result: "It is not hostile, but it is a claim with no proof and it ignores the numbers she just gave you. The answer that works is her 3 hours a week turned into money, with a small next step.",
+        metrics: { trust: "60%", gain: "?" }
+      },
+      {
+        text: '"It is not expensive, it is worth it! You are looking at it the wrong way."',
+        verdict: "bad",
+        state: { hl: "obj", meters: { obj: 0.2 }, callout: { node: "obj", text: "arguing: trust drops" }, flows: [fl(["a", "b"], 1, "msg", [1, 0.3])] },
+        result: "Arguing makes people dig in, and you ignored the information she gave you. Her numbers already make your case, so use them: $360 of time against $180.",
+        metrics: { trust: "20%", gain: "?" }
+      }
+    ],
+    takeaway: "Answer the real objection with the buyer's own numbers, then agree on a small next step."
+  },
+  {
+    id: "closing-weak-ending",
+    group: "Spot the weak point",
+    title: "A great call with no ending",
+    teaser: 'The buyer agreed with everything. The call still ended in "let me know".',
+    lesson: "closing",
+    lessonTitle: lessonBySlug("closing").title,
+    minutes: 2,
+    level: "Intermediate",
+    scene: lessonBySlug("closing").scene,
+    metricLabels: { ask: "Clear ask?", next: "Next step" },
+    start: { state: closingBase, metrics: { ask: "No", next: "None" } },
+    situation: 'You spent 25 minutes with a bakery owner. She said invoices take her about 20 hours a month, that this costs roughly $600, and that she wants them out the same day. She nodded at your demo. Then you said: "Anyway, let me know if you have any questions." A week later she has not replied.',
+    question: "What should the ending have been?",
+    options: [
+      {
+        text: '"So invoices cost you about 20 hours and $600 a month, and you want them out the same day. Shall we start the two-week trial on Monday?" Then wait for her answer.',
+        verdict: "best",
+        state: {
+          hl: "ask",
+          callout: { node: "ask", text: "ask plainly, then stop talking" },
+          calc: ["Summary in her words", "One yes-or-no question", "Then silence"],
+          flows: [fl(["a", "b", "c", "d"], 1.2, "sale", [1, 0.9, 0.8, 0.8])]
+        },
+        result: 'You repeat her problem in her words, then ask a sentence that is easy to answer yes or no. Staying quiet afterwards gives her room to decide. If she says "not yet", agree on a dated next step.',
+        metrics: { ask: "Yes", next: "Monday start" }
+      },
+      {
+        text: '"How does this fit with what you need?" Then say goodbye if she sounds positive.',
+        verdict: "ok",
+        state: { hl: "trial", calc: ["Trial close = a check, not the ask"], flows: [fl(["a", "b"], 1.2, "msg", [1, 0.9])] },
+        result: "A trial close is the right question before asking, because it brings doubts into the open. But on its own it never asks for the decision, so you still leave without a next step.",
+        metrics: { ask: "No", next: "None" }
+      },
+      {
+        text: '"Would you like to start the trial on Monday?" Then, after 3 seconds of quiet, add: "I could also throw in a discount if that helps."',
+        verdict: "bad",
+        state: { hl: "quiet", callout: { node: "quiet", text: "do not fill the pause" }, flows: [fl(["a", "b", "c"], 1.2, "msg", [1, 0.9, 0.5])] },
+        result: "The question is good, but you filled the silence yourself and offered a discount nobody asked for. The next person to speak usually loses the moment, so wait for her answer.",
+        metrics: { ask: "Yes", next: "Weaker" }
+      },
+      {
+        text: '"I know you are busy, so there is no pressure at all. Just let me know whenever."',
+        verdict: "bad",
+        state: { hl: "next", flows: [fl(["a"], 1.2, "msg", [0.6])] },
+        result: 'Being polite is fine, but this ending has no question, no date and no owner, so nothing is set to happen. Even a "not yet" should leave with a small step, such as a summary today and a call on Thursday at 10:00.',
+        metrics: { ask: "No", next: "None" }
+      }
+    ],
+    takeaway: "Summarise in their words, ask plainly, stop talking, and never leave without a dated next step."
+  },
+  {
+    id: "cold-email-rewrite",
+    group: "Fix the campaign",
+    title: "Rewrite the cold email",
+    teaser: "200 sent, 80 opened, 2 replies. The message is the weak part.",
+    lesson: "cold-outreach",
+    lessonTitle: lessonBySlug("cold-outreach").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("cold-outreach").scene,
+    metricLabels: { opens: "Opened", replies: "Replies" },
+    start: { state: outreachBase, metrics: { opens: "80", replies: "2" } },
+    situation: 'You sell an invoicing tool to small bakeries. You sent 200 emails with the subject "Quick question" and the opening "I hope this finds you well. We are a leading provider of business software." It asked for a one-hour demo. 80 emails were opened (40%) and 2 people replied. You researched Sunrise Bakery and know it takes wholesale orders for three caf\xE9s.',
+    question: "Which version of the next email is best?",
+    options: [
+      {
+        text: 'Subject: "Invoices at Sunrise Bakery?" Opening: "I saw you take wholesale orders for three caf\xE9s. Do you still send those invoices by hand?" One benefit, then: "Worth a 15-minute call this week?" and a line to opt out.',
+        verdict: "best",
+        state: {
+          hl: "open",
+          callout: { node: "open", text: "a real detail about them" },
+          flows: [fl(["a", "b", "c", "d"], 1.5, "msg", [0.9, 0.9, 0.8, 0.8])]
+        },
+        result: "The subject is short and specific, the opening shows you looked at their business, there is one benefit, and the ask is small and easy. The opt-out line keeps it respectful. Test it on a small batch and compare against the 2 replies.",
+        metrics: { opens: "80", replies: "?" }
+      },
+      {
+        text: 'Keep "Quick question" but add three benefits, and ask for the one-hour demo with a calendar link.',
+        verdict: "bad",
+        state: { hl: "ask", callout: { node: "ask", text: "too big an ask" }, flows: [fl(["a", "b", "c"], 1.5, "msg", [0.4, 0.3, 0.1])] },
+        result: "Nothing here is about the reader, and a one-hour demo is a big step for a stranger. More benefits make the message longer, not more relevant. Keep one benefit and one small ask.",
+        metrics: { opens: "80", replies: "?" }
+      },
+      {
+        text: 'Subject: "Re: our chat yesterday". Opening: "Thanks for your time." Then the pitch.',
+        verdict: "bad",
+        state: { hl: "subj", callout: { node: "subj", text: "misleading subject" }, flows: [fl(["a", "b"], 1.5, "msg", [0.6, 0.2])] },
+        result: "There was no chat, so the subject is deceptive. It may raise opens, but it destroys trust and can break rules about unsolicited messages, which differ by country. Be honest about who you are.",
+        metrics: { opens: "?", replies: "?" }
+      },
+      {
+        text: "Add the owner's first name, then keep the generic opening and the one-hour demo ask.",
+        verdict: "ok",
+        state: { hl: "open", flows: [fl(["a", "b", "c"], 1.5, "msg", [0.5, 0.5, 0.2])] },
+        result: "A name is a small step towards relevance, but the opening is still about you and the ask is still large. The real detail about the bakery, the single benefit and a smaller ask are what change the result.",
+        metrics: { opens: "80", replies: "?" }
+      }
+    ],
+    takeaway: "A cold message earns attention with one real detail, one benefit and one small ask."
+  },
+  {
+    id: "seo-position-value",
+    group: "Do the math",
+    title: "What is a higher position worth?",
+    teaser: "Position 6 today. What does position 2 mean in sales, and how do you get there?",
+    lesson: "seo-basics",
+    lessonTitle: lessonBySlug("seo-basics").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("seo-basics").scene,
+    metricLabels: { clicks: "Clicks a month", sales: "Sales a month" },
+    start: { state: seoBase, metrics: { clicks: "200", sales: "4" } },
+    situation: 'About 5,000 people a month search for "steel coffee bottle". Your product page ranks in position 6. Assume, for illustration only, that position 6 gets a 4% click rate, position 2 gets 15%, and 2% of visitors buy. The page title is "Home | Keep Co" and the page never says what the bottle does.',
+    question: "What is the right plan, and what is it worth if it works?",
+    options: [
+      {
+        text: "Match the searcher: a clear title, a main heading and first paragraph about the bottle. Expect weeks or months and track clicks. At position 2: 750 clicks, 15 sales a month.",
+        verdict: "best",
+        state: {
+          hl: "rank",
+          counts: true,
+          unit: 100,
+          calc: ["Now: 5,000 \xD7 4% = 200 clicks", "200 \xD7 2% = 4 sales", "Position 2: 5,000 \xD7 15% = 750 clicks", "750 \xD7 2% = 15 sales"],
+          flows: [fl(["a", "b", "c", "d"], 5, "visit", [1, 1, 0.15, 0.02])]
+        },
+        result: "Clicks = searches \xD7 click rate, and sales = clicks \xD7 buy rate. 15 sales against 4 is 3.75 times more from the same searches. It is not instant, and nothing guarantees position 2, but the page now matches what people want.",
+        metrics: { clicks: "750", sales: "15" }
+      },
+      {
+        text: 'Buy a pack of links and repeat "steel coffee bottle" 25 times on the page to push it up fast.',
+        verdict: "bad",
+        state: { hl: "crawl", callout: { node: "crawl", text: "shortcuts backfire" }, flows: [fl(["a", "b"], 5, "visit", [1, 0.6])] },
+        result: "Bought links and stuffed keywords are shortcuts that tend to backfire, and visitors leave a page that reads badly. Write for people first. The extra 11 sales (15 \u2212 4) come from a better match, not from tricks.",
+        metrics: { clicks: "?", sales: "?" }
+      },
+      {
+        text: "Only compress the images and speed up the page, then wait.",
+        verdict: "ok",
+        state: { hl: "crawl", flows: [fl(["a", "b", "c"], 5, "visit", [1, 1, 0.05])] },
+        result: "A fast page is one of the basics, so this helps. But it leaves the title and heading unclear, so the engine and the searcher still do not know what the page is. Do the on-page work too.",
+        metrics: { clicks: "~200", sales: "~4" }
+      },
+      {
+        text: "Do nothing: position 6 gets 200 clicks, which is already half of the 750 you would get.",
+        verdict: "bad",
+        state: { hl: "click", calc: ["200 \xF7 750 = 27%, not 50%", "4 sales vs 15 sales"], flows: [fl(["a", "b", "c"], 5, "visit", [1, 1, 0.04])] },
+        result: "The comparison is wrong: 200 \xF7 750 is about 27%, so position 6 gets roughly a quarter of the clicks. You would be leaving 11 sales a month on the table.",
+        metrics: { clicks: "200", sales: "4" }
+      }
+    ],
+    takeaway: "Clicks = searches \xD7 click rate. Earn a higher position by matching what people search for, not with tricks."
+  },
+  {
+    id: "story-about-us-rewrite",
+    group: "Quick check",
+    title: "Who is the hero of this story?",
+    teaser: "Four rewrites of an About page. One is a story that is true and about the customer.",
+    lesson: "storytelling",
+    lessonTitle: lessonBySlug("storytelling").title,
+    minutes: 2,
+    level: "Beginner",
+    scene: lessonBySlug("storytelling").scene,
+    metricLabels: { hero: "Hero", honest: "Honest?" },
+    start: { state: storyBase, metrics: { hero: "The company", honest: "Yes" } },
+    situation: 'A small shop sells insulated lunch boxes. Its About page says: "Founded in 2019, we are passionate about premium lunch solutions. Our boxes are double-walled, 900 ml and dishwasher safe." A real customer, Maria, has agreed in writing to share her story: she packed lunch at 6 am and ate it cold at 1 pm, then switched to the box last spring and now eats it warm.',
+    question: "Which rewrite is best?",
+    options: [
+      {
+        text: `"Maria packed lunch at 6 am and ate it cold at 1 pm. Since last spring she opens her box at lunchtime and the soup is still warm. (Shared with Maria's permission.)"`,
+        verdict: "best",
+        state: { hl: "guide", callout: { node: "guide", text: "brand as guide" }, flows: [fl(["a", "b", "c", "d"], 1.5, "msg", [1, 1, 1, 1])] },
+        result: "A real customer is the hero, she has a want and an obstacle, the shop plays the guide, and the result is easy to picture. It is true, and it is used with permission.",
+        metrics: { hero: "The customer", honest: "Yes" }
+      },
+      {
+        text: '"Our founder got tired of cold lunches at work in 2019, so he started the shop to fix it for everyone."',
+        verdict: "ok",
+        state: { hl: "want", flows: [fl(["a", "b"], 1.5, "msg", [0.8, 0.7])] },
+        result: "It is true and it has a person and a problem, so it is better than a feature list. But the founder is the hero, not the customer, and there is no result for the reader to picture. Maria's story does more.",
+        metrics: { hero: "The founder", honest: "Yes" }
+      },
+      {
+        text: `"Meet Jake, a busy nurse, who says: 'This box changed my life!'" (Jake is made up to show the idea.)`,
+        verdict: "bad",
+        state: { hl: "win", callout: { node: "win", text: "never invent customers" }, flows: [fl(["a", "b", "c"], 1.5, "msg", [0.6, 0.4, 0.2])] },
+        result: "An invented customer with an invented quote, shown as if it were real, is dishonest. Trust built over years can be lost with one made-up review. Use a real person with permission, or say clearly that it is an illustration.",
+        metrics: { hero: "Made-up person", honest: "No" }
+      },
+      {
+        text: '"Double-walled. 900 ml. Dishwasher safe. Leak-proof. Premium steel. Order today!"',
+        verdict: "bad",
+        state: { hl: "obs", flows: [fl(["a"], 1.5, "msg", [0.5])] },
+        result: "Every word is true, but a list of facts gives the reader nobody to follow and no problem to care about. The same facts work better inside a short story about one person.",
+        metrics: { hero: "The product", honest: "Yes" }
+      }
+    ],
+    takeaway: "Make the customer the hero and the brand the guide, and keep every story true."
+  }
+];
+
+// src/content/practiceJ.ts
+var aidaBase = { counts: true, unit: 10, flows: [fl(["a", "b", "c"], 6, "view", [0.5, 0.5, 0.4])] };
+var channelBase = { hl: "aud", flows: [fl(["h1"], 1.2, "view"), fl(["h2"], 1.2, "lead"), fl(["h3"], 1.2, "msg"), fl(["h4"], 1.2, "sale")] };
+var launchBase2 = { hl: "wait", counts: true, unit: 10, flows: [fl(["b", "c"], 6, "lead", [0.4, 0.3])] };
+var formatBase = { hl: "goal", flows: [fl(["g3", "o3"], 1.2, "view")] };
+var shootBase = { hl: "call", flows: [fl(["c"], 1.2, "msg")] };
+var practiceJ = [
+  {
+    id: "aida-rewrite-email",
+    group: "Fix the campaign",
+    title: "Rewrite the bottle email",
+    teaser: "A vague headline, hype words and a button that says Submit. Which rewrite fixes it?",
+    lesson: "copywriting-aida-pas",
+    lessonTitle: lessonBySlug("copywriting-aida-pas").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("copywriting-aida-pas").scene,
+    metricLabels: { ctr: "Click-through" },
+    start: { state: aidaBase, metrics: { ctr: "2.0%" } },
+    situation: 'Your last email for a steel bottle reached 2,400 people and got 48 clicks, which is 2.0%. The headline was "Introducing our new thermal bottle". The body called it "a revolutionary, world-class bottle", and the button said "Submit". In your own test, coffee went in at 91 \xB0C and was still 74 \xB0C after 11 hours.',
+    question: "Which rewrite follows AIDA best?",
+    options: [
+      {
+        text: 'Headline "Coffee still hot at 5 pm?", body "Hot for 11 hours: 91 \xB0C in, 74 \xB0C out", button "Get my bottle"',
+        verdict: "best",
+        state: {
+          hl: "att",
+          callout: { node: "att", text: "a question the reader feels" },
+          counts: true,
+          unit: 10,
+          calc: ["Attention: a question", "Interest + desire: benefit, then proof", "Action: one plain button"],
+          flows: [fl(["a", "b", "c"], 6, "sale", [0.75, 0.7, 0.6])]
+        },
+        result: "Each part now has one job. The headline earns the next line, the benefit comes first and the test numbers prove it, and one button names what the reader gets. Hype words are gone, replaced by a fact.",
+        metrics: { ctr: "Likely up" }
+      },
+      {
+        text: 'Keep everything and change only the button to "Get my bottle"',
+        verdict: "ok",
+        state: { hl: "act", counts: true, unit: 10, flows: [fl(["a", "b", "c"], 6, "view", [0.5, 0.5, 0.55])] },
+        result: 'A plain call to action is a real improvement over "Submit". But the headline still describes you instead of stopping the reader, and "revolutionary" proves nothing. Fix the top of the message too.',
+        metrics: { ctr: "Slightly up" }
+      },
+      {
+        text: 'Make it bigger: "The most revolutionary, world-class bottle ever made, buy now!"',
+        verdict: "bad",
+        state: { hl: "att", callout: { node: "att", text: "hype, no proof" }, counts: true, unit: 10, flows: [fl(["a", "b", "c"], 6, "view", [0.4, 0.4, 0.3])] },
+        result: "Hype words are claims without evidence, and readers have learned to skip them. You already own a real number, so use it: 11 hours, 91 \xB0C in, 74 \xB0C out.",
+        metrics: { ctr: "Likely down" }
+      },
+      {
+        text: 'Add three buttons at the end: "Buy", "Learn more" and "Follow us"',
+        verdict: "bad",
+        state: { hl: "act", callout: { node: "act", text: "three asks, no focus" }, counts: true, unit: 10, flows: [fl(["a", "b", "c"], 6, "view", [0.5, 0.5, 0.25])] },
+        result: "Three asks split the reader's attention, so fewer people take any one of them. Ask for one action per message and name it in the customer's terms.",
+        metrics: { ctr: "Likely down" }
+      }
+    ],
+    takeaway: "Open with something the reader feels, lead with the benefit, prove it with a number, and ask for one plain action."
+  },
+  {
+    id: "channel-score-pick",
+    group: "Do the math",
+    title: "Score four channels, pick two",
+    teaser: "Audience fit times ease for each channel, and only four hours a week to spend.",
+    lesson: "choosing-channels",
+    lessonTitle: lessonBySlug("choosing-channels").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("choosing-channels").scene,
+    metricLabels: { score: "Combined score", hours: "Hours per channel" },
+    start: { state: channelBase, metrics: { score: "?", hours: "?" } },
+    situation: "A small candle shop can spend 4 hours a week on marketing. Scores are audience fit \xD7 ease, each from 1 to 5 (5 is easiest). Short video: fit 5, ease 2. Search: fit 3, ease 4. Community: fit 4, ease 2. Email: fit 4, ease 4.",
+    question: "What is the best plan?",
+    options: [
+      {
+        text: "Email (16) and search (12), 2 hours each",
+        verdict: "best",
+        state: {
+          hl: "mail",
+          calc: ["Video 5 \xD7 2 = 10", "Search 3 \xD7 4 = 12", "Community 4 \xD7 2 = 8", "Email 4 \xD7 4 = 16", "2 h + 2 h = 4 h"],
+          flows: [fl(["h4", "o4"], 1.6, "sale"), fl(["h2", "o2"], 1.4, "lead")]
+        },
+        result: "The two highest scores are email at 16 and search at 12. Two channels at 2 hours each is 2 + 2 = 4 hours, a rhythm you can keep. Short video has the best fit, but its ease of 2 drags the score down to 10.",
+        metrics: { score: "28", hours: "2" }
+      },
+      {
+        text: "Short video only, 4 hours, because it has the highest audience fit (5)",
+        verdict: "bad",
+        state: { hl: "vid", calc: ["5 \xD7 2 = 10", "Fit alone ignores effort"], flows: [fl(["h1", "o1"], 1.6, "view", [1, 0.5])] },
+        result: "Fit is only half of the score. With ease at 2, video costs you the most effort for a score of 10, below email at 16 and search at 12. Putting all 4 hours into the hardest channel is a plan that tends to be dropped by week three.",
+        metrics: { score: "10", hours: "4" }
+      },
+      {
+        text: "Email (16) and short video (10), 2 hours each",
+        verdict: "ok",
+        state: { hl: "mail", calc: ["16 + 10 = 26", "Best pair: 16 + 12 = 28"], flows: [fl(["h4", "o4"], 1.6, "sale"), fl(["h1", "o1"], 1.2, "view", [1, 0.6])] },
+        result: "Email is the right first pick, and 2 + 2 = 4 hours fits. But the pair scores 16 + 10 = 26, while email with search scores 16 + 12 = 28 for less effort. Video is a fine third channel once the rhythm holds.",
+        metrics: { score: "26", hours: "2" }
+      },
+      {
+        text: "All four channels, 1 hour each, to be everywhere",
+        verdict: "bad",
+        state: { hl: "aud", calc: ["1 h \xD7 4 = 4 h", "Four formats in 4 hours"], flows: [fl(["h1"], 1.2, "view", [0.5]), fl(["h2"], 1.2, "lead", [0.5]), fl(["h3"], 1.2, "msg", [0.5]), fl(["h4"], 1.2, "sale", [0.5])] },
+        result: "The hours add up (1 \xD7 4 = 4), but each channel needs its own format, rhythm and replies. One hour each means all four get done badly. Two channels done steadily beat four done in bursts.",
+        metrics: { score: "46", hours: "1" }
+      }
+    ],
+    takeaway: "Score = fit \xD7 ease. Pick the top two or three and give each a rhythm you can keep."
+  },
+  {
+    id: "launch-buyers-forecast",
+    group: "Do the math",
+    title: "How many buyers on launch week?",
+    teaser: "2,500 emails, three drop-off steps. Forecast the buyers without fooling yourself.",
+    lesson: "planning-a-launch",
+    lessonTitle: lessonBySlug("planning-a-launch").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("planning-a-launch").scene,
+    metricLabels: { buyers: "Buyers", rate: "Of the list" },
+    start: { state: launchBase2, metrics: { buyers: "?", rate: "?" } },
+    situation: 'Your waitlist has 2,500 emails. For a launch email like this, you expect 40% to open it, 30% of openers to click, and 20% of clickers to buy. A friend says "40% of 2,500 is 1,000, so plan for 1,000 buyers".',
+    question: "What is the right forecast and plan?",
+    options: [
+      {
+        text: "60 buyers, 2.4% of the list. Plan reminder emails, since many people decide near the deadline",
+        verdict: "best",
+        state: {
+          hl: "open",
+          show: ["tease", "wait", "open", "follow"],
+          calc: ["2,500 \xD7 40% = 1,000 open", "1,000 \xD7 30% = 300 click", "300 \xD7 20% = 60 buy", "60 \xF7 2,500 = 2.4%"],
+          flows: [fl(["b", "c"], 6, "lead", [0.4, 0.12])]
+        },
+        result: "Each step loses people, so you multiply all three rates: 2,500 \xD7 0.4 \xD7 0.3 \xD7 0.2 = 60 buyers, which is 2.4% of the list. Reminders and a real final deadline are how you add to that number.",
+        metrics: { buyers: "60", rate: "2.4%" }
+      },
+      {
+        text: "1,000 buyers, because 1,000 people will open the email",
+        verdict: "bad",
+        state: { hl: "open", calc: ["1,000 is opens, not buyers", "Still 2 steps to go"], flows: [fl(["b", "c"], 6, "lead", [0.4, 0.9])] },
+        result: "Opening is only the first step. Of 1,000 openers, 30% click (300) and 20% of those buy (60). Planning stock, staff or ad budget around 1,000 buyers would leave you far off.",
+        metrics: { buyers: "1,000", rate: "40%" }
+      },
+      {
+        text: "300 buyers, because 300 people will click",
+        verdict: "bad",
+        state: { hl: "open", calc: ["300 is clicks, not buyers", "300 \xD7 20% = 60"], flows: [fl(["b", "c"], 6, "lead", [0.4, 0.3])] },
+        result: "You stopped one step early. A click is interest, not a purchase, and 20% of 300 is 60. The forecast should end where the money changes hands.",
+        metrics: { buyers: "300", rate: "12%" }
+      },
+      {
+        text: "60 buyers, so send one email on day 1 and skip the rest",
+        verdict: "ok",
+        state: { hl: "follow", calc: ["60 buyers from the launch email", "Reminders can add more"], flows: [fl(["b", "c"], 6, "lead", [0.4, 0.12])] },
+        result: "The forecast of 60 is right, but the plan leaves sales unclaimed. Many people decide only near the deadline, so a mid-week story or FAQ and a final-day reminder with a real close time usually add buyers.",
+        metrics: { buyers: "60", rate: "2.4%" }
+      }
+    ],
+    takeaway: "Buyers = list \xD7 open rate \xD7 click rate \xD7 buy rate. Multiply every step, then plan reminders."
+  },
+  {
+    id: "format-explainer-pick",
+    group: "Quick check",
+    title: "Which format shows the mechanism?",
+    teaser: "Shoppers ask how it works. You have 75 seconds. Pick the format and the word budget.",
+    lesson: "script-formats",
+    lessonTitle: lessonBySlug("script-formats").title,
+    minutes: 2,
+    level: "Beginner",
+    scene: lessonBySlug("script-formats").scene,
+    metricLabels: { len: "Length", words: "Word budget" },
+    start: { state: formatBase, metrics: { len: "75 s", words: "?" } },
+    situation: 'Comments under your steel bottle posts keep asking "how can it stay hot with no battery?" Your goal is for shoppers to understand how the two walls and the vacuum between them keep heat in, then visit the product page. You have a 75-second slot. Speech runs about 2.5 words a second.',
+    question: "Which format and script length fit best?",
+    options: [
+      {
+        text: "An explainer: problem, how it works with a cut-away drawing, result. About 188 words",
+        verdict: "best",
+        state: { hl: "exp", calc: ["75 s \xD7 2.5 = 187.5", "About 188 words", "Problem, how it works, result"], flows: [fl(["g3", "o3"], 1.6, "view")] },
+        result: "The goal is understanding something people cannot see, and that is the explainer's job. 75 \xD7 2.5 = 187.5, so about 188 words, which sits inside the 150 to 225 word range for 60 to 90 seconds.",
+        metrics: { len: "75 s", words: "188" }
+      },
+      {
+        text: 'A 15-second ad, about 38 words, with the line "Hot for 11 hours"',
+        verdict: "bad",
+        state: { hl: "ad", calc: ["15 s \xD7 2.5 = 37.5", "About 38 words, no room to explain"], flows: [fl(["g1", "o1"], 1.6, "msg", [1, 0.5])] },
+        result: "A short ad suits attention, not explanation: 15 \xD7 2.5 = 37.5 words leaves no room to show the walls and the vacuum. You also leave 60 of your 75 seconds unused.",
+        metrics: { len: "15 s", words: "38" }
+      },
+      {
+        text: "A customer story of 50 seconds, about 125 words",
+        verdict: "ok",
+        state: { hl: "story", calc: ["50 s \xD7 2.5 = 125 words"], flows: [fl(["g4", "o4"], 1.6, "sale", [1, 0.7])] },
+        result: "Proof from a real person builds belief, and 50 \xD7 2.5 = 125 words is a fair budget. But it tells viewers that it works, not why, so the question in the comments stays unanswered. Use stories for proof, explainers for mechanism.",
+        metrics: { len: "50 s", words: "125" }
+      },
+      {
+        text: "A creator-style video of 75 seconds, with the free bottle you sent not mentioned",
+        verdict: "bad",
+        state: { hl: "ugc", callout: { node: "ugc", text: "gifted, so say it" }, calc: ["75 s \xD7 2.5 = 187.5 words"], flows: [fl(["g2", "o2"], 1.6, "lead", [1, 0.4])] },
+        result: "The word count is fine, but a friendly talk-to-camera style is not the best fit for showing a mechanism. Leaving out that the product was gifted is also a problem: many countries require paid or gifted content to be labelled clearly.",
+        metrics: { len: "75 s", words: "188" }
+      }
+    ],
+    takeaway: "Pick the format from the goal: explainers show how it works, ads grab attention, stories give proof. Words = seconds \xD7 2.5."
+  },
+  {
+    id: "shoot-day-time-plan",
+    group: "Fix the campaign",
+    title: "Fix the shoot-day schedule",
+    teaser: "8 setups at 25 minutes each. Which day plan actually adds up?",
+    lesson: "plan-a-shoot-day",
+    lessonTitle: lessonBySlug("plan-a-shoot-day").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("plan-a-shoot-day").scene,
+    metricLabels: { setups: "Setups", hours: "Day length" },
+    start: { state: shootBase, metrics: { setups: "8", hours: "?" } },
+    situation: "Your shot list has 8 setups: 4 in the kitchen, 2 at the desk and 2 in a studio corner. Plan 25 minutes a setup. You also need 30 minutes of first set-up, 20 minutes for each move between locations, and a 45-minute lunch. Call time is 08:30.",
+    question: "Which schedule is realistic?",
+    options: [
+      {
+        text: "Group by location: first set-up 30, kitchen 100, move 20, desk 50, lunch 45, move 20, studio 50. Wrap 13:45",
+        verdict: "best",
+        state: {
+          hl: "call",
+          calc: ["8 \xD7 25 = 200 min of shooting", "30 + 100 + 20 + 50 + 45 + 20 + 50 = 315 min", "315 min = 5 h 15, 08:30 to 13:45"],
+          flows: [fl(["c"], 1.2, "msg")]
+        },
+        result: "Shooting is 8 \xD7 25 = 200 minutes, and adding 30 + 40 for two moves + 45 for lunch gives 315 minutes, so wrap at 13:45. Grouping by location keeps it to two moves, which is the point of ordering the day by place and light.",
+        metrics: { setups: "8", hours: "5 h 15" }
+      },
+      {
+        text: "Count only the shooting: 200 minutes, so wrap at 11:50",
+        verdict: "bad",
+        state: { hl: "day", callout: { node: "day", text: "no set-up, moves or lunch" }, calc: ["08:30 + 200 min = 11:50", "Missing: 30 + 40 + 45 = 115 min"], flows: [fl(["c"], 1.2, "msg", [0.5])] },
+        result: "The arithmetic is right (08:30 plus 3 h 20 is 11:50), but the plan skips set-up, two moves and lunch, which together are 115 minutes. You would be shooting late with a tired crew and no slack.",
+        metrics: { setups: "8", hours: "3 h 20" }
+      },
+      {
+        text: "Shoot in story order: kitchen 2, desk 2, kitchen 2, studio 2. Wrap 14:05",
+        verdict: "ok",
+        state: { hl: "shots", calc: ["Moves: 3 \xD7 20 = 60 min", "200 + 30 + 60 + 45 = 335 min", "08:30 + 5 h 35 = 14:05"], flows: [fl(["b"], 1.2, "msg")] },
+        result: "It works on paper: 335 minutes ends at 14:05. But returning to the kitchen adds a third move, so you finish 20 minutes later than the grouped plan. Order the day by location and light, not by story.",
+        metrics: { setups: "8", hours: "5 h 35" }
+      },
+      {
+        text: "Cut each setup to 15 minutes so everything is done by 11:40",
+        verdict: "bad",
+        state: { hl: "day", callout: { node: "day", text: "rushed takes" }, calc: ["8 \xD7 15 = 120 min", "30 + 120 + 40 = 190 min, no lunch"], flows: [fl(["c"], 1.2, "msg", [0.4])] },
+        result: "It looks neat (8 \xD7 15 = 120), but 25 minutes was your estimate for a reason. Rushing leaves no time for a second take of the hook shot, and the plan quietly drops lunch. Fix the schedule, not the setup time.",
+        metrics: { setups: "8", hours: "3 h 10" }
+      }
+    ],
+    takeaway: "Shooting time is only part of the day: add set-up, moves and lunch, and group setups by location."
+  }
+];
+
+// src/content/practiceK.ts
+var shotBase = { hl: "wide", flows: [fl(["a", "b", "c", "d"], 1.4, "view")] };
+var lightBase = { hl: "subj", flows: [fl(["a"], 1.4, "lead"), fl(["d"], 1, "view")] };
+var crewBase = { hl: "prod", flows: [fl(["a", "b"], 1.2, "cash")] };
+var prepBase = { hl: "lists", flows: [fl(["a", "b", "c"], 1.2, "msg", [1, 1, 1])] };
+var practiceK = [
+  {
+    id: "shot-count-schedule",
+    group: "Do the math",
+    title: "How long will the shot list take?",
+    teaser: "4 scenes, 4 shot types each, about 25 minutes a setup. Is it a half day?",
+    lesson: "framing-and-shot-types",
+    lessonTitle: lessonBySlug("framing-and-shot-types").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("framing-and-shot-types").scene,
+    metricLabels: { shots: "Shots planned", time: "Shooting time" },
+    start: { state: shotBase, metrics: { shots: "?", time: "?" } },
+    situation: 'A small product film has 4 scenes. You plan to cover each scene with a wide, a medium, a close-up and an insert. Each setup takes about 25 minutes. A teammate says "that is a half day, 4 hours, easy".',
+    question: "How many shots is that, and how long will shooting take?",
+    options: [
+      {
+        text: "16 shots, 400 minutes: about 6 hours 40 minutes of shooting",
+        verdict: "best",
+        state: { hl: "ins", calc: ["4 \xD7 4 = 16 shots", "16 \xD7 25 min = 400 min", "400 \xF7 60 = 6 h 40 min"], flows: [fl(["a", "b", "c", "d"], 1.6, "view")] },
+        result: "Each scene has 4 shots, so 4 \xD7 4 = 16. Each shot is a setup of 25 minutes, so 16 \xD7 25 = 400 minutes, which is 6 hours 40 minutes. That is a full day, not a half day, so trim the list or book more time.",
+        metrics: { shots: "16", time: "6 h 40 min" }
+      },
+      {
+        text: "12 shots, 300 minutes: skip the inserts, they are extra",
+        verdict: "ok",
+        state: { hl: "close", calc: ["4 \xD7 3 = 12 shots", "12 \xD7 25 min = 300 min = 5 h"], flows: [fl(["a", "b", "c"], 1.4, "view", [1, 1, 0.8])] },
+        result: "The arithmetic is right for 12 shots (300 minutes, 5 hours). But inserts are cheap and they turn a claim into proof, so dropping all of them first is a poor trade. Decide what to cut on purpose, not by miscounting.",
+        metrics: { shots: "12", time: "5 h" }
+      },
+      {
+        text: "16 shots, 400 minutes: about 4 hours, so it fits the half day",
+        verdict: "bad",
+        state: { hl: "wide", calc: ["400 min \xF7 60 = 6.7 h", "Not 4 h"] },
+        result: "The shot count is right but the unit conversion is not. 400 minutes \xF7 60 is about 6.7 hours, not 4. Planning for 4 hours leaves you with two and a half hours of shots undone at the end of the day.",
+        metrics: { shots: "16", time: "4 h" }
+      },
+      {
+        text: "4 shots, 100 minutes: one setup per scene",
+        verdict: "bad",
+        state: { hl: "cam", calc: ["4 scenes \xD7 25 min = 100 min", "But each scene has 4 setups"] },
+        result: "A setup is one camera position and size, not one scene. Each scene needs 4 setups, so you have to count shots, not scenes. 4 \xD7 25 = 100 minutes covers only a quarter of the plan.",
+        metrics: { shots: "4", time: "1 h 40 min" }
+      }
+    ],
+    takeaway: "Count shots, not scenes: shots \xD7 minutes per setup = shooting time."
+  },
+  {
+    id: "light-window-behind",
+    group: "Spot the weak point",
+    title: "Why does her face look dark and orange?",
+    teaser: "An interview in front of a bright window, with the room lights on. Find the problem.",
+    lesson: "lighting-basics",
+    lessonTitle: lessonBySlug("lighting-basics").title,
+    minutes: 3,
+    level: "Beginner",
+    scene: lessonBySlug("lighting-basics").scene,
+    metricLabels: { ratio: "Key to fill" },
+    start: { state: lightBase, metrics: { ratio: "?" } },
+    situation: "You film an interview at 2 pm. The speaker sits with her back to a large window, and the ceiling bulbs (about 2700 K) are on while the window gives daylight (about 5600 K). On camera she is a dark shape with a bright background, and the little light on her face looks orange.",
+    question: "What is the main fix?",
+    options: [
+      {
+        text: "Turn her to face the window so it is the key, switch off the bulbs, and use a white card on the other side as fill",
+        verdict: "best",
+        state: {
+          show: ["key", "fill", "subj", "cam"],
+          hl: "key",
+          callout: { node: "subj", text: "face the window" },
+          calc: ["Window = key", "Card = fill, about half the key", "Key : fill = 2 : 1"],
+          flows: [fl(["a"], 1.4, "lead"), fl(["b"], 0.8, "msg"), fl(["d"], 1, "view")]
+        },
+        result: "A window behind her makes the camera expose for the window, so her face goes dark. Facing the window makes it a soft, large key. Turning off the bulbs ends the mix of 2700 K and 5600 K, and a white card gives a gentle 2:1 fill.",
+        metrics: { ratio: "2:1" }
+      },
+      {
+        text: "Keep her position and add a bright lamp pointed at her face",
+        verdict: "ok",
+        state: { hl: "key", calc: ["Lamp 3200 K vs window 5600 K", "Mixed colours, hard shadows"], flows: [fl(["a"], 1.4, "lead", [0.6]), fl(["d"], 1, "view", [0.7])] },
+        result: "More light on her face does help with the dark shape. But a small lamp is a hard source, and its warm colour still fights the cool daylight. Moving her to face the window solves both problems for free.",
+        metrics: { ratio: "?" }
+      },
+      {
+        text: "Brighten the picture in editing",
+        verdict: "bad",
+        state: { hl: "subj", calc: ["Underexposed face has little detail", "Lifting it adds noise"], flows: [fl(["d"], 1, "view", [0.4])] },
+        result: "A face recorded as a silhouette has almost no detail to recover, and lifting it brings up noise and still leaves the colour clash. Fix the light on set, where it costs minutes.",
+        metrics: { ratio: "?" }
+      },
+      {
+        text: "Close the curtains and film in the dark with only the ceiling bulbs",
+        verdict: "bad",
+        state: { hl: "key", calc: ["Overhead bulbs only", "Shadows under eyes, flat and warm"], flows: [fl(["a"], 1, "lead", [0.5]), fl(["d"], 1, "view", [0.6])] },
+        result: "Light straight from above puts dark shadows in the eye sockets and gives no shape from the side. A large soft window is the best free key light you have, so use it instead of hiding it.",
+        metrics: { ratio: "?" }
+      }
+    ],
+    takeaway: "Face the subject toward the window, match the colour of your lights, and use a card to set the fill."
+  },
+  {
+    id: "crew-day-cost",
+    group: "Do the math",
+    title: "Add up the crew bill",
+    teaser: "Five shoot-day roles and 2 editing days. What is the total?",
+    lesson: "crew-roles",
+    lessonTitle: lessonBySlug("crew-roles").title,
+    minutes: 3,
+    level: "Intermediate",
+    scene: lessonBySlug("crew-roles").scene,
+    metricLabels: { crew: "People", cost: "Crew cost" },
+    start: { state: crewBase, metrics: { crew: "6", cost: "?" } },
+    situation: "For a one-day shoot you hire a producer at $500, a director at $700, a DP at $650, a gaffer at $350 and a sound mixer at $400, all day rates. The editor works 2 days at $300 a day. These rates are made-up examples.",
+    question: "What is the total crew cost?",
+    options: [
+      {
+        text: "$3,200: $2,600 for the shoot day plus $600 for editing",
+        verdict: "best",
+        state: { hl: "prod", calc: ["500 + 700 + 650 + 350 + 400 = $2,600", "2 editing days \xD7 $300 = $600", "$2,600 + $600 = $3,200"], flows: [fl(["a", "b"], 1.2, "cash"), fl(["d"], 1, "cash")] },
+        result: "Shoot day: 500 + 700 + 650 + 350 + 400 = 2,600. Editing: 2 \xD7 300 = 600. Total 2,600 + 600 = 3,200. Remember the editor, because editing days are crew cost too.",
+        metrics: { crew: "6", cost: "$3,200" }
+      },
+      {
+        text: "$2,600: the shoot day is the crew cost",
+        verdict: "bad",
+        state: { hl: "ed", calc: ["Shoot day only: $2,600", "Editor missing: $600"], flows: [fl(["d"], 1, "cash", [0.4])] },
+        result: "You left out the editor. The editor assembles the story and often changes it more than anyone expects, and 2 days at $300 is another $600. The real total is $3,200.",
+        metrics: { crew: "5", cost: "$2,600" }
+      },
+      {
+        text: "$2,900: the editor is counted for 1 day only",
+        verdict: "bad",
+        state: { hl: "ed", calc: ["$2,600 + 1 \xD7 $300 = $2,900", "Should be 2 \xD7 $300"], flows: [fl(["d"], 1, "cash")] },
+        result: "The editor works 2 days, so the editing line is 2 \xD7 300 = 600, not 300. The total is 2,600 + 600 = 3,200, so this bill is $300 short.",
+        metrics: { crew: "6", cost: "$2,900" }
+      },
+      {
+        text: "$3,200, and save $400 by having the director record the sound",
+        verdict: "ok",
+        state: { hl: "snd", callout: { node: "snd", text: "protect sound" }, calc: ["$3,200 \u2212 $400 = $2,800"], flows: [fl(["c"], 1.1, "msg", [0.5])] },
+        result: "The total is right, and $2,800 would be the new bill. But directing and recording sound at once is the first thing to go wrong, and viewers forgive soft picture more than bad audio. Cut elsewhere first.",
+        metrics: { crew: "5", cost: "$2,800" }
+      }
+    ],
+    takeaway: "Add the shoot-day rates, then multiply the editing days by the editor rate, and add both."
+  },
+  {
+    id: "prep-pack-count",
+    group: "Quick check",
+    title: "How many items go in the box?",
+    teaser: "17 props, 5 that cannot be missing. What do you pack?",
+    lesson: "preparing-scenes",
+    lessonTitle: lessonBySlug("preparing-scenes").title,
+    minutes: 2,
+    level: "Intermediate",
+    scene: lessonBySlug("preparing-scenes").scene,
+    metricLabels: { items: "Items to pack" },
+    start: { state: prepBase, metrics: { items: "?" } },
+    situation: "Your scene breakdowns for 4 scenes list 17 props in total. Five of them are critical, meaning a scene cannot work without them: the bottle, the thermometer, the mug, the lid and the cloth.",
+    question: "How many items do you pack?",
+    options: [
+      {
+        text: "22 items: the 17 props plus 1 spare of each of the 5 critical ones",
+        verdict: "best",
+        state: { hl: "shoot", calc: ["17 props + 5 spares = 22 items"], flows: [fl(["a", "b", "c", "d"], 1.4, "sale")] },
+        result: "Add the props, then one spare for every item the scene cannot work without: 17 + 5 = 22. A missing critical prop on set means a full crew waiting while you look for it.",
+        metrics: { items: "22" }
+      },
+      {
+        text: "17 items: the list is the list",
+        verdict: "bad",
+        state: { hl: "lists", calc: ["17 props, 0 spares", "One broken lid stops the shoot"], flows: [fl(["a", "b", "c"], 1.2, "msg", [1, 1, 0.5])] },
+        result: "The list shows what the scenes need, not what could break or get lost. With no spares, one cracked lid or a lost thermometer holds up the whole crew.",
+        metrics: { items: "17" }
+      },
+      {
+        text: "34 items: pack two of everything to be safe",
+        verdict: "bad",
+        state: { hl: "lists", calc: ["17 \xD7 2 = 34 items", "12 of those spares are not critical"], flows: [fl(["a", "b", "c"], 1.2, "msg", [1, 0.8, 0.8])] },
+        result: "Doubling everything covers the risk but costs space, carrying and sorting time, and most of the extra items cannot stop a scene. Spares belong only on the critical ones.",
+        metrics: { items: "34" }
+      },
+      {
+        text: "21 items: the 17 props plus 1 spare per scene",
+        verdict: "ok",
+        state: { hl: "shoot", calc: ["17 + 4 scenes = 21 items", "Spares may not match the critical items"], flows: [fl(["a", "b", "c", "d"], 1.4, "sale", [1, 1, 1, 0.8])] },
+        result: "Close in count and the instinct is good. But a spare per scene is chosen by scene, not by what would stop the shoot. Choose the spares by asking which items the scene cannot work without, which gives 5 here.",
+        metrics: { items: "21" }
+      }
+    ],
+    takeaway: "Pack the full list plus one spare of every item the scene cannot work without."
+  }
+];
+
 // src/content/practice.ts
 var funnelBase = {
   show: ["visit", "engaged", "signup", "buy"],
@@ -14140,7 +15124,7 @@ var baseExercises = [
     takeaway: "Use only urgency that is real, and explain the reason for it."
   }
 ];
-var exercises = [...baseExercises, ...moreExercises, ...moreExercises2, ...practiceA, ...practiceB, ...practiceC, ...practiceD, ...practiceE, ...practiceF, ...practiceG];
+var exercises = [...baseExercises, ...moreExercises, ...moreExercises2, ...practiceA, ...practiceB, ...practiceC, ...practiceD, ...practiceE, ...practiceF, ...practiceG, ...practiceH, ...practiceI, ...practiceJ, ...practiceK];
 
 // src/content/tracks.ts
 var tracks = [
